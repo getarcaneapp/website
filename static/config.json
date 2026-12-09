@@ -19,7 +19,6 @@
     "ALLOW_DOWNGRADE": "ARCANE_ALLOW_DOWNGRADE",
     "ALL_ENVIRONMENTS_LIMIT": "ARCANE_ALL_ENVIRONMENTS_LIMIT",
     "APNS_ENABLED": "ARCANE_APNS_ENABLED",
-    "APNS_KEY_ALGORITHM": "ARCANE_APNS_KEY_ALGORITHM",
     "APNS_RELAY_URL": "ARCANE_APNS_RELAY_URL",
     "APP_URL": "ARCANE_APP_URL",
     "ARCANE_EDGE_AGENT": "ARCANE_AGENT",
@@ -402,20 +401,6 @@
       "source": "config.Config",
       "sourceFile": "backend/internal/config/config.go",
       "sourceSymbol": "config.Config.AllowDowngrade",
-      "supportsFile": false,
-      "conditional": false
-    },
-    {
-      "env": "ARCANE_APNS_KEY_ALGORITHM",
-      "field": "ApnsKeyAlgorithm",
-      "type": "string",
-      "defaultValue": "ed25519",
-      "source": "config.Config",
-      "sourceFile": "backend/internal/config/config.go",
-      "sourceSymbol": "config.Config.ApnsKeyAlgorithm",
-      "options": [
-        "toLower"
-      ],
       "supportsFile": false,
       "conditional": false
     },
