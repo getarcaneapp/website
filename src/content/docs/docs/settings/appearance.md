@@ -37,13 +37,13 @@ Each font is **Default**, **System UI**, or **Custom**. For **Custom**, type an 
 
 - **Layout:** **Automatic** (mobile layout on narrow screens), **Mobile** (card lists and bottom navigation), or **Desktop** (tables and sidebar).
 - **Default Landing Page:** the page that opens after sign-in. If it becomes unavailable, Arcane opens the Dashboard.
-- **Keyboard Shortcuts:** turn Arcane's keyboard shortcuts on or off. Off also hides shortcut hints in tooltips.
+- **Keyboard Shortcuts:** turn Arcane's keyboard shortcuts on or off, including `Ctrl+K` / `⌘K` for **Quick Search** (the sidebar search icon still opens Quick Search when shortcuts are off). Off also hides shortcut hints in tooltips.
 - **Toast Position:** where pop-up messages appear. **Automatic** uses top center on mobile and tablet, bottom right on desktop.
 - **Mobile Navigation Labels:** show text labels under the mobile navigation icons.
 
 To choose, move, and resize Dashboard widgets, select **Edit layout** on the Dashboard. The layout is saved to your account. See [Dashboard](/docs/get-started/dashboard).
 
-On desktop, list pages have a **List view** / **Grid view** toggle in the table toolbar. Your browser remembers the choice for each list.
+On desktop, list pages have a **List view** / **Grid view** toggle in the table toolbar. Table view modes, hidden columns, filters, sort order, page size, sidebar pinning, log viewer options, deploy options, and split pane sizes are saved to your account and follow you across browsers and devices.
 
 ## Language & Region
 

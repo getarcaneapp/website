@@ -38,17 +38,20 @@ A project has one sync. To change direction, disconnect it and create a new one.
 4. Leave **Project** as **Create a new project**, or pick an existing project to link.
 5. Pick the **Git Repository** and **Branch**, then set the **Compose File Path** relative to the repository root, or click the folder icon to browse.
 6. Optional: set a [**Compose Override File** and **Environment Variables**](#override-file-and-variables).
-7. Optional: turn on [**Sync Files**](#sync-the-whole-folder), **Auto Sync** with a **Sync Interval** in minutes, **Pull Image After Sync**, or **Redeploy After Sync**.
+7. Optional: turn on [**Sync Files**](#sync-the-whole-folder), **Auto Sync** with a **Sync Interval** in minutes, **Pull Image After Sync**, or choose a **Redeploy Policy**.
 8. Click **Add Sync**.
 
 > [!WARNING]
 > Linking an existing project replaces its files with the repository's on the first pull. Arcane keeps local `.env` values; save any other local changes first.
 
 > [!IMPORTANT]
-> After a sync changes the Compose file, Arcane redeploys the project only if it's already running. Two options change that:
+> **Redeploy Policy** controls what happens after a sync changes files:
 >
-> - **Pull Image After Sync** pulls each service's image even while the project is stopped, so the images are ready when it starts.
-> - **Redeploy After Sync** recreates containers with freshly pulled images. This starts stopped projects too.
+> - **When running** (default): redeploys only if the project is already running.
+> - **Always**: redeploys and recreates containers with freshly pulled images, starting stopped projects too.
+> - **Never (files only)**: updates files without redeploying. **Pull Image After Sync** still pulls images if enabled.
+>
+> **Pull Image After Sync** pulls each service's image even while the project is stopped (disabled when **Redeploy Policy** is **Always**).
 
 ### Sync the whole folder
 
@@ -163,10 +166,10 @@ One sync pulls repository changes into the project and commits changes made in A
 5. Under **Included files**, select extra files or directories. The Compose file is always included.
 6. Optional: turn on **Sync Files** to also pull new repository files inside the included folders.
 7. Choose when to sync: **Commit on save** (default on) commits after you save in Arcane; **Auto Sync** checks the repository on a schedule.
-8. Optional: set **Environment Variables**, **Pull Image After Sync**, or **Redeploy After Sync**. They work as in [Pull](#pull-from-git).
+8. Optional: set **Environment Variables**, **Pull Image After Sync**, or **Redeploy Policy**. They work as in [Pull](#pull-from-git).
 9. Save the sync.
 
-A two-way sync has a few differences from the other directions: it always targets a project (never a Swarm stack), has no **Compose Override File** field or **Max Binary Size** limit, and never syncs environment files (Arcane's own `.env` is neither pushed nor pulled). The project name is also controlled by the sync and can't be changed on the project page.
+A two-way sync has a few differences from the other directions: it always targets a project (never a Swarm stack), has no **Compose Override File** field or **Max Binary Size** limit, and never syncs environment files (Arcane's own `.env` is neither pushed nor pulled). The project name is also controlled by the sync and can't be changed on the project page. Image tag updates made in Arcane are allowed and pushed back to Git.
 
 ### Run a sync
 
@@ -208,7 +211,8 @@ Disconnecting a two-way sync stops pulling and pushing. The project, its files, 
 | `syncDirectory`                                                                                               | No       | Same as **Sync Files**: copy the Compose file's whole folder.                            |
 | `projectName`                                                                                                 | No       | Project name, if different from `syncName`.                                              |
 | `pullImageAfterSync`                                                                                          | No       | Same as **Pull Image After Sync**.                                                       |
-| `redeployAfterSync`                                                                                           | No       | Same as **Redeploy After Sync**.                                                         |
+| `redeployPolicy`                                                                                              | No       | `running` (default), `always`, or `never`. Same as **Redeploy Policy**.                  |
+| `redeployAfterSync`                                                                                           | No       | Shorthand for `redeployPolicy: "always"` when `redeployPolicy` is omitted.               |
 | `maxSyncFiles`                                                                                                | No       | Maximum number of files copied per sync.                                                 |
 | `maxSyncTotalSize`                                                                                            | No       | Maximum combined size of synced files, in bytes.                                         |
 | `maxSyncBinarySize`                                                                                           | No       | Maximum size of a single binary file, in bytes.                                          |

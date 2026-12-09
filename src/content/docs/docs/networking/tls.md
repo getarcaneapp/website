@@ -32,7 +32,7 @@ You'll need a domain name, a valid certificate and private key, and access to Ar
 
    Arcane won't start with `ARCANE_TLS_ENABLED=true` unless both the cert and key files are set.
 
-2. Optionally, set `ARCANE_PORT` (default `3552`) and `ARCANE_LISTEN` (leaving it empty binds all interfaces).
+2. Optionally, set `ARCANE_PORT` (default `3552`) and `ARCANE_LISTEN` (leaving it empty binds all interfaces; accepts a host or `host:port` such as `:80`, `0.0.0.0:80`, or `[::1]:80`, which overrides `ARCANE_PORT`).
 3. Restart Arcane.
 4. Open your `https://` URL and verify the browser shows a valid certificate.
 

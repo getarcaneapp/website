@@ -40,6 +40,10 @@ Deploy options:
 > [!NOTE]
 > Arcane prefixes declared resource names with the stack name. Config and secret names also depend on their content, so changes create new objects without modifying Docker's immutable originals.
 
+### Global variables and `COMPOSE_FILE`
+
+Swarm stacks load the environment's global [Variables](/docs/docker/variables) (including variables marked **Inject into all containers**) and support `COMPOSE_FILE`, `COMPOSE_ENV_FILES`, and `COMPOSE_DISABLE_ENV_FILE` in `.env`, matching Compose projects. Single-file GitOps stack syncs that reference additional files via `COMPOSE_FILE` or `COMPOSE_ENV_FILES` require **Sync Files** to be enabled.
+
 ### Update or remove a stack
 
 1. Open the stack from **Swarm → Stacks**.
@@ -47,7 +51,7 @@ Deploy options:
 3. Update the Compose or `.env` file.
 4. Click **Save**.
 
-**Down** removes the stack's services, networks, configs, and secrets but keeps its saved files, so **Up** can deploy it again. **Delete** removes the stack. Both are on the stack detail page and the row menu.
+**Force update** (requires `swarm-stacks:update`) restarts every service in a running stack on the newest image for its current tag using saved registry credentials. **Down** removes the stack's services, networks, configs, and secrets but keeps its saved files, so **Up** can deploy it again. **Delete** removes the stack. All are on the stack detail page.
 
 ### View a stack's saved source
 
@@ -75,6 +79,7 @@ Manage individual services here, including raw spec updates and removal. To crea
 The service detail page shows overview data, live logs, tasks, environment and label config, ports and networks, virtual IPs, and storage where present.
 
 - **Scale:** for replicated services, enter a replica count and click **Scale**. Global services don't take replica counts.
+- **Force update:** restarts tasks on the newest image for the service's current tag (equivalent to `docker service update --force` with a fresh registry lookup using saved credentials; digest-pinned images simply restart). Requires `swarm-services:update`.
 - **Rollback:** server-side rollback to the previous service version, useful after a failed rollout or bad image update.
 
 ## Tasks

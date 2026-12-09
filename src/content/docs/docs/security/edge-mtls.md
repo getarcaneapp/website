@@ -116,4 +116,4 @@ For 15 minutes after an enrollment, the Manager will only re-send the same certi
 
 ### Key types
 
-New CAs and agent keys use **ML-DSA-87**, a post-quantum signature algorithm. Existing ECDSA P-384 CAs still work: enrolled agents keep their P-384 certificates until renewal, then switch to an ML-DSA-87 key. Note that ML-DSA certificates require **TLS 1.3** on every hop, so TLS 1.2-only proxies will break them.
+New CAs and agent keys use **ML-DSA-87**, a post-quantum signature algorithm. Existing ECDSA P-384 CAs are archived as `ca-legacy.crt` and stay trusted until the next manager restart after all legacy agents re-enroll with ML-DSA-87 keys. Note that ML-DSA certificates require **TLS 1.3** on every hop, so TLS 1.2-only proxies will break them.

@@ -25,7 +25,7 @@ Open **Images** in the sidebar. The table shows each image's tag, ID, size, and 
 
 ## Inspect an image
 
-Click the image's name, ID, or **Inspect**. The detail page shows tags, configuration, layer history, vulnerability results, and labels.
+Click the image's name, ID, or **Inspect**. The detail page shows tags, configuration, layer history, vulnerability results, and labels. The overview also groups matching containers by Compose project or Swarm stack, showing their status with links to each project, stack, and container.
 
 - **History** tab: layer IDs, creation time, size, command, tags, and comments. Use it to see how an image was built, or to compare images after a rebuild.
 - **Attestations** tab: in-toto attestations, which are signed statements published with an image, such as build provenance or an SBOM. Filter by platform and predicate type. Open one for its digest, media type, statement type, subject, platform, and size.
@@ -64,8 +64,9 @@ Arcane also checks on the [Auto Updates](/docs/docker/auto-updates) schedule. Up
 
 - **Version Update**: a newer version tag is available.
 - **Digest Update**: the same tag now points to a different build. Its digest (the registry's content hash for one exact image) changed. Common with tags like `latest`.
+- **Source Update**: a Git-built image's upstream branch or tag has newer commits. Updating rebuilds the image from its saved [build settings](/docs/docker/image-builds#updates-for-git-built-images).
 
-If updates don't appear, check that Arcane can reach the registry and has its credentials.
+Arcane tries any registry mirrors configured on the Docker daemon before falling back to upstream registries. If updates don't appear, check that Arcane can reach the registry (or mirror) and has its credentials.
 
 ### Release notes
 
