@@ -40,6 +40,10 @@ On the project page, use **Build** or **Build & Deploy** for Compose services wi
 
 A **Git repository** source automatically uses the credentials of any enabled [Git repository](/docs/docker/git-sync#connect-a-repository) with the same URL; otherwise Arcane clones it anonymously. To add files to the workspace, upload them in the **Files** tab (files of any size are accepted).
 
+### Updates for Git-built images
+
+Git builds loaded locally (from **Images → Builds** or Compose `build:` services with a Git context) are stamped with their build ID and source commit (`com.getarcaneapp.arcane.build.id`, `com.getarcaneapp.arcane.build.revision`, and `org.opencontainers.image.revision`). When the remote branch or tag moves to a newer commit, Arcane flags the image with a **Source Update** badge. Running **Update**, project update, or [Auto Updates](/docs/docker/auto-updates) rebuilds the image with its original build settings and recreates its containers.
+
 <ScreenshotFrame
   name="image-builds"
   alt="A completed local Docker image build with its context files and output."

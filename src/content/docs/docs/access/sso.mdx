@@ -64,7 +64,7 @@ In list-form `environment:` entries, don't wrap values in quotes. The quotes bec
 </TabItem>
 </Tabs>
 
-Arcane creates an OIDC user the first time someone signs in. You can disable local login so everyone signs in through your provider.
+Arcane creates an OIDC user the first time someone signs in, and syncs their display name and email from OIDC claims on every subsequent login (email updates require `email_verified: true` when account merging is enabled, or `email_verified` true/omitted when it's off). You can disable local login so everyone signs in through your provider.
 
 ## Skip the login screen
 

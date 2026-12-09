@@ -56,7 +56,7 @@ The recovery key encrypts system and volume backups. Without it, snapshots can't
 2. Copy the key and store it outside Arcane. It isn't shown again.
 3. Confirm the key to save it.
 
-Arcane keeps a copy of the key for scheduled jobs. You can also use **Import recovery key** to bring in a key from another installation, or **Reset recovery key** to replace it.
+Arcane keeps a copy of the key for scheduled jobs. You can also use **Import recovery key** to bring in a key from another installation, **Verify recovery key** to test the stored key or a typed key read-only against every local and S3 repository (including other instances' volume roots), or **Reset recovery key** to replace it.
 
 > [!WARNING]
 > Losing the recovery key makes the snapshots unrecoverable. Arcane refuses to reset the key while system backups made with the current key still exist, because only the key that created them can open them.
@@ -67,6 +67,14 @@ Volume backups made before any recovery key use a password derived from `ARCANE_
 
 > [!WARNING]
 > Keep your original `ARCANE_ENCRYPTION_KEY` until you've confirmed older volume backups open with the recovery key. A recovery key imported on a fresh installation can't unlock a repository that still uses the old password.
+
+## Backup storage overview
+
+The **Backup storage** card at the top of **System → Backups** summarizes space across all backup repositories:
+
+- Total size stored alongside space saved by Rustic compression and deduplication.
+- Snapshot count, compression and deduplication ratios, and the last successful backup.
+- **View breakdown** lists each local and S3 repository grouped by environment (including remote agents that report stats), with a manual refresh action. Stats refresh automatically after each backup, forget, or prune.
 
 ## Volume backups
 
@@ -214,10 +222,12 @@ System backups save Arcane's own application data and runtime configuration, so 
 
 Requirements:
 
-- SQLite.
+- SQLite or PostgreSQL.
 - Arcane running in Docker, with `/app/data` mounted.
 - Local Docker daemon access.
 - A [recovery key](#recovery-key).
+
+PostgreSQL backups use a built-in logical dump (`pg_dump` and `psql` aren't required). Restores run in a single transaction, roll back on error, and attach the restore helper to Arcane's user-defined Docker networks (or `host` networking) so it can reach Compose-networked PostgreSQL after Arcane stops.
 
 ### Create and schedule system backups
 

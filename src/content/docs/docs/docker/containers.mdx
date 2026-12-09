@@ -25,7 +25,7 @@ Open **Containers** in the sidebar. The table shows name, ID, image, and status.
   decoding="async"
 />
 
-Long port lists collapse behind a `+N` expander. In the view options menu, you can hide exposed-only ports to show only published host mappings, or turn on **Show Swarm Task Hostnames** on Swarm hosts to display task hostnames in the list (search and sort still use Docker names). To select a range of rows on the current page, check one box and **Shift**-click another.
+Long port lists collapse behind a `+N` expander. Use the **Status** filter (**Running**, **Stopped**, **Unhealthy**) or click the **Running** and **Stopped** stat cards above the table to filter by state, and use the **Group by** menu in the toolbar to group rows by **Project** or **Environment**. In the view options menu, you can hide exposed-only ports to show only published host mappings, or turn on **Show Swarm Task Hostnames** on Swarm hosts to display task hostnames in the list (search and sort still use Docker names). To select a range of rows on the current page, check one box and **Shift**-click another.
 
 ### Filter by Docker label
 
@@ -115,7 +115,7 @@ Arcane remembers your shell and user choice per Compose service (or container na
 
 Open the container's **Logs** tab. Use **Search** to filter lines and the line-count menu to choose how far back to load, from **50 lines** to **All logs**. JSON and logfmt entries render as structured rows while keeping multiline messages like stack traces together, stderr lines carry a marker, and small CPU and memory monitors sit alongside the output.
 
-Open **Display** to toggle **Auto-scroll**, **Timestamps**, **Raw output** (original line text instead of parsed rows), and **Auto-start** (stream when the tab opens). Project logs also offer **Stream labels**, which show the service name on each line.
+Open **Display** to toggle **Auto-scroll**, **Timestamps**, **Raw output** (original line text instead of parsed rows), and **Auto-start** (stream when the tab opens). Scrolling up automatically pauses auto-scroll and shows a **Jump to bottom** button; returning to the bottom resumes following. Project logs also offer **Stream labels**, which show the service name on each line.
 
 <ScreenshotFrame
   name="container-logs"

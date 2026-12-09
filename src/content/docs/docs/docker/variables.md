@@ -1,9 +1,9 @@
 ---
 title: "Variables"
-description: "Define reusable key/value pairs and secrets available to all your projects."
+description: "Define reusable key/value pairs and secrets available to all your projects and Swarm stacks."
 ---
 
-Use variables for values that several Compose projects share, such as a domain name, timezone, or database password.
+Use variables for values that several Compose projects or Swarm stacks share, such as a domain name, timezone, or database password.
 
 ## Add a variable
 
@@ -26,7 +26,7 @@ Keys must be valid POSIX environment names: letters, digits, and underscores, no
 
 By default, a variable is only used for `${VAR}` substitution in Compose files. Containers don't see it unless a service passes it on, for example `environment: - DOMAIN=${DOMAIN}`.
 
-Turn on **Inject into all containers** to also add the variable to every container's environment in every project. A service's own `environment` value for the same key wins. Injected variables show an **Injected** badge in the table.
+Turn on **Inject into all containers** to also add the variable to every container's environment in every project and Swarm stack. A service's own `environment` value for the same key wins. Injected variables show an **Injected** badge in the table.
 
 > [!NOTE]
 > Variables created before this option existed keep their old behavior: they are injected into all containers. Edit a variable and turn the option off to make it substitution-only.

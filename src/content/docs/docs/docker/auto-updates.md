@@ -21,7 +21,7 @@ Schedules are five-field cron expressions (`minute hour day month weekday`) or d
 
 Requirements:
 
-- Images must come from registries Arcane can reach. Store private credentials under [Container Registries](/docs/docker/images#private-registries).
+- Images must come from registries Arcane can reach, or be local Git builds from **Images → Builds** or Compose `build:` with a Git context (see [Updates for Git-built images](/docs/docker/image-builds#updates-for-git-built-images)). Store private registry credentials under [Container Registries](/docs/docker/images#private-registries).
 - Arcane must be able to recreate each container with the same ports, mounts, environment, and labels.
 - On Podman hosts, Quadlet containers are skipped so they stay under systemd's control. Use [Podman auto-update](/docs/podman/auto-update) for those.
 
@@ -72,7 +72,18 @@ Compose values outside `0`–`8760` are rejected, while labels above `8760` are 
 
 ## Apply updates by hand
 
-Open **Updates**. It lists pending updates from every agent, in **Containers** and **Projects** tabs. **Release notes** in a row's menu opens the new version's release notes; see [Release notes](/docs/docker/images#release-notes).
+Open **Updates**. It lists pending updates from every agent in **Containers** and **Projects** tabs, plus an **Overview** tab summarizing update history across all environments. **Release notes** in a row's menu opens the new version's release notes; see [Release notes](/docs/docker/images#release-notes).
+
+### Overview tab
+
+The **Overview** tab (requires `image-updates:list`) summarizes update history over the last 30 or 90 days across all environments:
+
+- **Updates per day:** bar chart of applied and failed updates with hover tooltips.
+- **Totals:** updates applied, containers updated, projects updated, failed updates, and updates blocked by the vulnerability gate.
+- **Most updated:** top 10 containers and top 10 projects by update count.
+- **Recent updates:** the last 10 updated containers and the image each moved to.
+
+When there are no pending updates, **Updates** opens on **Overview** automatically.
 
 | Action                               | What it does                                                                                                                                                                    |
 | ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
