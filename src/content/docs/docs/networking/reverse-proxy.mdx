@@ -143,13 +143,12 @@ The gRPC router takes `POST /api/tunnel/connect`; everything else, including Web
 
 ### 3. Point the agent at that URL
 
-`ARCANE_MANAGER_API_URL` should match `ARCANE_APP_URL`. See [Remote Agents](/docs/remote/agents) if you haven't created the agent yet.
+New enrollment tokens use the Manager's `ARCANE_APP_URL` by default. For a separate agent hostname, set `ARCANE_AGENT_URL` on the Manager before creating tokens. If you use a [dedicated agent listener](/docs/remote/agents#dedicated-agent-listener), forward both the agent hostname's HTTP and gRPC routes to that listener, not the dashboard port.
 
 ```yaml
 environment:
   - ARCANE_AGENT=true
   - ARCANE_AGENT_TRANSPORT=auto
-  - ARCANE_MANAGER_API_URL=https://arcane.example.com
   - ARCANE_AGENT_TOKEN=arc_etkn_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 ```
 
