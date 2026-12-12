@@ -9,12 +9,10 @@ Use Docker Swarm instead of Compose projects when an app should run on several h
 
 ## Get started
 
-1. Connect each host as a [Remote Agent](/docs/remote/agents).
-2. Open **Swarm → Cluster** to see each agent's Swarm role. [Initialize a Swarm](/docs/remote/swarm-cluster#initialize-a-swarm) on one if needed.
-3. Add hosts with **Easy Join** from a manager's row on the Cluster page, or an agent's detail page or row menu. Arcane fills in the manager address and join token.
-4. Create the app's **Configs** and **Secrets**.
-5. Deploy from **Stacks**.
-6. Check rollout health and logs under **Services** and **Tasks**.
+- **Already have a Swarm?** Connect a Swarm manager through the local Docker socket or pair it as a [Remote Agent](/docs/remote/agents#add-an-agent). For node-local resources, [deploy a global agent service](/docs/remote/swarm-nodes-agents#deploy-a-global-agent-service) once to cover current and future workers.
+- **Already have Arcane agents?** [Initialize a Swarm](/docs/remote/swarm-cluster#initialize-a-swarm) on one host if needed, then use [Easy Join](/docs/remote/swarm-cluster#easy-join-remote-agents) to add the others to the cluster.
+
+Open **Swarm → Cluster** to check each agent's role. Create the app's **Configs** and **Secrets**, deploy from **Stacks**, then check rollout health and logs under **Services** and **Tasks**.
 
 <ScreenshotFrame
   name="swarm-setup"

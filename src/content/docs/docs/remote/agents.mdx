@@ -47,7 +47,7 @@ volumes:
   arcane-data:
 ```
 
-New enrollment tokens include the URL from `ARCANE_AGENT_URL` or, by default, `ARCANE_APP_URL` on the Manager. If the token doesn't contain a URL or you use an existing agent API key, set `ARCANE_MANAGER_API_URL` on the agent. On first start it trades the enrollment token for its own agent key and stores that key, encrypted, in `/app/data`. Keep `/app/data` on a persistent volume. Without it, the agent enrolls again on every restart: a used single-use token is refused, and a multi-use token creates another agent.
+New enrollment tokens include the URL from `ARCANE_AGENT_URL` or, by default, `ARCANE_APP_URL` on the Manager. If the token doesn't contain a URL or you use an existing agent API key, set `ARCANE_MANAGER_API_URL` on the agent. On first start it trades the enrollment token for its own agent key and stores that key, encrypted, in `/app/data`. Keep `/app/data` on a persistent volume. Without it, the agent enrolls again on every restart: a used single-use token is refused, and a multi-use token can create another agent. If the Swarm node already has a registration, Arcane refuses to replace it. Use [Re-enroll an agent](#re-enroll-an-agent) to recover it.
 
 An existing agent API key (`arc_…`, not `arc_etkn_…`) in `ARCANE_AGENT_TOKEN` still works as-is.
 
@@ -115,7 +115,9 @@ On the agent's **Connection & Agent** tab, check the live tunnel diagram. **List
 
 ## Enroll many hosts with one token
 
-If you're adding several hosts at once, you can skip creating each agent ahead of time. Every host that enrolls registers its own agent named after the host, and if it's a Swarm node in a cluster Arcane already manages, it gets linked to that node automatically.
+If you're adding several hosts at once, you can skip creating each agent ahead of time. Each host registers its own agent named after the host.
+
+For an existing Docker Swarm, connect a Swarm manager through the local Docker socket or [pair it separately](#add-an-agent) with its own deployment token. Then [deploy a global agent service](/docs/remote/swarm-nodes-agents#deploy-a-global-agent-service) with a shared token for current and future workers.
 
 <Steps>
 
