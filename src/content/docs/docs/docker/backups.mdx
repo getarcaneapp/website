@@ -177,6 +177,8 @@ Each run reads Docker's current volume list, and you can enable **Ignore anonymo
 
 Back up a Compose project's files and the data of its selected volumes together as one snapshot. When the project's containers are stopped during the snapshot, the files and volumes restore to the same point in time.
 
+To undo a Compose or override edit without restoring volume data, use [Compose version history](/docs/docker/projects#compose-version-history) in the project editor. It doesn't require a backup destination.
+
 ### Create a project backup
 
 1. Open a project and select its **Backups** tab.
