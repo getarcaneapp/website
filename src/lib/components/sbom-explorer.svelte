@@ -7,6 +7,8 @@ import { AlertTriangleIcon, BoxIcon, CpuIcon, DownloadIcon } from '#lib/icons/in
 import type { SbomMetadata, SpdxDocument } from '#lib/types/sbom.type.js';
 import { extractDisplayPackages } from '#lib/types/sbom.type.js';
 
+let _props: Astro.ClientDirectives = $props();
+
 const archFiles = {
 	amd64: 'linux_amd64.spdx.json',
 	arm64: 'linux_arm64.spdx.json',

@@ -4,6 +4,8 @@ import * as Table from '#lib/components/ui/table/index.js';
 import * as Tabs from '#lib/components/ui/tabs/index.js';
 import { DownloadIcon } from '#lib/icons/index.js';
 
+let _props: Astro.ClientDirectives = $props();
+
 type FileEntry = { key: string; size: number; modified: string };
 
 const PREFIXES = [

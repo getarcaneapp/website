@@ -16,6 +16,8 @@ import {
 } from './heartbeat/stats';
 import StatsDialog from './heartbeat/stats-dialog.svelte';
 
+let _props: Astro.ClientDirectives = $props();
+
 const HISTORY_WINDOW = 14;
 const TOP_VERSIONS = 3;
 const DONUT_RADIUS = 44;
