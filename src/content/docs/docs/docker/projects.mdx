@@ -228,6 +228,8 @@ If two or more custom files are equally likely, Arcane reports the folder as amb
 
 ### Compose environment variables
 
+For shared values, use [Variables & Secrets](/docs/docker/variables). Reference a provider key such as `${DB_PASSWORD}` directly in the Compose file. You don't need to copy its value into the project's `.env`.
+
 Arcane honors these Docker Compose [pre-defined environment variables](https://docs.docker.com/compose/how-tos/environment-variables/envvars/) in the project's `.env`:
 
 | Variable                                            | Effect                                                                                                                                                              |

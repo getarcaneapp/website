@@ -117,17 +117,64 @@ arcane-cli projects destroy my-project
 
 ## Variables
 
-Add a global variable for every agent, or pass `--agent <id>` once per agent to limit it. Without `--inject` it's only used for `${VAR}` substitution; see [Variables](/docs/docker/variables#substitution-or-injection):
+Create a variable for every agent, or repeat `--agent <id>` to limit its scope. Without `--inject`, it's only used for [Compose substitution](/docs/docker/variables#substitution-or-injection). Use the ID from `list` to update or delete it:
 
 ```bash
 arcane-cli variables create --key DOMAIN --value example.com
+arcane-cli variables list
+arcane-cli variables update <id> --value staging.example.com
+arcane-cli variables delete <id>
 ```
 
-Push variables to every agent now, or show the last sync result with `--status`:
+Resend variables and cached provider keys to agents, or check the last sync result. To fetch new values from a provider, use [provider refresh](#external-providers) instead.
 
 ```bash
 arcane-cli variables sync
+arcane-cli variables sync --status
 ```
+
+## Secrets
+
+`variables list` shows plain variables. `secrets list` shows manual secrets and keys from enabled providers, including their agent scope, without printing values.
+
+```bash
+arcane-cli secrets create --key DB_PASSWORD --value "$DB_PASSWORD"
+arcane-cli secrets list
+arcane-cli secrets update <id> --value "$NEW_PASSWORD"
+arcane-cli secrets delete <id>
+```
+
+Use the ID from `secrets list` to update or delete a manual secret. Existing scripts using `variables create --secret` still work.
+
+### External providers
+
+Run `arcane-cli secrets providers presets` to see preset IDs and field names. This example connects [Vault or OpenBao](/docs/docker/variables#example-vault-or-openbao) to the local agent (`0`). Set `VAULT_TOKEN` in your shell first. `--credentials-file -` reads `KEY=VALUE` lines from standard input.
+
+```bash
+printf 'token=%s\n' "$VAULT_TOKEN" | arcane-cli secrets providers create \
+  --name postgres --preset vault-kv2 --agent 0 \
+  --input baseUrl=https://vault.example.com:8200 \
+  --path apps/postgres --credentials-file -
+```
+
+Use `--definition-file provider.yaml` instead of `--preset` for a [custom definition](/docs/docker/variables#custom-definitions). Omit `--agent` on creation to target all agents.
+
+Use the provider ID from `list`. `test` previews keys; `refresh` fetches and syncs the current values. After rotating a secret, recreate services that use it.
+
+```bash
+arcane-cli secrets providers list
+arcane-cli secrets providers test --id <id>
+arcane-cli secrets providers refresh <id>
+```
+
+To change the scope, repeat `--agent <id>` or use `--agent all`. To pause a provider, use `update <id> --disabled`; re-enable it with `--disabled=false`.
+
+```bash
+arcane-cli secrets providers update <id> --agent 0 --key-prefix PROD_
+arcane-cli secrets providers delete <id>
+```
+
+When updating inputs, repeat `--input key=value` for **every** input you want to keep. Omitted credentials are retained unless you change the destination or definition. Deleting a provider removes its Arcane configuration, not the upstream secrets.
 
 ## Images and volumes
 

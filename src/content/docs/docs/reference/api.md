@@ -77,9 +77,22 @@ Chunks default to 10 MB (configurable per session from 1 to 50 MB), so requests 
 
 Sending `multipart/form-data` directly to the consuming endpoints still works but is deprecated. The web UI and `arcane-cli` use chunked sessions.
 
+## External secret providers
+
+[Providers](/docs/docker/variables#external-secret-providers) are managed on the manager under `/api/variables/providers`, even when scoped to specific agents. Use the provider ID returned by `GET /api/variables/providers`.
+
+| Method | Path relative to `/api/variables/providers` | Purpose |
+| --- | --- | --- |
+| `GET` | `/presets` | List presets and their YAML definitions. |
+| `POST` | `/validate` | Validate custom YAML without fetching secrets. |
+| `POST` | `/test` | Test a configuration or saved provider and return key names, not values. |
+| `POST` | Base path | Create a provider. |
+| `GET`, `PATCH`, `DELETE` | `/{id}` | Read, update, or remove a provider. |
+| `POST` | `/{id}/refresh` | Fetch current values and sync them to the selected agents. |
+
 ## Inbound Webhooks
 
-Use a webhook when an external system, such as GitHub Actions or another CI job, needs to trigger Arcane without a logged-in session. A webhook can target a single container update, a project redeploy, an agent-wide updater run, or a Git Sync run.
+Use a webhook when an external system, such as GitHub Actions or another CI job, needs to trigger Arcane without a logged-in session. A webhook can target a single container update, a project redeploy, an agent-wide updater run, a Git Sync run, or a secret provider refresh.
 
 Trigger it with a POST to its tokenized public endpoint:
 
@@ -87,8 +100,10 @@ Trigger it with a POST to its tokenized public endpoint:
 curl -X POST "https://arcane.example.com/api/webhooks/trigger/arc_wh_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-A valid trigger returns `202 Accepted` and `{"success": true, "data": {"status": "accepted"}}` right away, so CI jobs don't wait on an open connection. The deploy, sync, or update runs in the background; its outcome is recorded in the Event Log, not the HTTP response.
+A valid trigger returns `202 Accepted` and `{"success": true, "data": {"status": "accepted"}}` right away, so CI jobs don't wait on an open connection. The action runs in the background; its outcome is recorded in the Event Log, not the HTTP response.
 
 The token in the URL is the credential. It's shown once at creation, and Arcane only stores a hash. Disabled webhooks return `403`, and unknown or invalid tokens return `404`.
 
 Create and manage webhooks in **System → Webhooks**. The list shows webhooks from every agent, and **Agent** sets where a new webhook runs.
+
+For secret rotation, select the manager's local agent (`0`), choose **Provider** as the target type, select **Refresh**, and choose the provider. Creating or enabling this webhook requires the global `variables:providers:refresh` permission. A refresh does not redeploy services.

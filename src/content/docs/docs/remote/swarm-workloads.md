@@ -42,7 +42,7 @@ Deploy options:
 
 ### Global variables and `COMPOSE_FILE`
 
-Swarm stacks load the environment's global [Variables](/docs/docker/variables) (including variables marked **Inject into all containers**) and support `COMPOSE_FILE`, `COMPOSE_ENV_FILES`, and `COMPOSE_DISABLE_ENV_FILE` in `.env`, matching Compose projects. Single-file GitOps stack syncs that reference additional files via `COMPOSE_FILE` or `COMPOSE_ENV_FILES` require **Sync Files** to be enabled.
+Swarm stacks load [Variables & Secrets](/docs/docker/variables), including external provider keys and variables marked **Inject into all containers**, and support `COMPOSE_FILE`, `COMPOSE_ENV_FILES`, and `COMPOSE_DISABLE_ENV_FILE` in `.env`, matching Compose projects. Single-file GitOps stack syncs that reference additional files via `COMPOSE_FILE` or `COMPOSE_ENV_FILES` require **Sync Files** to be enabled.
 
 ### Update or remove a stack
 

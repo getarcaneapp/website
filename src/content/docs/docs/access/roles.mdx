@@ -218,6 +218,13 @@ See [Permissions](/docs/reference/permissions) for every permission, what it req
 
 ### Special cases
 
+[External secret providers](/docs/docker/variables#external-secret-providers) have separate global permissions from manual variables. Agent scope controls where values are delivered, not who can manage the provider.
+
+- `variables:providers:list` and `variables:providers:read` cover provider metadata, presets, and definition validation. They don't reveal saved credentials or fetched values.
+- `variables:providers:create`, `variables:providers:update`, and `variables:providers:delete` manage provider configurations.
+- `variables:providers:refresh` allows testing and refreshing a saved provider. Testing an unsaved or modified configuration also requires create or update permission, respectively.
+- Creating, updating, or testing a new or modified container provider also requires `containers:create` on the manager's local agent (`0`).
+
 | Permission             | Notes                                                                                                                                                                                                                                |
 | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `notifications:*`      | Org-level. Needs a global assignment to manage **System → Notifications**.                                                                                                                                                           |
