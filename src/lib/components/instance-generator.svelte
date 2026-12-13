@@ -22,6 +22,8 @@ import GeneratorFieldInput from './instance-generator/generator-field.svelte';
 import OutputPanel, { type FieldIssue } from './instance-generator/output-panel.svelte';
 import TargetPicker from './instance-generator/target-picker.svelte';
 
+let _props: Astro.ClientDirectives = $props();
+
 type FieldRun = { kind: 'inputs' | 'switches'; fields: GeneratorField[] };
 
 type View = 'configure' | 'output';

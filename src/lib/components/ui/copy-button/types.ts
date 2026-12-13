@@ -4,7 +4,7 @@
 
 import type { WithChildren, WithoutChildren } from 'bits-ui';
 import type { Snippet } from 'svelte';
-import type { HTMLAttributes } from 'svelte/elements';
+import type { HTMLButtonAttributes } from 'svelte/elements';
 import type { ButtonSize, ButtonVariant } from '#lib/components/ui/button/index.js';
 import type { UseClipboard } from '#lib/hooks/use-clipboard.svelte.js';
 
@@ -18,5 +18,4 @@ export type CopyButtonPropsWithoutHTML = WithChildren<{
 	onCopy?: (status: UseClipboard['status']) => void;
 }>;
 
-export type CopyButtonProps = CopyButtonPropsWithoutHTML &
-	WithoutChildren<HTMLAttributes<HTMLButtonElement>>;
+export type CopyButtonProps = CopyButtonPropsWithoutHTML & WithoutChildren<HTMLButtonAttributes>;

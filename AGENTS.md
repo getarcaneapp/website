@@ -40,7 +40,7 @@
 
 - `pnpm dev` or `vp run dev` (Astro dev server on port 3001)
 - `pnpm build` or `vp run build`
-- `pnpm check` (`astro check` + `biome check`)
+- `pnpm check` (`astro sync` generates types, then incremental `svelte-check` uses `tsrs` for Astro, Svelte, and TypeScript, followed by `biome check`)
 - `pnpm lint` (`biome lint`)
 - `pnpm format` (`biome format --write`)
 - `pnpm fix` (`biome check --write`: format, lint fixes, import sorting, Tailwind class sorting)
