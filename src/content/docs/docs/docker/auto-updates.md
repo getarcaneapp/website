@@ -10,12 +10,13 @@ description: "Keep containers and Compose projects on newer images without click
 3. Turn on **Image Update Watcher** and pick or enter a schedule.
 4. Turn on **Auto Update** and set its schedule (requires **Image Update Watcher** to be on).
 5. Optional: set **Update Delay (hours)**. See [Delay new images](#delay-new-images).
-6. Optional: set **Auto Update Mode**:
-   - **Exclude** (default): updates every container except the ones you list.
-   - **Include**: opt-in mode. Only updates containers in the list and containers labeled `com.getarcaneapp.arcane.updater=true`.
-7. Click **Save**.
+6. Under **Containers to Update**, choose **All except the listed ones** (default) or **Only the listed ones**. The second option also includes containers labeled `com.getarcaneapp.arcane.updater=true`.
+7. Click **Choose containers** to edit the list. Search by name, select individual containers or **Select all matching**, then click **Apply**.
+8. Click **Save**.
 
 To scan new images first and block the ones with too many vulnerabilities, see [Block vulnerable updates](/docs/security/vulnerability-scans#block-vulnerable-updates).
+
+To patch OS packages without waiting for a new image from the publisher, use [Scheduled Image Patching](/docs/security/scheduled-image-patching). It runs on a separate schedule but respects the same container selection and `updater=false` label.
 
 Schedules are five-field cron expressions (`minute hour day month weekday`) or descriptors like `@daily` and `@every 6h`. They run in the timezone shown in the schedule dialog; set `TZ` to change it (see [Timezone and scheduled jobs](/docs/reference/environment-variables#timezone-and-scheduled-jobs)). Arcane doesn't enforce a minimum interval, so avoid very frequent checks against rate-limited registries.
 

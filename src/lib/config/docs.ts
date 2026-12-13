@@ -110,6 +110,7 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 		label: 'Security',
 		items: [
 			doc('security/vulnerability-scans'),
+			doc('security/scheduled-image-patching'),
 			doc('security/socket-proxy'),
 			doc('security/edge-mtls'),
 			doc('security/verify-artifacts')

@@ -119,7 +119,7 @@ Set `TZ` to an [IANA timezone name](https://en.wikipedia.org/wiki/List_of_tz_dat
 TZ=America/New_York
 ```
 
-This covers image update checks, auto-updates, vulnerability scans, scheduled pruning, GitOps sync, and environment health checks. Without `TZ`, Arcane uses the container's local time (UTC on the official images). Schedule dialogs show the timezone in use.
+This covers image update checks, auto-updates, vulnerability scans, [scheduled image patching](/docs/security/scheduled-image-patching), scheduled pruning, GitOps sync, and environment health checks. Without `TZ`, Arcane uses the container's local time (UTC on the official images). Schedule dialogs show the timezone in use.
 
 Set job intervals and cron expressions in the Settings UI or with [settings overrides](#settings-overrides).
 

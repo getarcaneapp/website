@@ -38,6 +38,12 @@ Attestations need a registry tag or digest Arcane can resolve, so local-only ima
 2. Enter the target repository and tag. Without a tag, Docker uses `latest`.
 3. Click **Save**.
 
+## Patch an image
+
+Choose **Patch** from the image's row menu to fix OS packages in a new local image. A manual patch leaves running containers alone. See [Vulnerability Scans](/docs/security/vulnerability-scans#4-patch-the-image) for Docker requirements and verification.
+
+To keep a patched tag current when the publisher updates the original image, see [Scheduled Image Patching](/docs/security/scheduled-image-patching#follow-the-original-image).
+
 ## Remove an image
 
 1. Click the trash icon on the image row.

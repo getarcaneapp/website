@@ -90,13 +90,15 @@ Auto Heal restarts running containers whose Docker healthcheck reports `unhealth
 1. Open **Settings → Automations** and pick the agent.
 2. Under **Monitoring**, turn on **Auto-Heal**. It's off by default.
 3. Optional: change its schedule. The default checks every 5 minutes (`*/5 * * * *`).
+4. Under **Containers to Heal**, choose whether the list includes or excludes containers. Click **Choose containers**, search by name, and select individual containers or **Select all matching**.
+5. Click **Apply**, then save your changes.
 
 | Setting                      | Default   | What it does                                                                                                                           |
 | ---------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | **Max Restarts**             | 5         | Restarts allowed per container within the restart window. After that, Arcane skips the container.                                      |
 | **Restart Window (minutes)** | 30        | How far back restarts are counted.                                                                                                     |
-| **Auto-Heal Mode**           | `exclude` | `exclude` heals every container except the listed ones. `include` only heals listed containers and those with `com.getarcaneapp.arcane.auto-heal=true`. |
-| **Auto-Heal Containers**     | None      | Comma-separated container list. Skipped in `exclude` mode, targeted in `include` mode.                                                 |
+| **Containers to Heal**       | All except the listed ones | **Only the listed ones** restarts only listed containers and those labeled `com.getarcaneapp.arcane.auto-heal=true`. |
+| **Choose containers**        | None      | Lists the containers to skip or include. Use **Selected only** to review your choices. |
 
 Both numbers must be at least 1. Auto Heal also skips Arcane's own container, Arcane's helper containers, and Podman [Quadlet](/docs/podman/quadlets) containers, whose systemd `Restart=` policy handles recovery.
 
