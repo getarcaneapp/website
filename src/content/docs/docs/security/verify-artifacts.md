@@ -3,7 +3,7 @@ title: "Verify Artifacts"
 description: "Verify Arcane release artifacts and container images with Cosign."
 ---
 
-Use [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) to check that an Arcane binary or image is exactly what we published. The public key is at [getarcane.app/cosign.pub](https://getarcane.app/cosign.pub) and in the Arcane GitHub repository root.
+Use [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) to check that an Arcane binary or image is exactly what we published. The ECDSA P-256 public key is available at [getarcane.app/cosign.pub](https://getarcane.app/cosign.pub) and in the [Arcane repository](https://github.com/getarcaneapp/arcane/blob/main/cosign.pub).
 
 > [!NOTE]
 > Signatures cover binaries on GitHub Releases and S3, and container images, for every release after `v1.17.4` and all `next` images.
@@ -59,3 +59,9 @@ cosign verify-blob --key "https://getarcane.app/cosign.pub" --bundle "arcane-cli
    ```bash
    cosign verify --key "https://getarcane.app/cosign.pub" ghcr.io/getarcaneapp/manager@sha256:...
    ```
+
+## Post-quantum signatures
+
+The commands above verify ECDSA signatures, which are not quantum-resistant. Arcane's use of ML-DSA for authentication does not extend to these release signatures.
+
+Once the release and verification tools support ML-DSA, the Arcane release pipeline can sign the same checksum files and image digests with both algorithms. Publishing the ML-DSA key separately would let updated clients require both signatures for new releases while keeping `cosign.pub` available to verify older releases.
