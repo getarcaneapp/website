@@ -17,16 +17,28 @@ A project has one sync. To change direction, disconnect it and create a new one.
 2. Enter the repository URL and a name.
 3. Optional: set **Git Provider** to **GitHub**, **GitLab**, **Gitea / Forgejo**, or **Bitbucket**. It sets the link format for files and commits. The default, **Detect from URL**, guesses it from the repository URL.
 4. Choose an **Authentication Type**:
-   - **HTTP (Username/Token)**: a username and personal access token.
-   - **SSH Key**: use this if you already connect to Git over SSH.
+   - **None** for a public repository that doesn't need credentials.
+   - **Saved credential** to use a [shared login](#reuse-git-credentials). Choose it by name and host.
+   - **HTTP (Username/Token)** or **SSH Key** to store the login on this repository only.
 5. For SSH, choose a **Host Key Verification** mode:
    - **Accept New** (default): accept the server's key on first connect and save it.
    - **Strict**: only connect if the server key is already known.
-   - **Skip Verification**: no check. Insecure.
-6. Save. For **Push**, the credentials need write access to the branch.
+   - **Skip Verification**: no check. Insecure and unavailable for saved SSH credentials.
+6. Save. **Push** and **Pull and push** need write access to the branch.
 
 > [!NOTE]
 > In the official images, Arcane keeps its own `known_hosts` at `/app/data/.ssh/known_hosts`. Set `SSH_KNOWN_HOSTS` to use another path.
+
+### Reuse Git credentials
+
+1. Open **Git Syncs → Git Repositories → Credentials** and click **Add credential**.
+2. Enter a name and the **Allowed Git host**, such as `git.example.com` or `git.example.com:2222`. Don't include a scheme or repository path.
+3. Choose **HTTPS** and enter a username and token or password, or choose **SSH** and paste the private key and its passphrase, if any. Save the credential.
+4. On **Repositories**, add or edit each repository and select the saved credential under **Authentication Type**. The protocol, host, and port must match. Arcane doesn't choose a credential automatically.
+
+To rotate a token or key, edit the credential once. All linked repositories use the replacement. The **Credentials** table shows how many repositories use each login and when it last changed. To change the host or protocol, create a new credential and relink the repositories. You can delete the old one once its count reaches zero.
+
+Existing repositories keep their own login until you select a saved credential. Selecting one replaces the repository's stored login. The [commit identity](#set-the-commit-identity) stays with the repository.
 
 ## Pull from Git
 
@@ -195,6 +207,30 @@ A file changed on both sides is a conflict. Arcane pauses the sync as **Needs at
 Either choice applies only to the conflicting files. All other changes still sync both ways. Arcane never force-pushes; the losing version stays in Git history when it was committed.
 
 Disconnecting a two-way sync stops pulling and pushing. The project, its files, and the repository history are kept.
+
+## Trigger syncs from Git
+
+For a repository that contains several projects, create one [inbound webhook](/docs/reference/api#project-and-gitops-targets) in **System → Webhooks**. Choose the agent, **GitOps → Sync**, and **Repository**. Select the repository and turn on **Only sync when managed files change**.
+
+For example, if a push changes `media/jellyfin/compose.yaml` but not `media/sonarr/compose.yaml`, Arcane can skip Sonarr. With **Sync Files** on, changes anywhere in the synced folder count. If Arcane can't compare revisions, it runs the normal sync.
+
+## Check for drift
+
+The **Drift** column on **Git Syncs** answers a different question from sync status: does the project still match what Arcane last synced and deployed? A new commit upstream isn't local drift. Scheduled checks run even when the branch hasn't changed.
+
+Click the badge to see the last check time and affected files or services. **Check drift** inspects the project on its agent without changing files or containers.
+
+| Drift | What it means |
+| --- | --- |
+| **In sync** | The checks that apply to this project found no differences. |
+| **Configuration drift** | A managed file changed, went missing, or reappeared after removal. |
+| **Runtime drift** | Services, images, replica counts, or container states differ from the last deployment. |
+| **Both** | Arcane found file and runtime differences. |
+| **Unknown** | Arcane doesn't yet have a reliable comparison, for example before the first deployment. |
+
+A files-only sync updates the file comparison without replacing the last deployment. **Never (files only)** skips runtime checks. For **Pull** syncs, local environment overrides and files outside the managed set don't count. **Push** backups don't have a drift check.
+
+Review the differences before taking action. **Sync Now** runs the configured sync direction and redeploy policy. **Redeploy** uses the files already on the agent. Drift alone never triggers either action. You can also [export the results with the CLI](/docs/reference/cli/commands#gitops) or [monitor counts with OpenTelemetry](/docs/settings/opentelemetry#what-arcane-sends).
 
 ## Reference
 

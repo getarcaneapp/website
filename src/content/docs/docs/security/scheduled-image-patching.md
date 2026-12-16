@@ -63,7 +63,18 @@ Compose may need to recreate a dependent service too, for example when it shares
 
 If you enable [Scan Images Before Updating](/docs/security/vulnerability-scans#block-vulnerable-updates), the current limits also apply when Arcane reuses a saved patch or you approve one. If the check fails, the workload stays on its current image. Check the agent's [run history](/docs/docker/activity#review-automation-runs) for scheduled failures.
 
-You need `vulnerabilities:list` and `image-updates:read` to see deployments, and `image-updates:apply` to approve, reject, or roll back.
+### Failed deployments
+
+If a deployment fails after container recreation has already started, Arcane marks the row **Failed** with the error message and **stops trying to auto-redeploy that same patch** on future scheduled runs.
+
+From a **Failed** row's menu:
+
+- Choose **Retry** to try deploying the patch again manually.
+- Choose **Roll back** if the workload was left running on the patched image and a rollback tag was saved.
+
+A newer patch build can still deploy automatically on a later run.
+
+You need `vulnerabilities:list` and `image-updates:read` to see deployments, and `image-updates:apply` to approve, reject, retry, or roll back.
 
 ## Roll back a deployment
 

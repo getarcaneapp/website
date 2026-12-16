@@ -42,6 +42,8 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - arcane-data:/app/data
+      # Optional: mount extra disks read-only so host metrics include them.
+      # - /mnt/data:/mnt/data:ro
 
 volumes:
   arcane-data:
@@ -225,7 +227,7 @@ A disabled agent shows only **Connection & Agent** and **Features**. Offline age
 
 ## Agent settings
 
-Per-agent settings live under **Settings**: **Storage & Limits**, **Docker**, **Security**, **Timeouts**, **Activity**, **Builds**, **Automations**, and **Agent Tunnel**.
+Per-agent settings live under **Settings**: **Storage & Limits**, **Docker**, **Metrics**, **Security**, **Timeouts**, **Activity**, **Builds**, **Automations**, and **Agent Tunnel**.
 
 Pick an agent under **Applying settings for** at the top of each page, or choose all agents to edit them together. Offline agents are left out.
 

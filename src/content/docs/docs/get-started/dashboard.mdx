@@ -61,12 +61,13 @@ Each built-in widget can only appear once on your dashboard. You can hide it, th
 | **Updates**           | Containers and projects with an update available.                                 |
 | **Risk score**        | The vulnerability risk score, its 7-day change, and known exploited findings.     |
 | **Reclaimable**       | Total reclaimable disk space across agents. Hidden by default.                    |
-| **Agents**            | Every agent, as cards or a table (**Card view** / **Table view**).                |
-| **Needs attention**   | Problems across agents, with an action for each.                                  |
+| **Agents**            | Every agent, as cards or a table (**Card view** / **Table view**, with column visibility toggles) showing live host CPU, memory, disk, and temperatures. |
+| **Needs attention**   | Problems across agents, with an action for each. Disk warning and critical thresholds can be tuned per agent under **Settings → Storage & Limits** (defaults: 85% warning, 95% critical; set `0` to turn off). |
 | **Recent activity**   | Recent activity across agents.                                                    |
 | **Upcoming jobs**     | Scheduled jobs that run next.                                                     |
 | **Reclaimable space** | Space held by unused images, build cache, unused volumes, and stopped containers. |
 | **Top memory**        | Running containers using the most memory.                                         |
+| **Top network**       | Running containers with the highest network receive and send traffic.             |
 
 ### Custom widgets
 
@@ -95,6 +96,25 @@ Unlike built-in widgets, you can add as many custom widgets as you like.
 | **Only with updates available** | Containers, projects, and images only.                                           |
 | **Display**                     | **Count** or **List**.                                                           |
 | **Limit**                       | How many items to list. Default 5, up to 50.                                     |
+
+## Resource history and temperatures
+
+Arcane records resource history for hosts, containers, and projects so you can spot spikes over **1h**, **6h**, **24h**, or **7d**:
+
+- **Host charts:** CPU, memory, disk usage, network ingress/egress, load average (1m / 5m / 15m), and host CPU, memory, and disk temperatures (when hardware sensors are available).
+- **Container & project charts:** CPU, memory, and network usage on each container and project detail page.
+
+Configure sampling per agent under **Settings → Metrics**:
+
+| Setting             | Default | What it does                                                                                   |
+| ------------------- | ------- | ---------------------------------------------------------------------------------------------- |
+| **Metrics History** | On      | Records host, container, and project usage. Turning it off keeps existing history.             |
+| **Sample Interval** | `30` s  | Seconds between samples (`10`–`3600`). Shorter intervals give finer charts but use more disk.  |
+| **Metrics Retention** | `7` d | Days of samples to keep before cleanup deletes them (`1`–`90`).                                |
+
+You can also toggle history on an agent with `ARCANE_METRICS_ENABLED`. To include extra host drives in disk usage metrics, mount them read-only into the agent container (for example, `- /mnt/data:/mnt/data:ro`).
+
+Want alerts when CPU, memory, disk, or CPU temperature stays too high? Set thresholds on the same page — see [Metrics alerts](/docs/settings/notifications#metrics-alerts).
 
 ## Pin from other pages
 

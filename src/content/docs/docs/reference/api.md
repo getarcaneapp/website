@@ -49,6 +49,8 @@ curl -X GET "https://arcane.example.com/api/agents/0/projects" \
   -H "X-Api-Key: your-api-key-here"
 ```
 
+Environment (agent) API keys are strictly bound to their own agent and return `403 Forbidden` if used against a different agent.
+
 > [!TIP]
 > You can also use the official [arcane-cli](/docs/reference/cli/install) client.
 
@@ -92,7 +94,7 @@ Sending `multipart/form-data` directly to the consuming endpoints still works bu
 
 ## Inbound Webhooks
 
-Use a webhook when an external system, such as GitHub Actions or another CI job, needs to trigger Arcane without a logged-in session. A webhook can target a single container update, a project redeploy, an agent-wide updater run, a Git Sync run, or a secret provider refresh.
+Use a webhook when an external system, such as GitHub Actions or another CI job, needs to trigger Arcane without a logged-in session. A webhook can run an action on a container, one or more projects or Git syncs, the agent-wide updater, or a secret provider.
 
 Trigger it with a POST to its tokenized public endpoint:
 
@@ -100,10 +102,49 @@ Trigger it with a POST to its tokenized public endpoint:
 curl -X POST "https://arcane.example.com/api/webhooks/trigger/arc_wh_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
 ```
 
-A valid trigger returns `202 Accepted` and `{"success": true, "data": {"status": "accepted"}}` right away, so CI jobs don't wait on an open connection. The action runs in the background; its outcome is recorded in the Event Log, not the HTTP response.
+A valid trigger returns `202 Accepted` and `{"success": true, "data": {"status": "accepted"}}` right away, so CI jobs don't wait on an open connection. The response confirms that Arcane accepted the request, not that deployment succeeded. For projects and Git syncs, open the run in the [Activity Center](/docs/docker/activity) to see which targets succeeded, failed, or were skipped.
 
 The token in the URL is the credential. It's shown once at creation, and Arcane only stores a hash. Disabled webhooks return `403`, and unknown or invalid tokens return `404`.
 
 Create and manage webhooks in **System → Webhooks**. The list shows webhooks from every agent, and **Agent** sets where a new webhook runs.
 
 For secret rotation, select the manager's local agent (`0`), choose **Provider** as the target type, select **Refresh**, and choose the provider. Creating or enabling this webhook requires the global `variables:providers:refresh` permission. A refresh does not redeploy services.
+
+### Project and GitOps targets
+
+Each webhook runs one action on one agent. Create it with `POST /api/agents/{id}/webhooks`. To change its selection or filters without replacing the trigger URL, use `PATCH /api/agents/{id}/webhooks/{webhookId}`.
+
+| Selection | `targetMode` | Targets |
+| --- | --- | --- |
+| **Selected resources** | `selected` | Supply one or more IDs in `resourceIds`. Existing single-target URLs still work. |
+| **All on this agent** | `all` | All projects or Git syncs on the agent at trigger time. |
+| **Repository** | `repository` | Git syncs on the agent that use the specified `repositoryId`. GitOps only. |
+
+For example, create a webhook for a monorepo with this request body:
+
+```json
+{
+  "name": "Homelab main",
+  "targetType": "gitops",
+  "actionType": "sync",
+  "targetMode": "repository",
+  "repositoryId": "<repository-id>",
+  "branch": "main",
+  "changedFilesOnly": true,
+  "skipDisabled": true
+}
+```
+
+The three GitOps filters are optional:
+
+- `branch` matches the branch configured on each sync. It doesn't inspect the incoming push. Configure the Git host to send only the push events you want.
+- `changedFilesOnly` compares Git revisions for pull deployments. It checks the Compose file, override, and adjacent `.env`, or the synced folder with **Sync Files** enabled. If history is unavailable, Arcane runs the sync normally. No provider-specific payload is required.
+- `skipDisabled` skips syncs with **Auto Sync** off or a disabled repository.
+
+Use **Selected resources** for resource-scoped access. **All on this agent** and **Repository** require permission for the action across the agent. Arcane rechecks permissions for each target when the webhook runs. One failed target doesn't stop the others.
+
+## Git Sync API
+
+Use `GET /api/gitops/credentials` to list [saved credentials](/docs/docker/git-sync#reuse-git-credentials) without their secrets. Create one with `POST` on the same path. Use `PATCH` or `DELETE` on `/api/gitops/credentials/{id}` to rotate or remove it. Set `credentialId` when creating or updating a repository under `/api/gitops/repositories` instead of sending inline credentials.
+
+`GET /api/agents/{id}/gitops/syncs/{syncId}/status` returns the last [drift check](/docs/docker/git-sync#check-for-drift) in `data.drift`. Append `?checkDrift=true` to check again. When available, `drift` includes `checkedAt`, `configuration` and `runtime` lists, and a `status` of `in_sync`, `configuration`, `runtime`, `both`, or `unknown`.

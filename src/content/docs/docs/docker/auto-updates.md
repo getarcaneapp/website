@@ -5,10 +5,10 @@ description: "Keep containers and Compose projects on newer images without click
 
 ## Turn on auto updates
 
-1. Open **Settings → Automations** and pick the agent.
-2. Find the **Updates** section.
-3. Turn on **Image Update Watcher** and pick or enter a schedule.
-4. Turn on **Auto Update** and set its schedule (requires **Image Update Watcher** to be on).
+1. Open **Settings → Automations** and pick the agent. Each background job has its own panel with its toggle, schedule, and options.
+2. Open the **Image Update Watcher** panel, turn it on, and pick or enter a schedule.
+3. Open the **Auto Update** panel, turn it on, and set its schedule (requires **Image Update Watcher** to be on).
+4. Optional: turn on **Prune after updating** to automatically remove the old image after a successful update if nothing else uses it (off by default).
 5. Optional: set **Update Delay (hours)**. See [Delay new images](#delay-new-images).
 6. Under **Containers to Update**, choose **All except the listed ones** (default) or **Only the listed ones**. The second option also includes containers labeled `com.getarcaneapp.arcane.updater=true`.
 7. Click **Choose containers** to edit the list. Search by name, select individual containers or **Select all matching**, then click **Apply**.
@@ -221,6 +221,8 @@ For all available fields, precedence between labels, service fields, and project
 Arcane checks on the **Image Update Watcher** schedule, hourly by default. You can also turn on **Enable event-driven image checks** to trigger checks after local Docker image events, though it's off by default because the extra requests count toward registry rate limits. Keep the schedule enabled either way, since registry releases don't produce local events.
 
 Nearby triggers are coalesced into a single check, and checks never overlap (triggering a manual check during one returns _an image update check is already in progress_). Any check abandoned for more than two minutes is marked failed.
+
+If a registry returns a rate-limit response during a pull, Arcane automatically retries with backoff instead of failing right away.
 
 ## How Compose projects are updated
 

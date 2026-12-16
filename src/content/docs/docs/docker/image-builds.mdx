@@ -13,12 +13,17 @@ Arcane builds images from a Dockerfile on the local Docker host, or on Depot, a 
 2. Open **Settings → Builds** and pick the agent. Build settings are per agent.
 3. Set the fields below, then save.
 
-| Setting                                  | What it does                                                                                  |
-| ---------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **Builds Directory**                     | Absolute path inside the Arcane container that the Build Workspace opens. Default: `/builds`. |
-| **Default Provider**                     | **Local Docker** or **Depot**.                                                                |
-| **Build Timeout**                        | Between 60 and 14,400 seconds.                                                                |
-| **Depot Project ID** and **Depot Token** | Set both to enable Depot. A blank Depot token on save keeps the saved one.                    |
+| Setting                                  | What it does                                                                                             |
+| ---------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Builds Directory**                     | Absolute path inside the Arcane container that the Build Workspace opens. Default: `/builds`.            |
+| **Default Provider**                     | **BuildKit** (local Docker daemon) or **Depot**.                                                         |
+| **Build Timeout**                        | Between 60 and 14,400 seconds.                                                                           |
+| **Default Platforms**                    | Comma-separated target platforms (such as `linux/amd64, linux/arm64`) pre-filled for new manual builds.  |
+| **Pull Base Images**                     | Always pull referenced base images by default for new manual builds.                                     |
+| **No Cache**                             | Disable layer caching by default for new manual builds.                                                  |
+| **Depot Project ID** and **Depot Token** | Set both to enable Depot. A blank Depot token on save keeps the saved one.                               |
+
+Manual build defaults (**Default Platforms**, **Pull Base Images**, and **No Cache**) pre-fill the form for new manual builds—you can still override them on any individual build.
 
 ## Build from a project
 
@@ -74,12 +79,12 @@ The resulting `host/repository:tag` shows as a read-only **Image reference** abo
 
 ## Build providers
 
-| Provider     | Where it builds                 | Push and Load                                           |
-| ------------ | ------------------------------- | ------------------------------------------------------- |
-| Local Docker | The Docker host running Arcane. | You choose. With neither selected, the image is loaded. |
-| Depot        | Depot's hosted build machines.  | Push is always on and Load is always off.               |
+| Provider | Where it builds                 | Push and Load                                           |
+| -------- | ------------------------------- | ------------------------------------------------------- |
+| BuildKit | The Docker host running Arcane. | You choose. With neither selected, the image is loaded. |
+| Depot    | Depot's hosted build machines.  | Push is always on and Load is always off.               |
 
-Manual builds can override the agent's default provider. If Depot isn't configured, Arcane uses Local Docker.
+Manual builds can override the agent's default provider. If Depot isn't configured, Arcane uses BuildKit.
 
 ## Reference
 
@@ -87,7 +92,7 @@ Manual builds can override the agent's default provider. If Depot isn't configur
 
 **Push** sends the image to a registry. **Load** adds it to local Docker images. Unsupported options are rejected.
 
-| Option                                             | Meaning                                                  | Local Docker | Depot |
+| Option                                             | Meaning                                                  | BuildKit     | Depot |
 | -------------------------------------------------- | -------------------------------------------------------- | ------------ | ----- |
 | Platforms                                          | Target CPU architectures, such as `linux/amd64`.         | One platform | Many  |
 | Cache To                                           | Where to export the build cache, such as a registry ref. | No           | Yes   |

@@ -208,8 +208,11 @@ arcane-cli volumes usage my-volume
 arcane-cli gitops list
 ```
 
+`status` shows the last [drift check](/docs/docker/git-sync#check-for-drift). Use `--check-drift` to inspect the files and containers again without syncing or redeploying. Add `--json` to export the result.
+
 ```bash
 arcane-cli gitops status my-sync
+arcane-cli gitops status my-sync --check-drift --json > status.json
 ```
 
 ```bash
@@ -239,8 +242,27 @@ arcane-cli gitops resolve my-app --strategy use_repository
 Add a Git repository. `--provider` (`github`, `gitlab`, `gitea`, or `bitbucket`) sets the link format for files and commits; leave it out to detect it from the URL. `repos update` takes the same flag.
 
 ```bash
-arcane-cli repos create --name my-repo --url https://git.example.com/me/stacks.git --provider gitea
+arcane-cli repos create --name my-repo --url https://git.example.com/me/stacks.git --provider gitea --auth-type none
 ```
+
+### Saved Git credentials
+
+`repos credentials create` and `update` read JSON from standard input. For HTTPS, supply `name`, `host`, `authType` (`http`), `username`, and `token`. For SSH, use `authType` (`ssh`), `sshKey`, and optionally `sshKeyPassphrase` instead of a username and token. Keep files containing secrets out of Git.
+
+```bash
+arcane-cli repos credentials create < credential.json
+arcane-cli repos credentials list
+```
+
+Use the returned ID to [share a credential](/docs/docker/git-sync#reuse-git-credentials) across repositories on the same host. To rotate just the token, pass a JSON object containing only `token`.
+
+```bash
+arcane-cli repos create --name stacks --url https://git.example.com/me/stacks.git --credential-id "$CREDENTIAL_ID"
+arcane-cli repos update my-repo --credential-id "$CREDENTIAL_ID"
+arcane-cli repos credentials update "$CREDENTIAL_ID" < rotation.json
+```
+
+To detach a repository, pass `--credential-id ''` to `repos update`. Once no repositories use the credential, remove it with `arcane-cli repos credentials delete "$CREDENTIAL_ID"`.
 
 ## System
 
@@ -416,7 +438,18 @@ arcane-cli activities list
 arcane-cli activities get <activity-id>
 ```
 
-Manage webhooks, or fire one by its token:
+Create an [inbound webhook](/docs/reference/api#project-and-gitops-targets) for selected projects or for the Git syncs in one repository. Replace the example IDs with IDs from your agent.
+
+```bash
+arcane-cli webhooks create --agent 0 --name media --target project --action redeploy \
+  --target-mode selected --resource-ids project-a,project-b
+
+arcane-cli webhooks create --agent 0 --name homelab --target gitops --action sync \
+  --target-mode repository --repository-id "$REPO_ID" --branch main \
+  --changed-files-only --skip-disabled
+```
+
+Use `--target-mode all` without IDs to include all resources of the chosen type on that agent. `webhooks update` takes the same selection and filter flags. Save the token when you create the webhook; `list` won't show it again.
 
 ```bash
 arcane-cli webhooks list

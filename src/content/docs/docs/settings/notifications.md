@@ -1,9 +1,9 @@
 ---
 title: "Notifications"
-description: "Send alerts about image updates, container events, prunes, and vulnerabilities to chat, email, or webhooks."
+description: "Send alerts about deployments, image updates, container events, prunes, and vulnerabilities to chat, email, or webhooks."
 ---
 
-Get alerts when Arcane finds an image update, updates a container, finishes a scheduled prune, finds a fixable vulnerability, or auto-heals a container. Arcane sends them via [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to email (SMTP), Discord, Telegram, Signal, Slack, Ntfy, Pushover, Gotify, Matrix, Google Chat, or any HTTP endpoint (the **Generic** webhook provider).
+Get alerts when Arcane deploys a project, finds an image update, updates a container, detects a container crash or OOM kill, crosses a host resource threshold, finishes a scheduled prune, finds a fixable vulnerability, or auto-heals a container. Arcane sends them via [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to email (SMTP), Discord, Telegram, Signal, Slack, Ntfy, Pushover, Gotify, Matrix, Google Chat, or any HTTP endpoint (the **Generic** webhook provider).
 
 ## Set up a provider
 
@@ -17,6 +17,39 @@ Providers are set once on the Manager and cover every agent. Changing them needs
 Image update messages link to the image's release notes. Turn off **Include release notes links** on the same page to drop the link.
 
 For phone alerts, turn on mobile push on the same page; see [Arcane Mobile](/docs/settings/mobile-app). If your service isn't listed, use **Generic**, a plain HTTP webhook whose body you shape. If Shoutrrr supports the service, you can also ask for it to be added.
+
+## Deployment alerts
+
+Enable **Deployment successful**, **Deployment failed**, or both on each provider that should receive them. Both are off by default. For example, send failures to your on-call channel and successes to a deployment log.
+
+These events cover [Git Sync](/docs/docker/git-sync) deployments and manual project redeployments. A Git check that finds no changes, a files-only sync, or a backup that only pushes to Git doesn't send a deployment alert. A manual sync with **Always** can still redeploy an unchanged revision.
+
+The message identifies the project or stack, agent, source, and elapsed time. When available, it includes the repository, branch, previous and current commits, commit message and link, changed service images, and the reason for a failure. Use **Test Provider** to preview either event.
+
+## Container crash and health alerts
+
+Get notified right away when something goes wrong with a running container. Enable any combination per provider:
+
+- **Container Out of Memory:** fires when a container is killed for hitting its memory limit.
+- **Container Crashed:** fires when a container exits with a non-zero exit code. Normal stops, restarts, clean exits (`0`), and deaths right after an OOM kill don't double-notify.
+- **Container Unhealthy:** fires when a container's Docker health check starts failing.
+
+To keep crash loops from flooding your chat, Arcane enforces a **5-minute cooldown** per container and event type. Use **Test Provider → Container Crash** to preview the message.
+
+## Metrics alerts
+
+Get alerted when a host runs hot or fills up, and again when it recovers:
+
+1. Open **Settings → Metrics** and pick the agent.
+2. Turn on **Metrics Alerts** and set your thresholds (set any threshold to `0` to turn it off):
+   - **CPU Threshold (%)** — default `90%`
+   - **Memory Threshold (%)** — default `90%`
+   - **Disk Threshold (%)** — default `90%`
+   - **CPU Temperature Threshold (°C)** — default `75°C` (when host sensors are available)
+   - **Sustained For (minutes)** — default `5` minutes before alerting
+3. In **System → Notifications**, enable **Metrics Alert** on each provider that should receive them.
+
+Metrics alerts keep running even if you turn off [Metrics History](/docs/get-started/dashboard#resource-history-and-temperatures) recording.
 
 ## Custom webhook payloads
 
@@ -52,11 +85,17 @@ If an endpoint returns `HTTP 200` even on failure, set **Success Body Contains**
 
 | Event                                   | Sent when                                                    |
 | --------------------------------------- | ------------------------------------------------------------ |
-| **Image Update Detected**               | Arcane finds a newer version of an image.                    |
-| **Container Updated**                   | A container has been updated or restarted successfully.      |
-| **System Prune Report**                 | A scheduled prune finishes. The message is a summary.        |
-| **Vulnerability Found (Fix Available)** | A scan finds a vulnerability with a fixed version available. |
-| **Auto-Heal Restart**                   | Arcane automatically restarts an unhealthy container.        |
+| **Deployment successful**               | A Git deployment or manual project redeployment succeeds.                           |
+| **Deployment failed**                   | A deployment fails after any retries.                                               |
+| **Image Update Detected**               | Arcane finds a newer version of an image.                                           |
+| **Container Updated**                   | A container has been updated or restarted successfully.                             |
+| **Container Out of Memory**             | A container is killed for reaching its memory limit.                                |
+| **Container Crashed**                   | A container exits with a non-zero error code (not a normal stop or restart).        |
+| **Container Unhealthy**                 | A container's health check starts failing.                                          |
+| **Metrics Alert**                       | Host CPU, memory, disk, or CPU temperature stays above its threshold, and recovers. |
+| **System Prune Report**                 | A scheduled prune finishes. The message is a summary.                               |
+| **Vulnerability Found (Fix Available)** | A scan finds a vulnerability with a fixed version available.                        |
+| **Auto-Heal Restart**                   | Arcane automatically restarts an unhealthy container.                               |
 
 ### Provider-specific fields
 
