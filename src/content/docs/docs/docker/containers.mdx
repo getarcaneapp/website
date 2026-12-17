@@ -113,6 +113,14 @@ Each restart is logged as a container restart event and sends an **Auto-Heal Res
 
 Arcane remembers your shell and user choice per Compose service (or container name), so it survives recreation. Without a saved choice, it uses your **Default Shell** preference under **Account → Preferences** (a path, `auto`, or the agent's default), falling back to the agent's **Default Shell** (**Settings → Docker**, `/bin/sh` by default).
 
+<ScreenshotFrame
+  name="container-shell"
+  alt="Interactive shell terminal inside a running container in Arcane."
+  caption="Interactive shell tab with shell and user selectors."
+  loading="lazy"
+  decoding="async"
+/>
+
 ### Attach to the main process
 
 Need to interact with a container's main console (like a game server, REPL, or a distroless image with no `/bin/sh`)? On the **Shell** tab, switch to **Attach to main process** and click **Attach**.

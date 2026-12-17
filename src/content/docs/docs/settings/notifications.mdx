@@ -3,7 +3,17 @@ title: "Notifications"
 description: "Send alerts about deployments, image updates, container events, prunes, and vulnerabilities to chat, email, or webhooks."
 ---
 
+import ScreenshotFrame from "#components/content/ScreenshotFrame.astro";
+
 Get alerts when Arcane deploys a project, finds an image update, updates a container, detects a container crash or OOM kill, crosses a host resource threshold, finishes a scheduled prune, finds a fixable vulnerability, or auto-heals a container. Arcane sends them via [Shoutrrr](https://github.com/nicholas-fedor/shoutrrr) to email (SMTP), Discord, Telegram, Signal, Slack, Ntfy, Pushover, Gotify, Matrix, Google Chat, or any HTTP endpoint (the **Generic** webhook provider).
+
+<ScreenshotFrame
+  name="notifications-page"
+  alt="Arcane Notifications page with provider sidebar, mobile push toggle, and release notes option."
+  caption="Notification providers and global options under System → Notifications."
+  loading="lazy"
+  decoding="async"
+/>
 
 ## Set up a provider
 

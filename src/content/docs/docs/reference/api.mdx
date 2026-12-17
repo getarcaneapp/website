@@ -3,6 +3,8 @@ title: "API Reference"
 description: "Use the Arcane REST API, API keys, and inbound webhooks."
 ---
 
+import ScreenshotFrame from "#components/content/ScreenshotFrame.astro";
+
 Every Arcane instance includes its own interactive API documentation.
 
 ## Accessing the API Documentation
@@ -107,6 +109,14 @@ A valid trigger returns `202 Accepted` and `{"success": true, "data": {"status":
 The token in the URL is the credential. It's shown once at creation, and Arcane only stores a hash. Disabled webhooks return `403`, and unknown or invalid tokens return `404`.
 
 Create and manage webhooks in **System → Webhooks**. The list shows webhooks from every agent, and **Agent** sets where a new webhook runs.
+
+<ScreenshotFrame
+  name="webhooks-page"
+  alt="Arcane Webhooks table showing an enabled project redeploy webhook and Create Webhook button."
+  caption="Inbound webhooks under System → Webhooks."
+  loading="lazy"
+  decoding="async"
+/>
 
 For secret rotation, select the manager's local agent (`0`), choose **Provider** as the target type, select **Refresh**, and choose the provider. Creating or enabling this webhook requires the global `variables:providers:refresh` permission. A refresh does not redeploy services.
 

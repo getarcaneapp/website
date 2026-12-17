@@ -220,6 +220,27 @@ async function seed(): Promise<Seeded> {
 		if (!worker) await new Promise((r) => setTimeout(r, 1000));
 	}
 	if (!worker) throw new Error('The demo worker container did not start');
+
+	for (const variable of [
+		{ key: 'TZ', value: 'UTC', isSecret: false, allEnvironments: true },
+		{ key: 'APP_DOMAIN', value: 'demo.example.com', isSecret: false, allEnvironments: true },
+		{
+			key: 'REGISTRY_TOKEN',
+			value: 'demo-secret-token-value',
+			isSecret: true,
+			allEnvironments: true
+		}
+	]) {
+		await api('POST', '/variables', variable);
+	}
+	await api('POST', '/agents/0/webhooks', {
+		name: 'Deploy Demo',
+		targetType: 'project',
+		actionType: 'redeploy',
+		targetMode: 'selected',
+		resourceIds: [projectId]
+	});
+
 	return { projectId, workerId: worker.id };
 }
 
@@ -390,6 +411,9 @@ function steps(page: Page, theme: 'light' | 'dark', { projectId, workerId }: See
 		full('container-logs', `/containers/${workerId}?env=0&tab=logs`, () =>
 			page.waitForTimeout(2500)
 		),
+		full('container-shell', `/containers/${workerId}?env=0&tab=shell`, () =>
+			page.waitForTimeout(2000)
+		),
 		full('images-page', '/images'),
 		full('projects-page', '/projects'),
 		full('project-workspace', `/projects/${projectId}?env=0&tab=compose`),
@@ -411,7 +435,13 @@ function steps(page: Page, theme: 'light' | 'dark', { projectId, workerId }: See
 		full('network-topology', '/networks/topology', () => page.waitForTimeout(2000)),
 		full('event-log-page', '/events'),
 		full('activity-center', '/settings/activity'),
-		full('templates-registry-page', '/customize/templates', () => page.waitForTimeout(2000)),
+		full('templates-registry-page', '/projects/templates', () => page.waitForTimeout(2000)),
+		full('automations-settings', '/settings/automations'),
+		full('metrics-settings', '/settings/metrics'),
+		full('notifications-page', '/system/notifications'),
+		full('variables-page', '/variables'),
+		full('roles-page', '/system/roles'),
+		full('webhooks-page', '/system/webhooks'),
 		dialog('environments-page', '/agents', () =>
 			page.getByRole('button', { name: 'Add Agent', exact: true }).click()
 		),
@@ -422,6 +452,7 @@ function steps(page: Page, theme: 'light' | 'dark', { projectId, workerId }: See
 		full('swarm-setup', '/swarm/cluster'),
 		full('locale-switcher', '/account', async () => {
 			await page.getByRole('tab', { name: 'Preferences' }).click();
+			await page.getByRole('button', { name: 'Language & Region' }).click();
 			const picker = page.locator('#accountLocalePicker');
 			await picker.scrollIntoViewIfNeeded();
 			await picker.click();

@@ -4,8 +4,17 @@ description: "Control what users, groups, and API keys can do in Arcane with rol
 ---
 
 import { Steps, Tabs, TabItem } from "@astrojs/starlight/components";
+import ScreenshotFrame from "#components/content/ScreenshotFrame.astro";
 
 Arcane checks a permission, such as `containers:start`, on every action. A role is a named set of permissions. Users get every permission granted by their direct role assignments and by any [user groups](#user-groups) they belong to. There are no deny rules.
+
+<ScreenshotFrame
+  name="roles-page"
+  alt="Built-in roles table in Arcane showing Admin, Deployer, Editor, Monitor, No-Shell Editor, and Viewer."
+  caption="Built-in roles with permission counts under System → Roles."
+  loading="lazy"
+  decoding="async"
+/>
 
 ## Assign a role
 

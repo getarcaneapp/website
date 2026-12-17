@@ -3,7 +3,17 @@ title: "Auto Updates"
 description: "Keep containers and Compose projects on newer images without clicking Update."
 ---
 
+import ScreenshotFrame from "#components/content/ScreenshotFrame.astro";
+
 ## Turn on auto updates
+
+<ScreenshotFrame
+  name="automations-settings"
+  alt="Arcane Automations settings showing per-job panels for Image Update Watcher, Auto Update, Scheduled Prune, Vulnerability Scan, Scheduled Image Patching, and Auto-Heal."
+  caption="Per-job automation panels under Settings → Automations."
+  loading="lazy"
+  decoding="async"
+/>
 
 1. Open **Settings → Automations** and pick the agent. Each background job has its own panel with its toggle, schedule, and options.
 2. Open the **Image Update Watcher** panel, turn it on, and pick or enter a schedule.
