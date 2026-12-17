@@ -131,10 +131,11 @@ Before the first push, edit the repository under **Git Syncs → Git Repositorie
 
 1. On the project's **Git Backup** tab, click **Back up to Git**. Or click **Add Sync** on **Git Syncs**, choose **Push**, and select the **Project**.
 2. Pick the repository and branch.
-3. Set **Destination folder** to a path inside the repository, such as `projects/my-app`, without a leading `/`.
-4. Under **Included files**, select extra files or directories. Leave **Include environment file** off unless you want to commit `.env`.
-5. Choose when to push: **Back up on save** (default on) pushes after you save in Arcane; **Automatic backup** checks on a schedule. Turn both off for manual only.
-6. Click **Save and back up** to run the first push.
+3. Set **Destination folder** to a path inside the repository without a leading `/`. By default, Arcane suggests `<agent>/<project>` so multiple agents can share one repo cleanly.
+4. Optional: set **Commit message** to customize the subject line Arcane pushes (up to 200 characters). Use `{project}` and `{user}` placeholders, or leave it blank for Arcane's default (`Back up <project> from Arcane`).
+5. Under **Included files**, select extra files or directories. Leave **Include environment file** off unless you want to commit `.env`.
+6. Choose when to push: **Back up on save** (default on) pushes after you save in Arcane; **Automatic backup** checks on a schedule. Turn both off for manual only.
+7. Click **Save and back up** to run the first push.
 
 Use a separate folder per project. Arcane rejects folders that overlap another push sync on the same branch. To move a folder, disconnect and recreate the sync.
 
@@ -174,12 +175,13 @@ One sync pulls repository changes into the project and commits changes made in A
 1. On the project's **Git Backup** tab, click **Add Git Sync**. Or click **Add Sync** on **Git Syncs**.
 2. Choose **Pull and push** and select the **Project**. Projects that already have a sync aren't listed.
 3. Pick the repository and branch, and set the [commit identity](#set-the-commit-identity) on the repository.
-4. Set **Destination folder** to the project's folder inside the repository, such as `projects/my-app`.
-5. Under **Included files**, select extra files or directories. The Compose file is always included.
-6. Optional: turn on **Sync Files** to also pull new repository files inside the included folders.
-7. Choose when to sync: **Commit on save** (default on) commits after you save in Arcane; **Auto Sync** checks the repository on a schedule.
-8. Optional: set **Environment Variables**, **Pull Image After Sync**, or **Redeploy Policy**. They work as in [Pull](#pull-from-git).
-9. Save the sync.
+4. Set **Destination folder** to the project's folder inside the repository (defaults to `<agent>/<project>`).
+5. Optional: set **Commit message** using `{project}` and `{user}` placeholders, or leave blank for Arcane's default.
+6. Under **Included files**, select extra files or directories. The Compose file is always included.
+7. Optional: turn on **Sync Files** to also pull new repository files inside the included folders.
+8. Choose when to sync: **Commit on save** (default on) commits after you save in Arcane; **Auto Sync** checks the repository on a schedule.
+9. Optional: set **Environment Variables**, **Pull Image After Sync**, or **Redeploy Policy**. They work as in [Pull](#pull-from-git).
+10. Save the sync.
 
 A two-way sync has a few differences from the other directions: it always targets a project (never a Swarm stack), has no **Compose Override File** field or **Max Binary Size** limit, and never syncs environment files (Arcane's own `.env` is neither pushed nor pulled). The project name is also controlled by the sync and can't be changed on the project page. Image tag updates made in Arcane are allowed and pushed back to Git.
 

@@ -79,10 +79,10 @@ Open **Updates**. It lists pending updates from every agent in **Containers** an
 
 The **Overview** tab (requires `image-updates:list`) summarizes update history over the last 30 or 90 days across all environments:
 
-- **Updates per day:** bar chart of applied and failed updates with hover tooltips.
+- **Update activity:** daily chart of applied, failed, and vulnerability-blocked updates with hover tooltips.
 - **Totals:** updates applied, containers updated, projects updated, failed updates, and updates blocked by the vulnerability gate.
-- **Most updated:** top 10 containers and top 10 projects by update count.
-- **Recent updates:** the last 10 updated containers and the image each moved to.
+- **Most updated:** sortable table (by name, agent, update count, or last updated) with a **Containers** / **Projects** switch.
+- **Recent updates & failures:** timeline of recent updates alongside **Recent failures** with their recorded error messages.
 
 When there are no pending updates, **Updates** opens on **Overview** automatically.
 

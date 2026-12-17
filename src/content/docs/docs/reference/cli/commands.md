@@ -219,7 +219,7 @@ arcane-cli gitops status my-sync --check-drift --json > status.json
 arcane-cli gitops sync my-sync
 ```
 
-Create a sync. `--mode` is `deploy` (pull, the default), `backup` (push), or `bidirectional` (pull and push). `backup` and `bidirectional` take `--project`, `--backup-directory`, and repeatable `--backup-path`.
+Create a sync. `--mode` is `deploy` (pull, the default), `backup` (push), or `bidirectional` (pull and push). `backup` and `bidirectional` take `--project`, `--backup-directory`, repeatable `--backup-path`, and optional `--commit-message` (supports `{project}` and `{user}`).
 
 ```bash
 arcane-cli gitops create --name my-app --mode bidirectional --repo-id <repo-id> --branch main --project my-app --backup-directory projects/my-app

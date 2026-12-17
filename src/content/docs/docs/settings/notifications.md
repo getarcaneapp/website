@@ -51,6 +51,30 @@ Get alerted when a host runs hot or fills up, and again when it recovers:
 
 Metrics alerts keep running even if you turn off [Metrics History](/docs/get-started/dashboard#resource-history-and-temperatures) recording.
 
+## Custom email templates
+
+Want your SMTP emails to match your own style or branding? Open **System → Notifications → Email (SMTP)** and customize:
+
+- **Subject Template** — Go `text/template` syntax (leave empty to keep Arcane's default subject).
+- **HTML Body Template** — Go `html/template` syntax (leave empty to use Arcane's default layout).
+
+| Variable                                          | Value                                                                      |
+| ------------------------------------------------- | -------------------------------------------------------------------------- |
+| `{{.Subject}}`                                    | Arcane's default subject line (handy for adding a prefix or suffix).       |
+| `{{.Title}}`                                      | Heading for the alert.                                                     |
+| `{{.Intro}}`                                      | Short summary line.                                                        |
+| `{{.Environment}}`                                | Agent name.                                                                |
+| `{{.Event}}`                                      | Event key (such as `metrics_alert`, `auto_heal`, `image_update`, `test`).  |
+| `{{.AppURL}}`                                     | Your Arcane URL.                                                           |
+| `{{range .Rows}}{{.Label}} {{.Value}}{{end}}`     | Detail rows for the event (image, container, threshold, error, and so on). |
+
+Quick tips:
+
+- **Start from the built-in design:** click **Load Default Template** to pull Arcane's default subject and HTML into the editor.
+- **Preview before saving:** pick any event type from the preview menu to see the rendered subject and email right away.
+- **Customize just one event:** wrap your HTML in `{{if eq .Event "auto_heal"}}...{{end}}`. Any other event renders empty and automatically uses Arcane's default layout.
+- **Safe fallback:** if a custom template ever fails when sending, Arcane falls back to its default email so you never miss an alert.
+
 ## Custom webhook payloads
 
 Use **Payload Template** when your endpoint needs nested objects, specific field names, or a non-JSON body; **Generic** otherwise sends a flat JSON body. Templates use Go [`text/template`](https://pkg.go.dev/text/template) syntax with these variables:
