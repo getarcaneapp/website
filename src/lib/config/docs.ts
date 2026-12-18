@@ -12,9 +12,7 @@ export const DEMO_URL = 'https://demo.getarcane.app';
 type SidebarLink = string | { slug: string; label: string };
 type SidebarGroup = { label: string; collapsed?: boolean; items: SidebarItem[] };
 type SidebarItem =
-	| SidebarLink
-	| SidebarGroup
-	| { label: string; link: string; attrs?: Record<string, string> };
+	SidebarLink | SidebarGroup | { label: string; link: string; attrs?: Record<string, string> };
 
 const doc = (path: string, label?: string): SidebarLink =>
 	label ? { slug: `docs/${path}`, label } : `docs/${path}`;
