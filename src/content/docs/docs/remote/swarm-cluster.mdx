@@ -43,7 +43,7 @@ To add an agent to a running cluster as a manager or worker:
 
 ## Easy Join remote agents
 
-**Easy Join** adds other Remote Agents to a manager's cluster without copying addresses or join tokens.
+**Easy Join** adds hosts that already run Remote Agents to a manager's cluster without copying addresses or join tokens. It doesn't install agents. If the hosts are already Swarm members and need agents, [deploy a global agent service](/docs/remote/swarm-nodes-agents#deploy-a-global-agent-service) instead.
 
 1. Click **Easy Join** on a manager's row under **Swarm → Cluster**, or on a Remote Agent's detail page or row menu.
 2. Select each target. Only enabled, online agents not already linked to a node of this cluster are offered.

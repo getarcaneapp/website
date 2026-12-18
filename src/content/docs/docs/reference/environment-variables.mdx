@@ -40,6 +40,8 @@ Set these variables on the Arcane container in your Compose file. Most settings 
 
 For the `ARCANE_DATABASE_URL` Postgres format, see [External Postgres database](/docs/get-started/installation#external-postgres).
 
+For a Compose example and firewall rules, see [Dedicated agent listener](/docs/remote/agents#dedicated-agent-listener).
+
 ## Settings overrides
 
 Set a variable below to override that setting. The UI locks the setting and shows **Set by** with the variable name. An invalid value stops Arcane at startup. To make every setting read-only in the UI, set `ARCANE_UI_CONFIGURATION_DISABLED=true`.
@@ -48,7 +50,7 @@ Set a variable below to override that setting. The UI locks the setting and show
 
 ## Agent variables
 
-An Arcane Agent needs these three variables. The install command from [Add an agent](/docs/remote/agents#add-an-agent) fills them in.
+Set `ARCANE_AGENT=true` and `ARCANE_AGENT_TOKEN` on each agent. The install command from [Add an agent](/docs/remote/agents#add-an-agent) fills them in.
 
 <div class="filter-table not-content" data-filter-target="env">
   <table>
@@ -75,7 +77,7 @@ An Arcane Agent needs these three variables. The install command from [Add an ag
             <code>ARCANE_MANAGER_API_URL</code>
           </a>
         </td>
-        <td>URL of your Arcane Manager.</td>
+        <td>Overrides the Manager URL in the enrollment token. Required only when the token or API key has no URL.</td>
       </tr>
       <tr id="agent-arcane_agent_token">
         <td>
@@ -93,7 +95,7 @@ An Arcane Agent needs these three variables. The install command from [Add an ag
   </table>
 </div>
 
-The agent won't start if `ARCANE_MANAGER_API_URL` or `ARCANE_AGENT_TOKEN` is missing, or if `AGENT_MODE=true` or `ARCANE_AGENT_MODE=true` is set without `ARCANE_AGENT=true`. You can also optionally set `ARCANE_AGENT_TRANSPORT` (see [Remote Agents](/docs/remote/agents#choose-a-transport)) and `ARCANE_AGENT_MTLS_*` (see [Agent mTLS](/docs/security/edge-mtls)).
+The agent needs both a token and a Manager URL, either embedded in the token or set explicitly. It won't start if `AGENT_MODE=true` or `ARCANE_AGENT_MODE=true` is set without `ARCANE_AGENT=true`. You can also optionally set `ARCANE_AGENT_TRANSPORT` (see [Remote Agents](/docs/remote/agents#choose-a-transport)) and `ARCANE_AGENT_MTLS_*` (see [Agent mTLS](/docs/security/edge-mtls)).
 
 ## Container runtime user
 
@@ -117,7 +119,7 @@ Set `TZ` to an [IANA timezone name](https://en.wikipedia.org/wiki/List_of_tz_dat
 TZ=America/New_York
 ```
 
-This covers image update checks, auto-updates, vulnerability scans, scheduled pruning, GitOps sync, and environment health checks. Without `TZ`, Arcane uses the container's local time (UTC on the official images). Schedule dialogs show the timezone in use.
+This covers image update checks, auto-updates, vulnerability scans, [scheduled image patching](/docs/security/scheduled-image-patching), scheduled pruning, GitOps sync, and environment health checks. Without `TZ`, Arcane uses the container's local time (UTC on the official images). Schedule dialogs show the timezone in use.
 
 Set job intervals and cron expressions in the Settings UI or with [settings overrides](#settings-overrides).
 

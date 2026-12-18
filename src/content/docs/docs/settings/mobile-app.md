@@ -62,7 +62,10 @@ To try the app without an account, tap **Try the demo** for a temporary instance
 2. In the app, open **Settings** and enable push notifications to pair your device.
 3. Choose the events and agents for this device. Each device has its own selection, so two phones can get different alerts.
 
-Paired devices appear under **Your mobile devices** on the server's **System → Notifications** page, where you can test or remove them. Notification titles and messages travel through Arcane's hosted push relay (`apns.getarcane.app`) and Apple's push servers. Your server address, users, and credentials are never sent.
+Paired devices appear under **Your mobile devices** on the server's **System → Notifications** page, where you can test or remove them. Notification titles and messages travel through Arcane's hosted push relay (`apns.getarcane.app`) and the push service for your device (iOS or Android). Your server address, user details, and credentials are never sent.
+
+> [!WARNING]
+> **Upgrading from an older server?** Arcane now signs push channels with post-quantum **ML-DSA-87** keys. If **System → Notifications** warns that mobile push alerts are paused because of a legacy push key, turn **Mobile push notifications** off and back on, then pair your devices again in the Arcane Mobile app.
 
 ## Find your way around
 

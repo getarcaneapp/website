@@ -117,17 +117,64 @@ arcane-cli projects destroy my-project
 
 ## Variables
 
-Add a global variable for every agent, or pass `--agent <id>` once per agent to limit it. Without `--inject` it's only used for `${VAR}` substitution; see [Variables](/docs/docker/variables#substitution-or-injection):
+Create a variable for every agent, or repeat `--agent <id>` to limit its scope. Without `--inject`, it's only used for [Compose substitution](/docs/docker/variables#substitution-or-injection). Use the ID from `list` to update or delete it:
 
 ```bash
 arcane-cli variables create --key DOMAIN --value example.com
+arcane-cli variables list
+arcane-cli variables update <id> --value staging.example.com
+arcane-cli variables delete <id>
 ```
 
-Push variables to every agent now, or show the last sync result with `--status`:
+Resend variables and cached provider keys to agents, or check the last sync result. To fetch new values from a provider, use [provider refresh](#external-providers) instead.
 
 ```bash
 arcane-cli variables sync
+arcane-cli variables sync --status
 ```
+
+## Secrets
+
+`variables list` shows plain variables. `secrets list` shows manual secrets and keys from enabled providers, including their agent scope, without printing values.
+
+```bash
+arcane-cli secrets create --key DB_PASSWORD --value "$DB_PASSWORD"
+arcane-cli secrets list
+arcane-cli secrets update <id> --value "$NEW_PASSWORD"
+arcane-cli secrets delete <id>
+```
+
+Use the ID from `secrets list` to update or delete a manual secret. Existing scripts using `variables create --secret` still work.
+
+### External providers
+
+Run `arcane-cli secrets providers presets` to see preset IDs and field names. This example connects [Vault or OpenBao](/docs/docker/variables#example-vault-or-openbao) to the local agent (`0`). Set `VAULT_TOKEN` in your shell first. `--credentials-file -` reads `KEY=VALUE` lines from standard input.
+
+```bash
+printf 'token=%s\n' "$VAULT_TOKEN" | arcane-cli secrets providers create \
+  --name postgres --preset vault-kv2 --agent 0 \
+  --input baseUrl=https://vault.example.com:8200 \
+  --path apps/postgres --credentials-file -
+```
+
+Use `--definition-file provider.yaml` instead of `--preset` for a [custom definition](/docs/docker/variables#custom-definitions). Omit `--agent` on creation to target all agents.
+
+Use the provider ID from `list`. `test` previews keys; `refresh` fetches and syncs the current values. After rotating a secret, recreate services that use it.
+
+```bash
+arcane-cli secrets providers list
+arcane-cli secrets providers test --id <id>
+arcane-cli secrets providers refresh <id>
+```
+
+To change the scope, repeat `--agent <id>` or use `--agent all`. To pause a provider, use `update <id> --disabled`; re-enable it with `--disabled=false`.
+
+```bash
+arcane-cli secrets providers update <id> --agent 0 --key-prefix PROD_
+arcane-cli secrets providers delete <id>
+```
+
+When updating inputs, repeat `--input key=value` for **every** input you want to keep. Omitted credentials are retained unless you change the destination or definition. Deleting a provider removes its Arcane configuration, not the upstream secrets.
 
 ## Images and volumes
 
@@ -161,15 +208,18 @@ arcane-cli volumes usage my-volume
 arcane-cli gitops list
 ```
 
+`status` shows the last [drift check](/docs/docker/git-sync#check-for-drift). Use `--check-drift` to inspect the files and containers again without syncing or redeploying. Add `--json` to export the result.
+
 ```bash
 arcane-cli gitops status my-sync
+arcane-cli gitops status my-sync --check-drift --json > status.json
 ```
 
 ```bash
 arcane-cli gitops sync my-sync
 ```
 
-Create a sync. `--mode` is `deploy` (pull, the default), `backup` (push), or `bidirectional` (pull and push). `backup` and `bidirectional` take `--project`, `--backup-directory`, and repeatable `--backup-path`.
+Create a sync. `--mode` is `deploy` (pull, the default), `backup` (push), or `bidirectional` (pull and push). `backup` and `bidirectional` take `--project`, `--backup-directory`, repeatable `--backup-path`, and optional `--commit-message` (supports `{project}` and `{user}`).
 
 ```bash
 arcane-cli gitops create --name my-app --mode bidirectional --repo-id <repo-id> --branch main --project my-app --backup-directory projects/my-app
@@ -192,8 +242,27 @@ arcane-cli gitops resolve my-app --strategy use_repository
 Add a Git repository. `--provider` (`github`, `gitlab`, `gitea`, or `bitbucket`) sets the link format for files and commits; leave it out to detect it from the URL. `repos update` takes the same flag.
 
 ```bash
-arcane-cli repos create --name my-repo --url https://git.example.com/me/stacks.git --provider gitea
+arcane-cli repos create --name my-repo --url https://git.example.com/me/stacks.git --provider gitea --auth-type none
 ```
+
+### Saved Git credentials
+
+`repos credentials create` and `update` read JSON from standard input. For HTTPS, supply `name`, `host`, `authType` (`http`), `username`, and `token`. For SSH, use `authType` (`ssh`), `sshKey`, and optionally `sshKeyPassphrase` instead of a username and token. Keep files containing secrets out of Git.
+
+```bash
+arcane-cli repos credentials create < credential.json
+arcane-cli repos credentials list
+```
+
+Use the returned ID to [share a credential](/docs/docker/git-sync#reuse-git-credentials) across repositories on the same host. To rotate just the token, pass a JSON object containing only `token`.
+
+```bash
+arcane-cli repos create --name stacks --url https://git.example.com/me/stacks.git --credential-id "$CREDENTIAL_ID"
+arcane-cli repos update my-repo --credential-id "$CREDENTIAL_ID"
+arcane-cli repos credentials update "$CREDENTIAL_ID" < rotation.json
+```
+
+To detach a repository, pass `--credential-id ''` to `repos update`. Once no repositories use the credential, remove it with `arcane-cli repos credentials delete "$CREDENTIAL_ID"`.
 
 ## System
 
@@ -369,7 +438,18 @@ arcane-cli activities list
 arcane-cli activities get <activity-id>
 ```
 
-Manage webhooks, or fire one by its token:
+Create an [inbound webhook](/docs/reference/api#project-and-gitops-targets) for selected projects or for the Git syncs in one repository. Replace the example IDs with IDs from your agent.
+
+```bash
+arcane-cli webhooks create --agent 0 --name media --target project --action redeploy \
+  --target-mode selected --resource-ids project-a,project-b
+
+arcane-cli webhooks create --agent 0 --name homelab --target gitops --action sync \
+  --target-mode repository --repository-id "$REPO_ID" --branch main \
+  --changed-files-only --skip-disabled
+```
+
+Use `--target-mode all` without IDs to include all resources of the chosen type on that agent. `webhooks update` takes the same selection and filter flags. Save the token when you create the webhook; `list` won't show it again.
 
 ```bash
 arcane-cli webhooks list

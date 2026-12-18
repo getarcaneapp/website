@@ -73,7 +73,7 @@ To delete them instead, select **Remove original container(s) after creation**. 
 
 ## Inspect a container
 
-Click a container's name or **Inspect** to open its detail view, which has tabs for configuration, network settings, mounts, and logs. On **Overview**, clicking the volume or network counts jumps straight to those tabs, and network details show assigned IPv4 and IPv6 addresses. Containers that belong to an Arcane-managed Compose project also link back to their project and include a **Compose** tab showing the root Compose file (or the included file when the service comes from a Compose `include`). That tab is read-only for Git-synced projects.
+Click a container's name or **Inspect** to open its detail view, which has tabs for configuration, network settings, mounts, logs, and resource history (**1h**, **6h**, **24h**, **7d**). On **Overview**, clicking the volume or network counts jumps straight to those tabs, and network details show assigned IPv4 and IPv6 addresses. Containers that belong to an Arcane-managed Compose project also link back to their project and include a **Compose** tab showing the root Compose file (or the included file when the service comes from a Compose `include`). That tab is read-only for Git-synced projects.
 
 Well-known container and service labels are pretty-printed on the **Configuration** tab for readability. Sensitive environment values are masked on both **Configuration** and **Inspect**; click **Show** to reveal all of them, or **Reveal value** on **Configuration** to show a single one. Arcane treats a variable as sensitive if any `_`-separated part of its name matches words like `PASSWORD`, `SECRET`, `TOKEN`, `KEY`, or `AUTH`, or if its value looks like a URL with credentials (contains `://` and `@`). Names ending in `_FILE`, `_PATH`, or `_DIR` are never masked.
 
@@ -90,13 +90,15 @@ Auto Heal restarts running containers whose Docker healthcheck reports `unhealth
 1. Open **Settings → Automations** and pick the agent.
 2. Under **Monitoring**, turn on **Auto-Heal**. It's off by default.
 3. Optional: change its schedule. The default checks every 5 minutes (`*/5 * * * *`).
+4. Under **Containers to Heal**, choose whether the list includes or excludes containers. Click **Choose containers**, search by name, and select individual containers or **Select all matching**.
+5. Click **Apply**, then save your changes.
 
 | Setting                      | Default   | What it does                                                                                                                           |
 | ---------------------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------- |
 | **Max Restarts**             | 5         | Restarts allowed per container within the restart window. After that, Arcane skips the container.                                      |
 | **Restart Window (minutes)** | 30        | How far back restarts are counted.                                                                                                     |
-| **Auto-Heal Mode**           | `exclude` | `exclude` heals every container except the listed ones. `include` only heals listed containers and those with `com.getarcaneapp.arcane.auto-heal=true`. |
-| **Auto-Heal Containers**     | None      | Comma-separated container list. Skipped in `exclude` mode, targeted in `include` mode.                                                 |
+| **Containers to Heal**       | All except the listed ones | **Only the listed ones** restarts only listed containers and those labeled `com.getarcaneapp.arcane.auto-heal=true`. |
+| **Choose containers**        | None      | Lists the containers to skip or include. Use **Selected only** to review your choices. |
 
 Both numbers must be at least 1. Auto Heal also skips Arcane's own container, Arcane's helper containers, and Podman [Quadlet](/docs/podman/quadlets) containers, whose systemd `Restart=` policy handles recovery.
 
@@ -110,6 +112,25 @@ Each restart is logged as a container restart event and sends an **Auto-Heal Res
 4. Optional: pick a user to run the shell as, or leave it on **Container default**.
 
 Arcane remembers your shell and user choice per Compose service (or container name), so it survives recreation. Without a saved choice, it uses your **Default Shell** preference under **Account → Preferences** (a path, `auto`, or the agent's default), falling back to the agent's **Default Shell** (**Settings → Docker**, `/bin/sh` by default).
+
+<ScreenshotFrame
+  name="container-shell"
+  alt="Interactive shell terminal inside a running container in Arcane."
+  caption="Interactive shell tab with shell and user selectors."
+  loading="lazy"
+  decoding="async"
+/>
+
+### Attach to the main process
+
+Need to interact with a container's main console (like a game server, REPL, or a distroless image with no `/bin/sh`)? On the **Shell** tab, switch to **Attach to main process** and click **Attach**.
+
+Keep a few things in mind when attached to PID 1:
+
+- **Use Detach, not `Ctrl+C`.** Input goes straight to the main process, so `Ctrl+C` can stop the container.
+- **It's a shared console.** Anyone else attached to the same container sees the same output and input.
+- **Read-only without `-i`.** If the container wasn't created with stdin open, the console is read-only. Recreate the container with **Keep stdin open (-i)** (and **Allocate a pseudo-TTY (-t)** if the app expects a TTY) to send input.
+- **Watch for `stdinOnce`.** Containers configured to close stdin after the first client disconnects may stop when you detach. Arcane warns you in the header when this applies.
 
 ## View logs
 

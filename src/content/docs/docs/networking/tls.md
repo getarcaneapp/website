@@ -36,6 +36,9 @@ You'll need a domain name, a valid certificate and private key, and access to Ar
 3. Restart Arcane.
 4. Open your `https://` URL and verify the browser shows a valid certificate.
 
+> [!NOTE]
+> If you generate a self-signed certificate with `arcane generate tls`, Arcane creates a post-quantum **ML-DSA-87** certificate. Make sure any HTTPS clients connecting directly to it support ML-DSA-87 and TLS 1.3.
+
 ## HTTP/2 without TLS
 
 With `ARCANE_TLS_ENABLED=false`, Arcane accepts HTTP/1.1 and **h2c** (HTTP/2 without encryption) on one port. Proxies use h2c to forward gRPC, such as the agent tunnel. Keep h2c internal and use HTTPS for public access.

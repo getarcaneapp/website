@@ -103,6 +103,26 @@ A project without a `.env` shows **Add .env file** in the tree's menu; saving an
 
 The tree loads a folder's contents when you open it. Size and per-folder entry limits: see [Workspace limits](#workspace-limits).
 
+## Compose version history
+
+Before Arcane saves a change to the Compose file or its override, it keeps the previous YAML as one encrypted version on the project's agent. This includes image tag changes Arcane writes to YAML. You don't need Git or a backup destination. Saving unchanged YAML, editing only `.env`, or redeploying without changes doesn't create a version.
+
+### Compare and restore a version
+
+1. Open the project's **Configuration** tab and click **History** (the clock icon) in the Compose editor toolbar.
+2. Select a version to compare it with the saved files. The timestamp, user, and action describe when and how Arcane **replaced** that version. If either version has an override, use the file tabs to compare both files.
+3. Click **Restore to editor**. If you have unsaved Compose or override edits, Arcane asks before replacing them. Restoring a version without an override stages the current override for removal.
+4. Review or edit the YAML, then click **Save**. Deploy separately to apply the changes to running services. With history enabled, saving also keeps the version you just replaced, so you can undo the restore.
+
+You can view history but can't restore it for archived or read-only Git **Pull** projects. Restore also requires a matching Compose filename and a compatible file selection. Arcane doesn't restore multi-file `COMPOSE_FILE` configurations.
+
+### Set the history limit
+
+Under **Settings → Docker → Projects**, set **Compose history limit** for the selected agent. The default is **10** versions per project, up to **100**. Arcane removes older versions the next time it saves a new version. Set the limit to `0` to stop recording versions without deleting existing history.
+
+> [!NOTE]
+> Deleting a project deletes its history. History doesn't track edits made outside Arcane or restore `.env`, other project files, images, containers, or volume data. To recover project files and volume data together, use [Project backups](/docs/docker/backups#project-backups).
+
 ## Tag projects
 
 1. Open **Create Project**, a project's table row, or its detail header.
@@ -227,6 +247,8 @@ When a folder has more than one YAML file, Arcane picks in this order:
 If two or more custom files are equally likely, Arcane reports the folder as ambiguous instead of guessing.
 
 ### Compose environment variables
+
+For shared values, use [Variables & Secrets](/docs/docker/variables). Reference a provider key such as `${DB_PASSWORD}` directly in the Compose file. You don't need to copy its value into the project's `.env`.
 
 Arcane honors these Docker Compose [pre-defined environment variables](https://docs.docker.com/compose/how-tos/environment-variables/envvars/) in the project's `.env`:
 

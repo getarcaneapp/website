@@ -175,14 +175,24 @@ Each run reads Docker's current volume list, and you can enable **Ignore anonymo
 
 ## Project backups
 
-Back up a Compose project's files and the data of its selected volumes together as one snapshot. When the project's containers are stopped during the snapshot, the files and volumes restore to the same point in time.
+Back up a Compose project's files, selected Docker volumes, and external bind mounts together in one snapshot.
+
+To undo a Compose or override edit without restoring volume data, use [Compose version history](/docs/docker/projects#compose-version-history) in the project editor. It doesn't require a backup destination.
 
 ### Create a project backup
 
 1. Open a project and select its **Backups** tab.
 2. Click **Create Backup**, or open the dropdown to choose **Local**, **S3**, or **Local + S3** (with a saved S3 destination).
-3. Select the volumes to include. External volumes and volumes using driver options that store data outside Docker aren't backed up. If the project has no volumes, only its files are backed up.
+3. Select the volumes and external bind mounts to include. Clear all selections to back up only the project files.
 4. Optional: turn on **Stop containers during backup** so Arcane stops the project's running containers for a consistent snapshot and starts them again afterward. Other containers keep running.
+
+### Include external bind mounts
+
+If your Compose file maps `/srv/photos:/photos`, select **`/srv/photos`** in the backup dialog to include the photos. Arcane lists eligible bind mounts by their **host path**. They're unchecked by default. No extra configuration is needed.
+
+Arcane lists writable bind mounts declared in Compose and mounted by a project container, even if it's stopped. If you just added a mount, deploy the project first. Files inside the project folder are already covered by the project backup. Arcane excludes protected system paths and its backup storage.
+
+A named volume that uses `driver_opts` to bind a host directory isn't a direct Compose bind mount. You can't select it as one.
 
 ### Schedule project backups
 
@@ -191,7 +201,7 @@ You can schedule backups for one project, or set up a global schedule for many p
 **Per project:**
 
 1. Open the project's **Backups** tab and click **Add schedule**.
-2. Set the cron schedule, retention (**Backups to keep**, `0` keeps all), destination (**Local**, **S3**, or **Local + S3**), volumes, and whether to stop containers during the snapshot.
+2. Set the cron schedule, retention (**Backups to keep**, `0` keeps all), destination (**Local**, **S3**, or **Local + S3**), and whether to stop containers during the snapshot. Select the volumes and any external bind mounts to include.
 3. Save.
 
 **Global schedule (admin only):**
@@ -207,14 +217,19 @@ You can schedule backups for one project, or set up a global schedule for many p
 | **Allowlist**    | Only the selected projects. New projects are excluded until you select them.    |
 | **Blocklist**    | Every project except the selected ones. New projects are included automatically.|
 
+To include external bind mounts, choose **Allowlist** for the volume selection and select the host paths. **All volumes** and **Blocklist** don't include external bind mounts.
+
 Rules are checked against the server's projects at every run. If a project has its own enabled backup schedule, that schedule handles it instead of the global one.
 
 ### Restore a project
 
 1. Open the project's **Backups** tab, find a successful backup, and open its row menu.
-2. Click **Restore** and confirm.
+2. Click **Restore** and choose what to restore. External bind mounts are unchecked by default. Select each host path you want to restore, then confirm.
 
-Arcane stops the project's containers, restores its files and selected volumes, and starts it again if it was running.
+Arcane stops the project's containers, restores the selected data, and starts the project again if it was running. Bind mounts can only be restored in place, to the same host path. **Restore as new** doesn't copy bind mount data.
+
+> [!WARNING]
+> Restoring a bind mount replaces the directory's contents, including deleting files added since the backup. Arcane blocks the restore if another running container mounts the same directory, a parent, or a subdirectory, even through a bind-backed local volume. Stop that container before retrying.
 
 ## Back up Arcane itself
 

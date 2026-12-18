@@ -119,6 +119,7 @@ In Grafana, go to **Dashboards → New → Import**, enter dashboard ID `25894`,
   - Swarm nodes, services, and tasks (`arcane.docker.swarm.*`).
   - Connected agents and agent tunnel round-trip time, traffic, and streams (`arcane.agents`, `arcane.agent.tunnel.*`).
   - Job runs, duration, and active jobs (`arcane.job.*`).
+  - [Git Sync drift](/docs/docker/git-sync#check-for-drift) (`arcane.gitops.drift`). This gauge counts syncs by their last checked `status`: `in_sync`, `configuration`, `runtime`, `both`, or `unknown`. It excludes push-only backups. Collecting the metric doesn't run a new check.
   - Sign-ins, federated token exchanges, GitOps syncs, backups, and sent notifications.
   - WebSocket and SSE connections, Go runtime, and database connections.
 - **Traces:** API requests, Docker and Compose calls, database queries, agent calls, jobs, GitOps syncs, backups, image patches, vulnerability scans, and registry calls.

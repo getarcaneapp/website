@@ -3,19 +3,30 @@ title: "Auto Updates"
 description: "Keep containers and Compose projects on newer images without clicking Update."
 ---
 
+import ScreenshotFrame from "#components/content/ScreenshotFrame.astro";
+
 ## Turn on auto updates
 
-1. Open **Settings → Automations** and pick the agent.
-2. Find the **Updates** section.
-3. Turn on **Image Update Watcher** and pick or enter a schedule.
-4. Turn on **Auto Update** and set its schedule (requires **Image Update Watcher** to be on).
+<ScreenshotFrame
+  name="automations-settings"
+  alt="Arcane Automations settings showing per-job panels for Image Update Watcher, Auto Update, Scheduled Prune, Vulnerability Scan, Scheduled Image Patching, and Auto-Heal."
+  caption="Per-job automation panels under Settings → Automations."
+  loading="lazy"
+  decoding="async"
+/>
+
+1. Open **Settings → Automations** and pick the agent. Each background job has its own panel with its toggle, schedule, and options.
+2. Open the **Image Update Watcher** panel, turn it on, and pick or enter a schedule.
+3. Open the **Auto Update** panel, turn it on, and set its schedule (requires **Image Update Watcher** to be on).
+4. Optional: turn on **Prune after updating** to automatically remove the old image after a successful update if nothing else uses it (off by default).
 5. Optional: set **Update Delay (hours)**. See [Delay new images](#delay-new-images).
-6. Optional: set **Auto Update Mode**:
-   - **Exclude** (default): updates every container except the ones you list.
-   - **Include**: opt-in mode. Only updates containers in the list and containers labeled `com.getarcaneapp.arcane.updater=true`.
-7. Click **Save**.
+6. Under **Containers to Update**, choose **All except the listed ones** (default) or **Only the listed ones**. The second option also includes containers labeled `com.getarcaneapp.arcane.updater=true`.
+7. Click **Choose containers** to edit the list. Search by name, select individual containers or **Select all matching**, then click **Apply**.
+8. Click **Save**.
 
 To scan new images first and block the ones with too many vulnerabilities, see [Block vulnerable updates](/docs/security/vulnerability-scans#block-vulnerable-updates).
+
+To patch OS packages without waiting for a new image from the publisher, use [Scheduled Image Patching](/docs/security/scheduled-image-patching). It runs on a separate schedule but respects the same container selection and `updater=false` label.
 
 Schedules are five-field cron expressions (`minute hour day month weekday`) or descriptors like `@daily` and `@every 6h`. They run in the timezone shown in the schedule dialog; set `TZ` to change it (see [Timezone and scheduled jobs](/docs/reference/environment-variables#timezone-and-scheduled-jobs)). Arcane doesn't enforce a minimum interval, so avoid very frequent checks against rate-limited registries.
 
@@ -78,10 +89,10 @@ Open **Updates**. It lists pending updates from every agent in **Containers** an
 
 The **Overview** tab (requires `image-updates:list`) summarizes update history over the last 30 or 90 days across all environments:
 
-- **Updates per day:** bar chart of applied and failed updates with hover tooltips.
+- **Update activity:** daily chart of applied, failed, and vulnerability-blocked updates with hover tooltips.
 - **Totals:** updates applied, containers updated, projects updated, failed updates, and updates blocked by the vulnerability gate.
-- **Most updated:** top 10 containers and top 10 projects by update count.
-- **Recent updates:** the last 10 updated containers and the image each moved to.
+- **Most updated:** sortable table (by name, agent, update count, or last updated) with a **Containers** / **Projects** switch.
+- **Recent updates & failures:** timeline of recent updates alongside **Recent failures** with their recorded error messages.
 
 When there are no pending updates, **Updates** opens on **Overview** automatically.
 
@@ -220,6 +231,8 @@ For all available fields, precedence between labels, service fields, and project
 Arcane checks on the **Image Update Watcher** schedule, hourly by default. You can also turn on **Enable event-driven image checks** to trigger checks after local Docker image events, though it's off by default because the extra requests count toward registry rate limits. Keep the schedule enabled either way, since registry releases don't produce local events.
 
 Nearby triggers are coalesced into a single check, and checks never overlap (triggering a manual check during one returns _an image update check is already in progress_). Any check abandoned for more than two minutes is marked failed.
+
+If a registry returns a rate-limit response during a pull, Arcane automatically retries with backoff instead of failing right away.
 
 ## How Compose projects are updated
 

@@ -9,7 +9,7 @@ Manage other Docker hosts from one Arcane Manager. Each remote host runs a small
 
 ## Requirements
 
-- The Arcane Manager is running and the agent host can reach its URL.
+- The agent host can reach the Manager's main URL or its [dedicated agent listener](#dedicated-agent-listener).
 - Docker or Podman is on the agent host, and the agent can mount its socket at `/var/run/docker.sock`. For Podman, mount the Podman socket there as in [Run Arcane on Podman](/docs/podman/setup).
 - You have an enrollment token from the Manager. Create one per agent ([Add an agent](#add-an-agent)) or one for many hosts ([Enroll many hosts with one token](#enroll-many-hosts-with-one-token)).
 - You use the agent image `ghcr.io/getarcaneapp/agent` (or `getarcaneapp/agent` on Docker Hub, `quay.io/getarcaneapp/agent` on Quay). Arcane 3.0 no longer publishes the old GHCR-only `ghcr.io/getarcaneapp/arcane-headless` alias.
@@ -39,16 +39,17 @@ services:
       - ARCANE_AGENT=true
       - ARCANE_AGENT_TRANSPORT=auto
       - ARCANE_AGENT_TOKEN=arc_etkn_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-      - ARCANE_MANAGER_API_URL=https://your-manager.example.com
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - arcane-data:/app/data
+      # Optional: mount extra disks read-only so host metrics include them.
+      # - /mnt/data:/mnt/data:ro
 
 volumes:
   arcane-data:
 ```
 
-The agent won't start without `ARCANE_MANAGER_API_URL` and `ARCANE_AGENT_TOKEN`. On first start it trades the enrollment token for its own agent key and stores that key, encrypted, in `/app/data`. Keep `/app/data` on a persistent volume. Without it, the agent enrolls again on every restart: a used single-use token is refused, and a multi-use token creates another agent.
+New enrollment tokens include the URL from `ARCANE_AGENT_URL` or, by default, `ARCANE_APP_URL` on the Manager. If the token doesn't contain a URL or you use an existing agent API key, set `ARCANE_MANAGER_API_URL` on the agent. On first start it trades the enrollment token for its own agent key and stores that key, encrypted, in `/app/data`. Keep `/app/data` on a persistent volume. Without it, the agent enrolls again on every restart: a used single-use token is refused, and a multi-use token can create another agent. If the Swarm node already has a registration, Arcane refuses to replace it. Use [Re-enroll an agent](#re-enroll-an-agent) to recover it.
 
 An existing agent API key (`arc_…`, not `arc_etkn_…`) in `ARCANE_AGENT_TOKEN` still works as-is.
 
@@ -84,9 +85,41 @@ This checks that the agent process is running and not shutting down (run it from
 | **Pending**         | No agent has enrolled yet. Generate an enrollment token to get the install command, then run it. |
 | **Offline / Error** | The Manager can't currently use this agent.                                                      |
 
+## Dedicated agent listener
+
+If agents run in a DMZ or on cloud hosts, you can let them reach the Manager without exposing the dashboard or management API. Agents still initiate the connection. Open the extra port on the **Manager**, not on each agent.
+
+By default, the Manager serves everything on one port. To separate agent traffic, add the following to the Manager's Compose service. This example assumes [HTTPS is already configured](/docs/networking/tls).
+
+```yaml
+services:
+  arcane:
+    ports:
+      - "3552:3552"
+      - "3553:3553"
+    environment:
+      ARCANE_APP_URL: https://arcane.lan.example.com:3552
+      ARCANE_AGENT_LISTEN: "0.0.0.0:3553"
+      ARCANE_AGENT_URL: https://agents.example.com:3553
+```
+
+- `ARCANE_AGENT_LISTEN` is the address and port the Manager binds to. The listener accepts enrollment, pairing, certificate enrollment, gRPC and WebSocket tunnels, and event submissions. Other requests return `404`.
+- `ARCANE_AGENT_URL` is the URL agents use. Set it before generating tokens. It can point to a reverse proxy even without a second listener. Setting it alone doesn't open a port or restrict access.
+
+Both ports use the same TLS settings. If Arcane terminates TLS, the server certificate must cover both hostnames. [Agent mTLS](/docs/security/edge-mtls) works on either port.
+
+> [!IMPORTANT]
+> The main port still serves the full API and accepts agent tunnels. Restrict `3552` to trusted networks and allow agent hosts to reach `3553`. Publishing both ports alone doesn't isolate them.
+
+Recreate the Manager, then [add an agent](#add-an-agent). Existing tokens keep their original URL. To move an existing agent without re-enrolling it, set its `ARCANE_MANAGER_API_URL` override to `https://agents.example.com:3553` and recreate the agent with its existing data volume. An explicit override takes precedence over the URL in the token.
+
+On the agent's **Connection & Agent** tab, check the live tunnel diagram. **Listener :3553** appears only when that connection uses the dedicated listener. The number is the Manager's listening port, which can differ from the public port behind a proxy.
+
 ## Enroll many hosts with one token
 
-If you're adding several hosts at once, you can skip creating each agent ahead of time. Every host that enrolls registers its own agent named after the host, and if it's a Swarm node in a cluster Arcane already manages, it gets linked to that node automatically.
+If you're adding several hosts at once, you can skip creating each agent ahead of time. Each host registers its own agent named after the host.
+
+For an existing Docker Swarm, connect a Swarm manager through the local Docker socket or [pair it separately](#add-an-agent) with its own deployment token. Then [deploy a global agent service](/docs/remote/swarm-nodes-agents#deploy-a-global-agent-service) with a shared token for current and future workers.
 
 <Steps>
 
@@ -109,7 +142,6 @@ The list shows each token's uses, creation date, and last use. Deleting a token 
    ARCANE_AGENT=true
    ARCANE_AGENT_TRANSPORT=auto
    ARCANE_AGENT_TOKEN=arc_etkn_XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-   ARCANE_MANAGER_API_URL=http://10.1.1.4:3552
    ARCANE_ENVIRONMENT=production
    ```
 
@@ -195,7 +227,7 @@ A disabled agent shows only **Connection & Agent** and **Features**. Offline age
 
 ## Agent settings
 
-Per-agent settings live under **Settings**: **Storage & Limits**, **Docker**, **Security**, **Timeouts**, **Activity**, **Builds**, **Automations**, and **Agent Tunnel**.
+Per-agent settings live under **Settings**: **Storage & Limits**, **Docker**, **Metrics**, **Security**, **Timeouts**, **Activity**, **Builds**, **Automations**, and **Agent Tunnel**.
 
 Pick an agent under **Applying settings for** at the top of each page, or choose all agents to edit them together. Offline agents are left out.
 
