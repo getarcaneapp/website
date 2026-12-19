@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "sbom",
-  "documentNamespace": "https://anchore.com/syft/dir/sbom-fa78bfc2-0f17-4447-b29e-4363fa607b5b",
+  "documentNamespace": "https://anchore.com/syft/dir/sbom-9ae8bd61-7900-4de3-b3ea-e4b9e90364cf",
   "creationInfo": {
     "licenseListVersion": "3.29",
     "creators": [
       "Organization: Anchore, Inc",
       "Tool: syft-v1.57.2"
     ],
-    "created": "2026-12-18T08:15:30Z"
+    "created": "2026-12-19T08:20:00Z"
   },
   "packages": [
     {
@@ -1386,15 +1386,15 @@
     },
     {
       "name": "github.com/coder/websocket",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-coder-websocket-b2be2b9d9e285c56",
-      "versionInfo": "v1.8.16",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-coder-websocket-c6d1e86062632a8f",
+      "versionInfo": "v1.8.17",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "deeec6dbf0b8205e6770dd82816173243c62eabd9870092b1f88ae856f547f0a"
+          "checksumValue": "9c0e71ec955811923c194d041bdeec930f5f84b03ba66b0e0ce48cf049f525d5"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane-agent",
@@ -1405,12 +1405,12 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:coder:websocket:v1.8.16:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:coder:websocket:v1.8.17:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/coder/websocket@v1.8.16"
+          "referenceLocator": "pkg:golang/github.com/coder/websocket@v1.8.17"
         }
       ]
     },
@@ -9215,7 +9215,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "868dfef469a4b3e7e99ae6dd6cc5503d465a1fa3a8e91204f6f22e857d3c36a9"
+          "checksumValue": "5118c258d98a8cc5f1461ee42ae0bd1339bac5ddf58bee17daa47d51489d6034"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -31970,11 +31970,6 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-b2be2b9d9e285c56",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-9dc440d1ac7e4f77",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-go-ldap-ldap-v3-b406ff7cabc4e3ee",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-9dc440d1ac7e4f77",
       "relationshipType": "DEPENDENCY_OF"
@@ -32056,6 +32051,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-contrib-bridges-prometheus-c67410f07aa631e1",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-9dc440d1ac7e4f77",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-c6d1e86062632a8f",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-9dc440d1ac7e4f77",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -33640,12 +33640,6 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-b2be2b9d9e285c56",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-agent-65a7a96ed8cd613b",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-go-ldap-ldap-v3-b406ff7cabc4e3ee",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-agent-65a7a96ed8cd613b",
       "relationshipType": "OTHER",
@@ -33743,6 +33737,12 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-contrib-bridges-prometheus-c67410f07aa631e1",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-agent-65a7a96ed8cd613b",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-c6d1e86062632a8f",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-agent-65a7a96ed8cd613b",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -34385,7 +34385,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-coder-websocket-b2be2b9d9e285c56",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-coder-websocket-c6d1e86062632a8f",
       "relationshipType": "CONTAINS"
     },
     {

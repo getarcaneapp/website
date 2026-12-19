@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "sbom",
-  "documentNamespace": "https://anchore.com/syft/dir/sbom-f5655033-0b15-4d9b-8fd3-3d1194006373",
+  "documentNamespace": "https://anchore.com/syft/dir/sbom-10f6ab4c-db18-4228-b7ad-93d26b7c4d55",
   "creationInfo": {
     "licenseListVersion": "3.29",
     "creators": [
       "Organization: Anchore, Inc",
       "Tool: syft-v1.57.2"
     ],
-    "created": "2026-12-18T08:15:15Z"
+    "created": "2026-12-19T08:19:47Z"
   },
   "packages": [
     {
@@ -1386,15 +1386,15 @@
     },
     {
       "name": "github.com/coder/websocket",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-coder-websocket-7420029bdbfd5d8b",
-      "versionInfo": "v1.8.16",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-coder-websocket-5f13b16b91066ac4",
+      "versionInfo": "v1.8.17",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "deeec6dbf0b8205e6770dd82816173243c62eabd9870092b1f88ae856f547f0a"
+          "checksumValue": "9c0e71ec955811923c194d041bdeec930f5f84b03ba66b0e0ce48cf049f525d5"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -1405,12 +1405,12 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:coder:websocket:v1.8.16:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:coder:websocket:v1.8.17:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/coder/websocket@v1.8.16"
+          "referenceLocator": "pkg:golang/github.com/coder/websocket@v1.8.17"
         }
       ]
     },
@@ -9215,7 +9215,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "94b8950ad83db886dba10a18a0b3f0cadaed4c3a8a1cd5c32d9a9e781f8485fd"
+          "checksumValue": "76b1a139d05ec2c041f96478275eb296be1ad4bf5241d81ca1c707d29992bcf4"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -31525,6 +31525,11 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-5f13b16b91066ac4",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-7d8c4a7e9b6252fc",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-getarcane.dev-types-v3-6079d716921f7e1b",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-7d8c4a7e9b6252fc",
       "relationshipType": "DEPENDENCY_OF"
@@ -31621,11 +31626,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-google-go-containerregistry-70f80017f0bdcd98",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-7d8c4a7e9b6252fc",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-7420029bdbfd5d8b",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-7d8c4a7e9b6252fc",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -33022,6 +33022,12 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-5f13b16b91066ac4",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-getarcane.dev-types-v3-6079d716921f7e1b",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -33161,12 +33167,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-google-go-containerregistry-70f80017f0bdcd98",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-coder-websocket-7420029bdbfd5d8b",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -34385,7 +34385,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-coder-websocket-7420029bdbfd5d8b",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-coder-websocket-5f13b16b91066ac4",
       "relationshipType": "CONTAINS"
     },
     {
