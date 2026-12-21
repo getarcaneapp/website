@@ -9,6 +9,7 @@ import {
 	ContainersIcon,
 	EnvironmentsIcon,
 	NetworksIcon,
+	PlugIcon,
 	RocketIcon,
 	SettingsIcon,
 	ShieldCheckIcon,
@@ -31,6 +32,10 @@ const SECTION_META = {
 	'Remote Hosts & Swarm': {
 		icon: EnvironmentsIcon,
 		description: 'Manage other Docker hosts with agents, and run Docker Swarm.'
+	},
+	Plugins: {
+		icon: PlugIcon,
+		description: 'Install plugins from the Store, configure them, and build your own in Go.'
 	},
 	'Users & Access': {
 		icon: UsersIcon,
@@ -55,7 +60,7 @@ const SECTION_META = {
 	},
 	Contributing: {
 		icon: CodeIcon,
-		description: 'Build Arcane from source, translate it, and add build-time features.'
+		description: 'Build Arcane from source and translate it.'
 	}
 } as const;
 

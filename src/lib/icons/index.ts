@@ -53,6 +53,7 @@ export { default as MoonIcon } from 'virtual:icons/solar/moon-bold';
 export { default as BookOpenIcon } from 'virtual:icons/solar/notebook-minimalistic-bold';
 export { default as NewsIcon } from 'virtual:icons/solar/notes-linear';
 export { default as EditIcon } from 'virtual:icons/solar/pen-linear';
+export { default as PlugIcon } from 'virtual:icons/solar/plug-circle-linear';
 export { default as TerminalIcon } from 'virtual:icons/solar/programming-linear';
 export { default as RefreshIcon } from 'virtual:icons/solar/refresh-linear';
 export { default as RocketIcon } from 'virtual:icons/solar/rocket-2-linear';
