@@ -1,106 +1,81 @@
 ---
-title: "Plugin Hooks"
-description: "Run plugin code on startup, events, schedules, Arcane actions, and sign-in."
+title: "Hooks and schedules"
+description: "Respond to events, check an action before it runs or schedule work on each machine."
 ---
 
-The [Go SDK](/docs/plugins/build) generates the `hooks` map in `plugin.yaml` from your Go callbacks. This is what it looks like.
-
-```yaml
-hooks:
-  ui.sidebar: Maintenance
-  lifecycle.start: snapshot
-  schedule.snapshot: '*/15 * * * *'
-  event.container.stop: stopped
-  'event.*': record
-  action.before.container-action: check
-  action.after.container-action: record
-```
-
-- Arcane sends the actual `hook` name alongside `method`, `params`, and `config` to the backend.
-- A method can serve multiple hooks.
-- Hook handlers are private to Arcane. UI buttons and forms call ordinary commands under the signed-in user's permissions.
-- For `ui.*` entries, see [Add UI to Arcane](/docs/plugins/ui#add-ui-to-arcane).
-- Hooks have the 5-second limit of ordinary calls. See [Native backend](/docs/plugins/api#native-backend).
+Register callbacks in `plugin.Hooks`. The SDK generates the manifest entries. Arcane gives each hook five seconds to finish. For continuous work, use a [persistent worker](/docs/plugins/api#persistent-worker).
 
 ## Check and observe actions
 
-Use `action.before.<operationId>` and `action.after.<operationId>` for permissioned reads and writes. To list them, run this command with the Arcane server binary, not `arcane-cli`.
+To block restarts during a maintenance window, add this field to the `plugin.Plugin` declaration of a dedicated plugin. Import `time` and `getarcane.dev/types/v3/plugin`.
 
-```bash
-arcane plugin hooks
+```go
+Hooks: plugin.Hooks{
+	BeforeContainerRestart: func(ctx plugin.Context) error {
+		if time.Now().UTC().Hour() == 2 {
+			return ctx.Deny("Restarts are paused from 02:00 to 03:00 UTC")
+		}
+		return nil
+	},
+},
 ```
 
-- Public routes, admin-only routes without a named permission, and plugin management are excluded.
-- The executing manager or agent runs hooks after route authorization and before handler validation.
-- Calls made from an action hook skip action hooks to prevent recursion.
-- Only plugins granted the operation's specific background permission participate. For instance, checking restarts needs `containers:restart`. See [Run in the background](#run-in-the-background).
-- An exact operation or event takes precedence over `*` within each plugin.
+The SDK requests `containers:restart` automatically for this shortcut. Grant that permission for background use when installing. This check applies to restarts through Arcane on the machine executing the request.
+
+For other operations, register `action.before.<operationId>` or `action.after.<operationId>` in `Hooks.On`. Run `arcane plugin hooks` with the **server binary** to list the operations and required permissions. The standalone `arcane-cli` builds packages.
 
 ### Hook parameters
 
-Read `params.operation`, `params.method`, `params.permission`, `params.action`, and `params.path`, such as `path.containerId`. Headers and request bodies stay private.
+Read `ctx.Hook` for the hook name. `ctx.Params` contains `operation`, `method`, `permission`, `action` and `path`. The path includes parameters such as `containerId`. Request headers and bodies stay private.
 
 ### Before hooks
 
-Before hooks run in plugin ID order. Return `{}` to continue, or a `deny` reason to stop the request with HTTP 403.
+Arcane runs checks after authorization in plugin ID order. Returning `nil` allows the request to continue. Returning `ctx.Deny(reason)` stops it with HTTP 403. A failed check stops it with HTTP 503.
 
-```json
-{ "deny": "Maintenance in progress" }
-```
-
-A failed check stops the request with HTTP 503. In Go, return `ctx.Deny(reason)`.
+Only plugins with the action's background permission participate. Calls from an action hook skip further action hooks to avoid recursion.
 
 ### After hooks
 
-After hooks receive `params.status` when the handler returns, including failed requests. They cannot change the result. Vetoed requests skip after hooks.
+Read `ctx.Params["status"]` to see the HTTP status after the handler runs. An after hook cannot change the response. A veto skips the handler and after hooks.
 
 ## Run in the background
 
-Enable background hooks during [install](/docs/plugins/install), or set `backgroundPermissions` in `plugins.yaml`.
+During installation, select **Allow background access to the Arcane API** and choose the required permissions. For the restart example, a manual [settings file](/docs/plugins/configure) would contain the following entry if the plugin ID is `restart-window`.
 
 ```yaml
 plugins:
-  maintenance:
+  restart-window:
     enabled: true
-    backgroundPermissions: [containers:list, containers:restart]
+    permissions: [containers:restart]
+    backgroundPermissions: [containers:restart]
 ```
 
-- Omitting `backgroundPermissions` disables background hooks.
-- Set it to an explicit list of declared permissions, or `[]` for hooks that need no Arcane permissions.
-- Runs use a separate local plugin identity. The same grants apply to Arcane calls from the [persistent worker](/docs/plugins/api#persistent-worker).
-- Only the manager receives organization-wide rights. Agents can use environment permissions on their own node.
-- A user cannot invoke registered background methods through the command endpoint.
+Omitting `backgroundPermissions` disables lifecycle, event, schedule and action hooks. An empty list (`[]`) enables hooks that need no API permissions. Background calls use the plugin's identity. An agent can operate only on its own environment.
 
 ### Lifecycle
 
-`lifecycle.start` runs at startup and on live activation. `lifecycle.stop` runs during graceful shutdown.
+Use `lifecycle.start` for activation and `lifecycle.stop` for graceful shutdown. Register both by name in `Hooks.On`.
 
 ### Events
 
-`event.container.stop: stopped` calls `stopped` with `params` containing `type`, `id`, `resourceId`, and `resourceName`.
+For a specific event, use a key such as `event.container.stop`. Use `event.*` to receive all matching events. An exact match takes precedence. The callback receives `type`, `id`, `resourceId` and `resourceName` in `ctx.Params`.
 
-- Delivery is best effort.
-- Each plugin queues up to 32 events.
-- Events attributed to background plugins are skipped.
+Each plugin queues up to 32 events. Delivery is best effort. Arcane skips events attributed to background plugins.
 
 ### Schedules
 
-`schedule.snapshot: "*/15 * * * *"` registers a job using Arcane's scheduler. Return an object containing a nonempty `error` string to report failure.
+Use a cron expression as the key in `Hooks.Schedules`. For example, this calls a handler named `snapshot` every 15 minutes on each machine with background hooks enabled.
+
+```go
+Hooks: plugin.Hooks{
+	Schedules: map[string]plugin.Handler{"*/15 * * * *": snapshot},
+},
+```
 
 ## Handle sign-in
 
-Map `auth.signIn` to a backend method such as `signin`.
+Register `auth.signIn` in `Hooks.On`. A global administrator must select the provider on the manager. Only one plugin can handle sign-in at a time.
 
-```yaml
-hooks:
-  auth.signIn: signin
-```
+Arcane supplies `ip`, `userAgent` and `secret` in `ctx.Params`. The secret comes from `ARCANE_PLUGIN_<UPPERCASE_ID>_SECRET` or its `_FILE` variant. The sign-in hook cannot use `ctx.Call`.
 
-- Only one plugin can handle `auth.signIn` on the manager. A global administrator must select it separately after installation.
-- Arcane supplies `params.ip`, `params.userAgent`, and the plugin's own `params.secret` from `ARCANE_PLUGIN_<UPPERCASE_ID>_SECRET` or its `_FILE` secret.
-- The hook can't call Arcane through `ctx.Call`.
-- Return an empty object to decline, or return `username` and `password` for Arcane to verify through local authentication.
-- Credentials stay on the manager.
-- Failed authentication or required MFA leaves the regular login screen available.
-
-The [Auto-login](/docs/plugins/auto-login) plugin is a complete example.
+Leave the result empty to decline. Otherwise, return `username` and `password` in `ctx.Result` for Arcane to verify through local authentication. See [Auto-login](/docs/plugins/auto-login) for a working example.

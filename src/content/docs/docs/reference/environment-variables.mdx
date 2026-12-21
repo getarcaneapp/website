@@ -35,8 +35,8 @@ Set these variables on the Arcane container in your Compose file. Most settings 
   <EnvTable />
 </div>
 
-> [!WARNING]
-> Any `ARCANE_AUTO_LOGIN_*` variables in this table work only in deprecated Buildables images. Use the Auto-login plugin instead. See [Migrate from Buildables](/docs/plugins/auto-login#migrate-from-buildables).
+> [!TIP]
+> For [Auto-login](/docs/plugins/auto-login), set `ARCANE_PLUGIN_AUTOLOGIN_SECRET_FILE` or `ARCANE_PLUGIN_AUTOLOGIN_SECRET` on the manager. If you previously used `ARCANE_AUTO_LOGIN_*`, [move those settings to the plugin](/docs/plugins/auto-login#migrate-from-buildables).
 
 > [!NOTE]
 > Arcane also accepts the lowercase proxy variables `http_proxy`, `https_proxy`, and `no_proxy`.

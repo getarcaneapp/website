@@ -1,197 +1,166 @@
 ---
 title: "Plugin API"
-description: "Plugin API v1 reference for the manifest, native backend, workers, activities, HTTP endpoints, Arcane calls, and storage."
+description: "Reference for native packages, commands, workers, Activities and calls to Arcane."
 ---
 
-This is the reference for Plugin API v1. The [Go SDK](/docs/plugins/build) and `arcane-cli plugin build` generate the manifest and binaries for you.
+The [Go quickstart](/docs/plugins/build) creates a complete plugin. This page explains what the CLI packages and how the running plugin communicates with Arcane.
 
 ## Package and manifest
 
-A plugin is one ZIP of up to 32 MiB.
+`arcane-cli plugin build` generates a ZIP containing the following files.
 
-```text
-plugin.yaml
-bin/linux-amd64
-bin/linux-arm64
-frontend/index.html   # optional
-```
+| Path | Contents |
+| --- | --- |
+| `plugin.yaml` | Generated manifest at the ZIP root, up to 64 KiB. |
+| `bin/<os>-<arch>` | One executable per [build target](/docs/plugins/build#choose-build-targets), up to eight targets. |
+| `dist/index.html` | Optional custom page at the path declared in `Frontend.Entry`, up to 2 MiB. |
 
-```yaml
-apiVersion: 1
-id: retention
-name: Backup storage calculator
-version: 1.0.0
-backend: native
-targets: [linux-amd64, linux-arm64]
-```
+The compressed ZIP limit is 32 MiB. The manifest requires `apiVersion: 1`, `backend: native`, a nonempty `targets` list, `id`, `name` and `version`. A page or form is optional.
 
-- **ID.** Use a unique folder ID of up to 64 lowercase letters, digits, hyphens, or underscores, starting with a letter or digit. The ID must match the manifest.
-- **Required fields.** Supply `apiVersion: 1`, `id`, `name`, `version`, and at least one of `backend` and `frontend.entry`.
-- **Binaries.** Each target has an executable at `bin/<os>-<arch>`. Arcane installs the ZIP on the manager and agents, and each node runs the executable that matches its Go OS and CPU architecture.
-- **Paths.** All paths are relative to the plugin directory.
-
-For the UI fields `frontend.form` and `frontend.entry`, see [Plugin UI](/docs/plugins/ui). For `hooks`, see [Plugin hooks](/docs/plugins/hooks). For `permissions` and `rbac`, see [Permissions and roles](/docs/plugins/permissions). For `activities`, see [Long-running commands](#long-running-commands).
+Use a stable ID of up to 64 lowercase letters, digits, hyphens or underscores. Start with a letter or digit. The directory name under `data/plugins/` must match the ID.
 
 ## Native backend
 
-Arcane starts one native process per enabled plugin. It lives until Arcane shuts down, and serves every command, hook, and activity for that plugin.
+Arcane starts a native process for each enabled plugin on each machine. The working directory is the plugin directory. Write logs to stderr. The SDK uses stdin and stdout for communication.
 
-> [!CAUTION]
-> There is no sandbox. The binary runs with Arcane's own OS permissions, including file, Docker, network, and process access. Install only plugins you trust.
+| Field on `plugin.Plugin` | When it runs |
+| --- | --- |
+| `Commands` | On request. Cancellation follows the request context. |
+| `Activities` | Named commands queued as Activities, with up to 30 minutes of execution time. |
+| `Run` | Once per process, alongside commands, until it returns or the plugin stops. |
+| `Hooks.On` and `Hooks.Schedules` | On a matching [hook or schedule](/docs/plugins/hooks), with a five-second deadline. |
 
-- `ctx` embeds `context.Context`. Cancellation is cooperative, so pass `ctx` to blocking calls and return when `ctx.Done()` closes.
-- `ctx.Config` holds this host's settings from `plugins.yaml`. Each manager and agent can use different values.
-- The working directory is the plugin directory.
-- Write logs to stderr. Stdin and stdout are reserved for the SDK.
+A handler takes a `plugin.Context` and returns an error. Read `ctx.Params` for caller input and `ctx.Config` for [machine-local settings](/docs/plugins/configure). Write response fields to `ctx.Result`. The SDK sends an ordinary command error as an `error` field.
 
-| Deadline                                  | Value      |
-| ----------------------------------------- | ---------- |
-| Ordinary command or hook                  | 5 seconds  |
-| [Activity](#long-running-commands)        | 30 minutes |
-| [Worker](#persistent-worker) (`Run`)      | None       |
-
-> [!WARNING]
-> Keep secrets out of plugin configuration. Plugins can return their inputs to the browser.
+Pass `ctx` to blocking operations. Cancellation is cooperative. Protect shared state with channels or a mutex because handlers can run concurrently.
 
 ## Persistent worker
 
-Set `Run` for an optional worker that starts with the plugin and stops when Arcane shuts down.
+Use `Run` to keep a connection open or watch for changes between calls. For example, this worker writes a heartbeat to stderr until Arcane stops it. The snippet uses Go's `time` and `log` packages.
 
 ```go
-func main() {
-	plugin.Register(plugin.Plugin{
-		Name:    "Heartbeat",
-		Version: "1.0.0",
-		Run: func(ctx plugin.Context) error {
-			ticker := time.NewTicker(time.Minute)
-			defer ticker.Stop()
-			for {
-				select {
-				case <-ctx.Done():
-					return nil
-				case <-ticker.C:
-					log.Println("still running") // log writes to stderr
-				}
-			}
-		},
-	})
-}
+Run: func(ctx plugin.Context) error {
+	ticker := time.NewTicker(time.Minute)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return nil
+		case <-ticker.C:
+			log.Println("worker active")
+		}
+	}
+},
 ```
 
-- Commands run concurrently with the worker. Guard shared state with a mutex or channels.
-- The worker's Arcane calls use the plugin's [background permissions](/docs/plugins/hooks#run-in-the-background).
-
-## HTTP endpoints
-
-Use `/api/agents/{id}/plugins` with the environment ID, or `0` for the manager. These paths are relative to it.
-
-| Request                           | Purpose                    |
-| --------------------------------- | -------------------------- |
-| `GET`                             | List plugins.              |
-| `GET /{pluginId}/page`            | Fetch the page source.     |
-| `POST /{pluginId}/api/{method}`   | Run a command.             |
-
-The request body is the command's params as a plain JSON object. The response wraps the command's result in `data`. For an [activity command](#long-running-commands), the result is `{activityId}`.
-
-```bash
-curl -X POST "$ARCANE_URL/api/agents/0/plugins/retention/api/estimate" \
-  -H "Content-Type: application/json" \
-  -d '{"size": 4.5}'
-```
-
-From a plugin page, `arcane.call('estimate', { size: 4.5 })` does the same.
+The worker starts with the plugin. Its Arcane API calls use the plugin's [background permissions](/docs/plugins/hooks#run-in-the-background).
 
 ## Long-running commands
 
-Map registered command names to Activity titles with `Activities` in Go, or `activities` in the manifest. A call to one of these commands returns `{activityId}` right away, and the command keeps running for up to 30 minutes.
+Register a command in `Commands` and give it a title under the same key in `Activities`.
 
 ```go
-plugin.Register(plugin.Plugin{
-	Name:       "Image cleanup",
-	Version:    "1.0.0",
-	Commands:   map[string]plugin.Handler{"cleanup": cleanup},
-	Activities: map[string]string{"cleanup": "Clean up images"},
-})
+Commands:   map[string]plugin.Handler{"scan": scan},
+Activities: map[string]string{"scan": "Scan files"},
+```
 
-func cleanup(ctx plugin.Context) error {
-	if err := ctx.Progress(50, "Removing unused images"); err != nil {
-		return err
-	}
-	return nil
+The caller receives an `activityId` immediately. Users can track or cancel the run under [Activities](/docs/docker/activity). Report progress from the handler and stop if the call fails.
+
+```go
+if err := ctx.Progress(50, "Scanned half the files"); err != nil {
+	return err
 }
 ```
 
-- Report progress with `ctx.Progress(percent int, message string) error`, and return its error.
-- Users follow and cancel the run in [Activities](/docs/docker/activity). Cancellation closes `ctx.Done()`.
+Use a percentage from 0 to 100 and a nonempty message. Check `ctx.Err()` between batches. If the page needs the results later, save them in [storage](#storage) and expose a separate command to read them.
 
-## Outbound HTTP
+## Use Arcane operations
 
-Use Go's standard `net/http` with `ctx`, so requests stop when the call is cancelled.
+Look up the operation ID in the instance's [OpenAPI document](/docs/reference/api). For example, declare `Permissions: []string{"containers:list"}` and grant that permission during installation. Then call the operation from a Go handler.
 
 ```go
-req, err := http.NewRequestWithContext(ctx, http.MethodPost, "https://hooks.example.com/notify", strings.NewReader(`{"text":"Restart finished"}`))
+response, err := ctx.Call(plugin.Request{
+	Operation: "list-containers",
+	Query:     map[string]string{"all": "true"},
+})
 if err != nil {
 	return err
 }
-req.Header.Set("Content-Type", "application/json")
-resp, err := http.DefaultClient.Do(req)
+ctx.Result["response"] = response
+return nil
+```
+
+The bridge supports permissioned JSON operations with responses up to 1 MiB. The manager can call manager operations and its local environment. Agents can call their own environment. Arcane supplies the environment ID.
+
+[Plugin grants and user permissions](/docs/plugins/permissions) both apply to interactive calls. Operations without a named permission, plugin management, streams and file transfers are outside the bridge.
+
+### From a custom page
+
+```ts
+const response = await arcane.api("list-containers", { query: { all: "true" } });
+```
+
+Supply path and query values as strings and JSON input as `body`. The helper returns the response body and throws on HTTP errors. Use `arcane.call` for the plugin's own commands.
+
+## Outbound HTTP
+
+Use Go's standard `net/http` client. Pass the handler context and set a timeout for the remote service.
+
+```go
+req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
+if err != nil {
+	return err
+}
+client := &http.Client{Timeout: 3 * time.Second}
+resp, err := client.Do(req)
 if err != nil {
 	return err
 }
 defer resp.Body.Close()
 ctx.Result["status"] = resp.StatusCode
+return nil
 ```
-
-## Use Arcane operations
-
-Call Arcane's own API with `ctx.Call`. Use operation IDs from Arcane's [OpenAPI schema](/docs/reference/api).
-
-```go
-data, err := ctx.Call(plugin.Request{
-	Operation: "get-container",
-	Path:      map[string]string{"containerId": "abc123"},
-})
-```
-
-- Plugin [permission grants](/docs/plugins/permissions) apply to these SDK calls and to `arcane.api` in the browser, not to the native process itself.
-- The user's own permissions still apply on interactive calls.
-- The API supports published JSON operations guarded by Arcane permissions, including action-specific permissions.
-- Arcane supplies the local environment ID.
-- Agents can call their own environment operations. Manager installations can also call permissioned manager operations.
-- Plugin recursion, authentication, admin-only endpoints, file transfers, and streams are excluded.
-
-> [!CAUTION]
-> An action may already have run when a call returns an error. Avoid automatic retries.
-
-### From a custom page
-
-```js
-const { data } = await arcane.api('list-containers', { query: { all: 'true' } });
-await arcane.api('container-action', {
-	path: { containerId: data[0].id },
-	query: { action: 'restart' }
-});
-```
-
-- The helper resolves to the original JSON response and throws on HTTP errors.
-- Pass path and query values as strings, and JSON input as `body`.
-- Use `arcane.call('restart', { containerId })` when the plugin needs its own command logic or permission check.
 
 ## Storage
 
-Commands also have private `storage.get`, `storage.set`, and `storage.delete` operations.
+Use `storage.set`, `storage.get` and `storage.delete` through `ctx.Call`. Specify the key in `Path`. Supply a JSON value in `Body` when writing.
 
 ```go
 _, err := ctx.Call(plugin.Request{
 	Operation: "storage.set",
-	Path:      map[string]string{"key": "last-stop"},
-	Body:      ctx.Params,
+	Path:      map[string]string{"key": "last-scan"},
+	Body:      ctx.Result,
 })
+return err
 ```
 
-- Keys follow the plugin ID format.
-- Values are JSON, up to 64 KiB per key.
-- Values are shared by all users of that plugin on that node.
-- A missing key returns `null`.
+Keys follow the plugin ID rules. Each value can hold up to 64 KiB. A missing key returns `null`. The data belongs to this plugin on this machine and is shared across users. [Protect commands](/docs/plugins/permissions#register-permissions-and-roles) that expose sensitive results.
 
-Protect commands that expose stored data with [command permissions](/docs/plugins/permissions#register-permissions-and-roles).
+## HTTP endpoints
+
+To run the [quickstart](/docs/plugins/build) command from outside Arcane, set `ARCANE_URL` to the manager URL and `ARCANE_API_KEY` to an [API key](/docs/reference/api#generating-an-api-key) with plugin execution access.
+
+```bash
+curl "$ARCANE_URL/api/agents/0/plugins/node-clock/api/check" \
+  -H "X-Api-Key: $ARCANE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'
+```
+
+Use `0` for the manager or an agent ID for a remote environment. Send command parameters as a JSON object. The response wraps the command result in `data`.
+
+| Request | Purpose |
+| --- | --- |
+| `GET /api/agents/{id}/plugins` | List plugins. |
+| `GET /api/agents/{id}/plugins/{pluginId}/page` | Fetch page source. |
+| `POST /api/agents/{id}/plugins/{pluginId}/api/{method}` | Run a command. |
+
+Global administrators can also manage packages on the manager. For a registry install, include the reviewed `registryUrl` and `sha256`.
+
+| Request | Purpose |
+| --- | --- |
+| `GET /api/plugins/store` | Browse packages. |
+| `POST /api/plugins/store` | Upload a ZIP. |
+| `PATCH /api/plugins/store/registries` | Manage registry sources. |
+| `POST /api/plugins/store/{pluginId}/install` | Install and distribute a package. |
+| `PUT /api/plugins/signin` | Select or clear the sign-in provider. |

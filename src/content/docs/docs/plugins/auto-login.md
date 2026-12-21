@@ -1,67 +1,85 @@
 ---
 title: "Auto-login"
-description: "Sign visitors into a shared demo account with the Auto-login plugin, and migrate from the deprecated Buildables."
+description: "Sign visitors into a shared local account on an isolated demo instance."
 ---
 
-Auto-login (`examples/plugins/autologin`) is an optional plugin for isolated demos. It signs visitors in to a shared account on the manager.
-
 > [!CAUTION]
-> Anyone who can reach the manager and matches the plugin's policy can use the shared account. Use it only in isolated test environments, with a dedicated account that has limited permissions.
+> Anyone who can reach the manager and matches the configured network can use the account. Use a dedicated, low-privilege demo account. Keep a separate administrator session open while testing.
 
 ## Enable auto-login
 
-1. Set `ARCANE_PLUGIN_AUTOLOGIN_SECRET_FILE` on the manager to a file containing the account password, or set `ARCANE_PLUGIN_AUTOLOGIN_SECRET`.
+1. Create a local account named `demo` and verify that you can sign in normally.
+2. On the manager, save the account's password in a private file named `autologin_password.txt` beside your Compose file. Keep it out of version control. Merge these settings into your existing service.
 
    ```yaml
    services:
      arcane:
        environment:
-         - ARCANE_PLUGIN_AUTOLOGIN_SECRET_FILE=/run/secrets/autologin_password
+         ARCANE_PLUGIN_AUTOLOGIN_SECRET_FILE: /run/secrets/autologin_password
+       secrets:
+         - autologin_password
+
+   secrets:
+     autologin_password:
+       file: ./autologin_password.txt
    ```
 
-2. Restart the manager after changing its environment.
-3. Install the package from the [Store](/docs/plugins/install) or upload its ZIP. The default username is `arcane`.
-4. As a global administrator, open **Administration → Plugins → Installed** and select **Use Auto-login for sign-in**. Installing alone does not turn on sign-in.
+   You can also supply `ARCANE_PLUGIN_AUTOLOGIN_SECRET` directly in the manager environment. Choose one method.
 
-To disable new automatic sign-ins, stop using it in the same place. Existing sessions remain active.
-
-## Configure auto-login manually
-
-1. Extract the package under `/app/data/plugins/autologin`.
-2. Configure the manager in `/app/data/plugins.yaml`.
+3. Apply the Compose changes with `docker compose up -d`. In [the Store](/docs/plugins/install#install-from-the-store), search for **Auto-login** and install it. Installation alone leaves automatic sign-in off.
+4. In the manager's [settings file](/docs/plugins/configure#settings-file), add `config.username` to the existing `autologin` entry. Keep the other settings Arcane saved.
 
    ```yaml
-   signInProvider: autologin
    plugins:
      autologin:
        enabled: true
+       distribute: true
        config:
          username: demo
-         allowedNetwork: 192.0.2.0/24
    ```
 
-3. Restart the manager.
+5. Restart the manager. Open **Plugins (Preview) → Manage → Installed**. On the manager's **Auto-login** entry, select **Use Auto-login for sign-in** and confirm.
+6. Open Arcane in a private window and check that the signed-in account is `demo`.
 
-| Setting          | Default     | Description                                                                                         |
-| ---------------- | ----------- | --------------------------------------------------------------------------------------------------- |
-| `username`       | `arcane`    | Account to sign in as.                                                                              |
-| `allowedNetwork` | All visitors | CIDR range allowed to sign in. This is the address Arcane sees, which can be a reverse proxy.      |
+## Limit access by network
 
-The password always comes from the manager environment, never from `plugins.yaml`. See [Handle sign-in](/docs/plugins/hooks#handle-sign-in) for how the hook works.
+Add `allowedNetwork` under `config` to restrict automatic sign-in to a CIDR range. Replace the example range with your own.
+
+```yaml
+config:
+  username: demo
+  allowedNetwork: 192.0.2.0/24
+```
+
+The plugin checks the IP address Arcane sees. Behind a reverse proxy, verify which client address reaches the manager before relying on this filter.
+
+## Configure auto-login manually
+
+For a manager-only installation, [extract the ZIP](/docs/plugins/configure#install-a-plugin-manually) into `/app/data/plugins/autologin/`. Supply the password as above and merge these entries into the manager's settings file. Restart the manager to apply them.
+
+```yaml
+signInProvider: autologin
+plugins:
+  autologin:
+    enabled: true
+    config:
+      username: demo
+```
+
+If the normal login page appears, check the selected provider, the password file, the username and any network restriction. The username defaults to `arcane` when omitted. The plugin declines sign-in if the secret is missing.
+
+## Disable auto-login
+
+Under **Installed**, select **Stop using Auto-login for sign-in** and confirm. This stops new automatic sign-ins. Existing sessions remain active.
 
 ## Migrate from Buildables
 
-> [!IMPORTANT]
-> Buildables are deprecated. Plugins replace them, and auto-login is now a plugin.
+Switch to an Arcane image with plugin support and without the deprecated auto-login build feature. Use the [setup above](#enable-auto-login) to select the plugin. Move your existing settings as follows.
 
-Existing custom images built with `ENABLED_FEATURES=autologin` keep their original authentication endpoints and credentials. To remove the legacy sign-in path, follow these steps.
+| Previous setting | Plugin setting |
+| --- | --- |
+| `ARCANE_AUTO_LOGIN_USERNAME` | `plugins.autologin.config.username` in the manager's settings file |
+| `ARCANE_AUTO_LOGIN_PASSWORD_FILE` | `ARCANE_PLUGIN_AUTOLOGIN_SECRET_FILE` |
+| `ARCANE_AUTO_LOGIN_PASSWORD` | `ARCANE_PLUGIN_AUTOLOGIN_SECRET` |
 
-1. Rebuild your image without `ENABLED_FEATURES` or `BUILD_FEATURES`, or switch back to the official image.
-2. Move the password from `ARCANE_AUTO_LOGIN_PASSWORD` to `ARCANE_PLUGIN_AUTOLOGIN_SECRET`, or from `ARCANE_AUTO_LOGIN_PASSWORD_FILE` to `ARCANE_PLUGIN_AUTOLOGIN_SECRET_FILE`.
-
-   > [!WARNING]
-   > The buildable fell back to `ARCANE_DEFAULT_ADMIN_PASSWORD` when no auto-login password was set. The plugin has no fallback. Set its secret explicitly, or the plugin declines every sign-in.
-3. Move the username from `ARCANE_AUTO_LOGIN_USERNAME` to the plugin's `username` setting. Skip this if you used the default `arcane`.
-4. [Enable auto-login](#enable-auto-login) with the plugin.
-
-To port another buildable feature, write it as a plugin. See [Write a plugin in Go](/docs/plugins/build).
+Set the secret explicitly. The plugin has no fallback to the default administrator password.

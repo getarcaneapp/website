@@ -83,16 +83,16 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 			doc('plugins/registries'),
 			doc('plugins/configure'),
 			doc('plugins/access'),
-			doc('plugins/examples'),
 			doc('plugins/auto-login'),
 			{
 				label: 'Build Plugins',
 				items: [
 					doc('plugins/build'),
-					doc('plugins/api'),
+					doc('plugins/examples', 'Example plugins'),
 					doc('plugins/ui'),
 					doc('plugins/hooks'),
-					doc('plugins/permissions')
+					doc('plugins/permissions'),
+					doc('plugins/api')
 				]
 			}
 		]

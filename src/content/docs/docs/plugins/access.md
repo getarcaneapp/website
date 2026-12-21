@@ -1,28 +1,28 @@
 ---
-title: "Plugin Access"
-description: "Let users open plugin pages and run plugin commands with the Plugin User role."
+title: "Give users access"
+description: "Choose who can see plugin pages and run commands on each environment."
 ---
 
 ## Give a user access
 
-Assign the built-in **Plugin User** role to a user or group on one environment or globally. See [Assign a role](/docs/access/roles#assign-a-role).
+1. [Assign the built-in Plugin User role](/docs/access/roles#assign-a-role) to a user or group. Choose a specific environment or grant global access.
+2. Have the user open **Plugins (Preview) → Manage → Installed** and find the plugin under that environment.
+3. For Plugin storage, select **Open** and then **Rescan**. This checks both page and command access.
 
-| Permission        | Lets the user                |
-| ----------------- | ---------------------------- |
-| `plugins:list`    | View the plugin inventory.   |
-| `plugins:read`    | Open plugin pages.           |
-| `plugins:execute` | Run plugin commands.         |
+Only global administrators can install code, manage sources or choose a sign-in provider.
 
-[Custom roles](/docs/access/roles#create-a-custom-role) can grant these separately with their prerequisites.
+## Choose individual permissions
 
-> [!NOTE]
-> The **Plugin User** role does not grant access to install code across the fleet. It also grants no Docker operations. A plugin that restarts containers still needs the user to hold `containers:restart`. Plugins can also register their own roles. See [Permissions and roles](/docs/plugins/permissions).
+Use a [custom role](/docs/access/roles#create-a-custom-role) for more specific access. **Plugin User** includes all three permissions below.
+
+| Permission | Allows the user to |
+| --- | --- |
+| `plugins:list` | View plugin names and status. |
+| `plugins:read` | Open plugin pages. |
+| `plugins:execute` | Run plugin commands. |
+
+A user who can open a page may still need a [plugin-specific permission](/docs/plugins/permissions#register-permissions-and-roles) for a command. Calls through the Arcane API also require the underlying operation's permission, such as `containers:list`.
 
 ## Where plugins run
 
-Plugins run on the environment where they are installed. The manager forwards calls to an agent through the existing agent tunnel.
-
-- The manager and the target agent must both support plugins.
-- [Store installs](/docs/plugins/install) send the plugin to every enrolled agent.
-- For [manual installs](/docs/plugins/configure), place the package on each agent that needs it.
-- The same ID can have different versions and settings on different agents.
+The manager forwards a command to the environment you open. Access on one agent gives no access to another. Check the role assignment on the affected environment if a plugin works on the manager but fails on an agent.

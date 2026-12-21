@@ -1,32 +1,21 @@
 ---
-title: "Plugins"
-description: "Add pages, widgets, commands, and hooks to Arcane with WebAssembly plugins."
+title: "Plugins (Preview)"
+description: "Add features to Arcane without rebuilding the image. Install a plugin from the Store or build your own."
 ---
 
-A plugin is a small package that adds features to Arcane without an image rebuild. It can add a sidebar page, a dashboard widget, a container tab, resource action buttons, global UI, commands, long-running activities, background jobs, action checks, or a sign-in provider. Arcane images ship only the plugin loader, with no plugins bundled. A plugin's backend is a native binary that runs on the manager or agent where it's installed, with Arcane's own OS permissions. Browser pages run as trusted code inside Arcane.
+Open **Plugins (Preview) → Manage** in the sidebar. **Installed** shows what runs on each environment. Global administrators also see **Store** and **Manage Registries**.
 
-Plugins replace the deprecated Buildables. Auto-login is now a plugin. See [Migrate from Buildables](/docs/plugins/auto-login#migrate-from-buildables).
+> [!CAUTION]
+> Only install plugins you trust. A plugin can read files, run commands, control Docker and send data over the network with Arcane's privileges. Its pages can act as the signed-in user. The permissions shown during installation cover Arcane API calls only.
 
-## Use plugins
+## Start here
 
-| Page                                                  | What it covers                                                              |
-| ----------------------------------------------------- | --------------------------------------------------------------------------- |
-| [Install plugins](/docs/plugins/install)              | Install from the **Store**, upload a ZIP, and sync plugins to every agent.  |
-| [Plugin registries](/docs/plugins/registries)         | Add the community registry or publish your own.                             |
-| [Configure plugins manually](/docs/plugins/configure) | Set up one manager or agent with `plugins.yaml`.                            |
-| [Plugin access](/docs/plugins/access)                 | The **Plugin User** role and where plugins run.                             |
-| [Example plugins](/docs/plugins/examples)             | Container maintenance and the backup storage calculator.                    |
-| [Auto-login](/docs/plugins/auto-login)                | Automatic sign-in for isolated demos, and migration from Buildables.        |
+- **Try a plugin.** [Install Plugin storage](/docs/plugins/install) to see how much disk space plugins use on each machine.
+- **Set up a demo.** [Configure Auto-login](/docs/plugins/auto-login) for an isolated test instance.
+- **Build a plugin.** [Create Node clock](/docs/plugins/build) with a Go file and an Arcane form. For a custom interface, [see how Plugin storage uses Svelte](/docs/plugins/examples).
 
-## Build plugins
+## Where plugins run
 
-| Page                                               | What it covers                                                              |
-| -------------------------------------------------- | --------------------------------------------------------------------------- |
-| [Write a plugin in Go](/docs/plugins/build)        | Go quickstart with the SDK and `arcane-cli plugin build`.                   |
-| [Plugin API](/docs/plugins/api)                    | Manifest, native backend, workers, activities, Arcane calls, and storage.   |
-| [Plugin UI](/docs/plugins/ui)                      | Native forms, custom pages, styling, and UI targets.                        |
-| [Plugin hooks](/docs/plugins/hooks)                | Action checks, events, schedules, background runs, and sign-in.             |
-| [Permissions and roles](/docs/plugins/permissions) | Request Arcane permissions and register plugin roles.                       |
+Arcane ships with the plugin loader. You choose which packages to install. Each enabled plugin runs as a native process on its manager or agent. A plugin can handle commands, run a background task and add a page or widget in the same package.
 
-> [!TIP]
-> The source for every example is in `examples/plugins` in the Arcane repository.
+Use the [Store](/docs/plugins/install) to install across environments, or [configure a single node](/docs/plugins/configure) with files. [Assign access](/docs/plugins/access) to decide who can use the plugin.

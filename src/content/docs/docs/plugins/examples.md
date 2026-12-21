@@ -1,99 +1,37 @@
 ---
-title: "Example Plugins"
-description: "Try the container maintenance plugin, the backup storage calculator, and live log search."
+title: "Plugin storage and Auto-login"
+description: "Explore the two plugins in the community repository and build their ZIPs locally."
 ---
 
-Arcane images ship only the plugin loader. No plugins are bundled. The examples live in `examples/plugins` in the Arcane repository, and every one is written in Go.
+## Plugin storage
 
-Build any example from the repository root with `arcane-cli plugin build examples/plugins/<name>`. See [Write a plugin in Go](/docs/plugins/build) to set up the CLI and choose targets. End users can install a built ZIP without Go.
+[Install Plugin storage](/docs/plugins/install) and open its sidebar page. Select **Rescan** to measure the packages on that environment. Filter the table by plugin ID to see which files account for the total.
 
-## Run container maintenance
+| Category | What's counted |
+| --- | --- |
+| Current platform | The executable this machine uses, such as `bin/linux-arm64`. |
+| Other platforms | Binaries packaged for other managers and agents. |
+| Assets & metadata | The manifest, frontend and other files outside `bin/`. |
 
-The maintenance plugin (`examples/plugins/maintenance`) adds a sidebar page, a dashboard widget, a container tab, and a **Review before restart** action. Its page reads live container data. Confirming a restart calls a backend command that invokes Arcane's container action.
+The dashboard widget shows the same measurements in a compact view. Both views use the same code.
 
-> [!WARNING]
-> The restart affects the selected container immediately.
+1. The [Go backend](https://github.com/getarcaneapp/plugins/blob/main/plugins/plugin-storage/main.go) registers a `scan` command and the `sidebar` and `dashboard.widget` targets.
+2. The [Svelte page](https://github.com/getarcaneapp/plugins/blob/main/plugins/plugin-storage/src/routes/%2Bpage.svelte) calls `arcane.call("scan")` when it mounts and when you select **Rescan**.
+3. The handler walks the plugin directories on that machine. It returns the platform and file sizes in bytes. The page checks `arcane.context.target` to decide whether to show the full table.
 
-1. Build the package.
+## Auto-login
 
-   ```bash
-   arcane-cli plugin build examples/plugins/maintenance
-   ```
+[Auto-login](https://github.com/getarcaneapp/plugins/blob/main/plugins/autologin/main.go) uses the same Go SDK with a single `auth.signIn` hook. It has no page or dashboard widget. Follow the [demo setup](/docs/plugins/auto-login) to configure the manager's secret and select the provider.
 
-2. Upload `maintenance.zip` on the manager in **Administration → Plugins → Store**.
-3. Select **Create unassigned roles on the manager** and **Enable background hooks**.
-4. Grant `containers:list` for snapshots and `containers:restart` for restart checks and tracking.
-5. Install, then assign **maintenance / Operator** to a user in the target environment.
-6. Open **Maintenance** from the sidebar or a container's detail page.
+## Build the examples
 
-For a [manual install](/docs/plugins/configure), extract the ZIP into the `maintenance` directory on each participating node and use these settings.
+Install [Go and arcane-cli](/docs/plugins/build#check-your-tools), Node.js 26 and Vite+. From a checkout of [getarcaneapp/plugins](https://github.com/getarcaneapp/plugins), run the following commands.
 
-```yaml
-plugins:
-  maintenance:
-    enabled: true
-    permissions: [containers:list, containers:read, containers:restart]
-    allowRoles: true
-    backgroundPermissions: [containers:list, containers:restart]
-    config:
-      protectedContainer: example-db
+```bash
+vp install --frozen-lockfile
+vp run generate
 ```
 
-The plugin records the last stop or exit and takes a status snapshot on activation and every 15 minutes.
+The [generator](https://github.com/getarcaneapp/plugins/blob/main/scripts/build-registry.ts) builds the Svelte page first and packages both plugins. For a local test, [upload a ZIP](/docs/plugins/install#upload-a-zip) from `build/`. You can skip publishing the registry.
 
-> [!NOTE]
-> The sample restart check matches the exact container identifier in the request path. Names and IDs can refer to the same container, so this check is a convenience only. Use [roles](/docs/access/roles) for access control.
-
-## Try a plugin without Docker access
-
-The retention plugin (`examples/plugins/retention`) is a backup storage calculator. It needs no Arcane permissions.
-
-1. Build the package.
-
-   ```bash
-   arcane-cli plugin build examples/plugins/retention
-   ```
-
-2. Upload `retention.zip`, or extract it into `data/plugins/retention`.
-3. Optional. Set the number of copies in the settings file on the same machine. The default is seven backups.
-
-   ```yaml
-   plugins:
-     retention:
-       enabled: true
-       config:
-         copies: 7
-   ```
-
-4. Open **Backup storage calculator** and enter 4.5 GiB. Seven copies require 31.5 GiB.
-
-## Search a log file live
-
-The log-index plugin (`examples/plugins/log-index`) follows a log file with a [persistent worker](/docs/plugins/api#persistent-worker), tracks 2,000 lines, and offers live search.
-
-1. Build the package.
-
-   ```bash
-   arcane-cli plugin build examples/plugins/log-index
-   ```
-
-2. Install it, then mount the log file into the Arcane container on that host.
-3. Set `config.path` to the file. The default is `app.log`, relative to the plugin directory.
-
-   ```yaml
-   plugins:
-     log-index:
-       enabled: true
-       config:
-         path: /var/log/app/app.log
-   ```
-
-4. Give users `plugin:log-index:search` with `plugins:execute` in a [custom role](/docs/access/roles#create-a-custom-role).
-
-## More examples
-
-| Example                                                                                                                            | Shows                                                                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
-| `examples/plugins/business-hours`   | A before hook that blocks restarts. See [Write a plugin in Go](/docs/plugins/build). |
-| `examples/plugins/autologin`             | Manager sign-in. See [Auto-login](/docs/plugins/auto-login).                          |
-| `examples/plugins/rolling-restart` | Restarts selected containers one at a time. The queue stops on the first error.      |
+To build just Auto-login, run `arcane-cli plugin build ./plugins/autologin` from the repository root. It only needs Go and the CLI.

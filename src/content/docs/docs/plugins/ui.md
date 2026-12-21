@@ -1,78 +1,67 @@
 ---
-title: "Plugin UI"
-description: "Add native forms, custom pages, sidebar links, widgets, and container tabs to Arcane."
+title: "Forms, pages and widgets"
+description: "Use Arcane's built-in form controls or package a Svelte page that follows the active theme."
 ---
-
-A plugin can show UI in two ways. A native form needs no HTML or JavaScript. A custom page is a self-contained HTML document for richer interfaces.
 
 ## Native forms
 
-Use `frontend.form` with a backend for actions and calculators. Arcane renders its own inputs, submit button, and results. The backup calculator (`examples/plugins/retention`) is a complete UI without HTML or JavaScript.
+Start with [Node clock](/docs/plugins/build) if you need a button, inputs and a result. Arcane renders `plugin.Form` with its own controls. You write only Go.
 
-- The `method` receives required `text` or `number` fields by key, plus `containerId` in a container view.
-- Numbers support `min`.
-- Omit `fields` for a single button.
-- Map response keys to labels with `results`, or omit them for a success notification.
-- Return an `error` string to explain a failure.
+To add an input, include a field in the form and read the same key from `ctx.Params` in your command.
 
-This is the retention form in `plugin.yaml`.
-
-```yaml
-frontend:
-  navigation:
-    title: Backup storage calculator
-    icon: hard-drive
-  form:
-    method: estimate
-    submit: Calculate
-    fields:
-      - key: size
-        label: Size per backup (GiB)
-        type: number
-        min: 0
-    results:
-      copies: Backups
-      total: Total storage (GiB)
+```go
+Fields: []plugin.Field{
+	{Key: "label", Label: "Display name", Type: "text"},
+},
 ```
+
+Fields are required and accept `text` or `number`. Numeric fields support `Min`. Validate the input again in your handler because callers can use the API directly. Omit `Fields` for a single button. Omit `Results` for a success notification.
 
 ## Custom pages
 
-For richer interfaces, use `frontend.entry` instead of `frontend.form`.
+Use [Plugin storage](/docs/plugins/examples) as a starting point for a table, chart or interactive dashboard. It builds a SvelteKit page into one HTML file.
 
-- Compile Svelte or another framework into one self-contained HTML document, up to 2 MiB, with inline scripts and styles. Bundle dependencies inline.
-- Arcane loads it as trusted same-origin code. There is no sandbox and no injected restrictive CSP, so the page can act with the signed-in user's browser privileges. Installers acknowledge this when they [install](/docs/plugins/install#install-from-the-store) the plugin.
-- Supported navigation icons include `hard-drive`, `code`, and `chart`.
+1. Start with the [Svelte project](https://github.com/getarcaneapp/plugins/tree/main/plugins/plugin-storage). Its `+page.ts` enables prerendering. The [Vite config](https://github.com/getarcaneapp/plugins/blob/main/plugins/plugin-storage/vite.config.ts) uses `@sveltejs/adapter-static`, embedded mode and inline bundling.
+2. Set `Frontend.Entry` to the generated HTML path. Choose either an entry or a form for each plugin.
+3. Register the places the page should appear. These fields go inside `plugin.Plugin`.
 
-Call the same plugin's backend from the page.
+   ```go
+   Frontend: plugin.Frontend{
+       Entry:      "dist/index.html",
+       Navigation: plugin.Navigation{Icon: "hard-drive"},
+   },
+   Hooks: plugin.Hooks{UI: map[string]string{
+       "sidebar":          "Plugin storage",
+       "dashboard.widget": "Plugin storage",
+   }},
+   ```
 
-```js
-const result = await arcane.call('estimate', { size: 4.5 });
+4. [Build the frontend before packaging](/docs/plugins/examples#build-the-examples). The CLI includes only the entry file. Inline scripts and styles and keep the HTML at or below 2 MiB.
+
+> [!TIP]
+> Requests to `/_app/version.json` or missing JS chunks mean the page still expects a standalone SvelteKit site. Check the inline bundle settings and the [version check patch](https://github.com/getarcaneapp/plugins/blob/main/patches/sveltekit-inline-version.patch) used by the example workspace.
+
+### Call the backend
+
+Call the plugin's own command after the page mounts. In Svelte, use `onMount` so the call runs inside Arcane after prerendering.
+
+```ts
+const result = await arcane.call("scan");
+if (result.error) throw new Error(result.error);
+const compact = arcane.context.target === "dashboard.widget";
 ```
 
-To call Arcane's own API, use `arcane.api`. See [Use Arcane operations](/docs/plugins/api#use-arcane-operations).
-
-| Helper            | Purpose                                                                    |
-| ----------------- | -------------------------------------------------------------------------- |
-| `arcane.call`     | Runs a command in this plugin's backend.                                   |
-| `arcane.api`      | Calls an Arcane API operation with the plugin's grants.                    |
-| `arcane.context`  | Describes where the page is mounted. See [Add UI to Arcane](#add-ui-to-arcane). |
-| `arcane.document` | Arcane's own page, the same object as `parent.document`.                   |
-| `arcane.signal`   | An `AbortSignal` that aborts when the page unmounts.                       |
-
-Use `arcane.signal` to clean up listeners, timers, and requests.
-
-```js
-const onKey = (event) => {
-	if (event.key === 'm') openMaintenance();
-};
-arcane.document.addEventListener('keydown', onKey, { signal: arcane.signal });
-const timer = setInterval(refresh, 5000);
-arcane.signal.addEventListener('abort', () => clearInterval(timer));
-```
+| Browser helper | Purpose |
+| --- | --- |
+| `arcane.call(method, params)` | Run a registered command on the page's environment. |
+| `arcane.api(operation, options)` | [Call an Arcane API operation](/docs/plugins/api#use-arcane-operations). |
+| `arcane.context` | Read `pluginId`, `environmentId`, `target` and, in container views, `containerId`. |
+| `arcane.document` | Access the parent Arcane document as trusted, same-origin code. |
+| `arcane.signal` | Cancel requests or remove listeners when the page unmounts. |
 
 ### Styling custom pages
 
-Arcane supplies a base stylesheet for headings, text, inputs, and buttons. The frame receives the active theme, dark mode, font settings, and bundled display and mono fonts. Changing themes updates the page in place.
+Arcane supplies base styles for headings, buttons, inputs and text. The page receives the active theme, font settings and CSS variables. Use those variables to follow theme changes.
 
 ```css
 .panel {
@@ -81,59 +70,30 @@ Arcane supplies a base stylesheet for headings, text, inputs, and buttons. The f
 	border: 1px solid var(--border);
 	border-radius: var(--radius);
 }
-
-.panel button {
-	background: var(--primary);
-}
 ```
 
-- Ordinary CSS overrides the defaults.
-- The frame has its own document, so Arcane's Tailwind classes and Svelte components are unavailable there.
-- Bundle any additional styles with your page.
+The page has its own document. Bundle any other styles or components you use. Arcane's compiled Tailwind classes and Svelte components live in the parent application. Dashboard widgets already have an outer layout, so avoid adding a second padded card.
 
 ## Add UI to Arcane
 
-Set `ui.<target>` to the display title in `hooks`. In Go, use `Hooks.UI`. Use each page target once.
+Use these keys in `Hooks.UI`. The SDK adds the `ui.` prefix when it generates the manifest.
 
-```yaml
-hooks:
-  ui.sidebar: Maintenance
-  ui.dashboard.widget: Container health
-  ui.container.tab: Maintenance
-  ui.container.actions: Review before restart
-  ui.container.actions.restart: Restart
-  ui.image.actions.scan: Scan
-```
-
-| Target              | Behavior                                                                                                                                     |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `sidebar`           | Links to the plugin page with target `page`.                                                                                                 |
-| `dashboard.widget`  | Embeds the page in the dashboard.                                                                                                            |
-| `container.tab`     | Embeds the page for the selected container.                                                                                                  |
-| `container.actions` | Opens the page for that container.                                                                                                          |
-| `app`               | Mounts the entry invisibly, once, from the manager in the signed-in Arcane shell. Use it for global UI such as shortcuts or banners.        |
-
-The same entry document can branch on `arcane.context`. It contains `pluginId`, `environmentId`, `target`, and, when relevant, `containerId`.
-
-```js
-if (arcane.context.target === 'container.tab') {
-	showContainer(arcane.context.containerId);
-}
-```
+| Key | Where it appears |
+| --- | --- |
+| `sidebar` | A link under **Plugins (Preview)**. The opened page receives target `page`. |
+| `dashboard.widget` | A compact view on the dashboard. |
+| `container.tab` | A tab for the selected container. |
+| `container.actions` | A link to the plugin for that container. |
+| `app` | A hidden entry loaded by the signed-in app from the manager. Use it for global shortcuts or banners. Requires a custom page. |
 
 ### Native action buttons
 
-`ui.<resource>.actions.<method>: Label` adds a button that runs the registered command `<method>` directly. It needs no frontend. Add as many as you need.
+Use `<resource>.actions.<method>` to call a registered command directly, even without a page. For example, `"image.actions.scan": "Scan"` runs `scan` with the selected image ID in `ctx.Params["imageId"]`.
 
-| Resource    | Command receives |
-| ----------- | ---------------- |
-| `project`   | `projectId`      |
-| `container` | `containerId`    |
-| `image`     | `imageId`        |
-| `network`   | `networkId`      |
-| `volume`    | `volumeId`       |
-
-Existing `ui.container.actions` page links keep working alongside these buttons.
-
-> [!NOTE]
-> A widget can make calls as soon as it loads.
+| Resource | Parameter |
+| --- | --- |
+| `project` | `projectId` |
+| `container` | `containerId` |
+| `image` | `imageId` |
+| `network` | `networkId` |
+| `volume` | `volumeId` |

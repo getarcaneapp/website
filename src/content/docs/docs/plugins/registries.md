@@ -1,94 +1,62 @@
 ---
-title: "Plugin Registries"
-description: "Add the community plugin registry or publish your own plugin index."
+title: "Plugin registries"
+description: "Connect the Store to the community registry or publish your own collection of plugins."
 ---
-
-A plugin registry is a public HTTPS index of plugin packages. Like [template registries](/docs/docker/template-registries), plugin registries are opt-in. Arcane lists no registry plugins until you add a source.
 
 ## Add a registry
 
-1. Open **Administration → Plugins → Manage Registries**.
-2. Select **Add Registry**.
-3. Enter the URL of the community index, or of your own public HTTPS index. This is the community index URL.
+1. As a global administrator, open **Plugins (Preview) → Manage → Manage Registries**.
+2. Select **Add Registry** and paste the community address.
 
    ```text
-   https://registry.getarcane.app/plugins.json
+   https://plugins.getarcane.app
    ```
 
-4. Save. Arcane validates the index before saving, so it accepts only an index it can reach and read.
+3. Save the registry. Open **Store** and search for **Plugin storage** or **Auto-login**.
 
-> [!TIP]
-> If the community index isn't available yet, you can still install plugins. Use **Upload ZIP** in the **Store**, or add a working HTTPS index you host. See [Upload a ZIP](/docs/plugins/install#upload-a-zip) and [Publish a registry](#publish-a-registry).
+The manager reads the index from the root URL. You can disable or remove a registry without affecting installed plugins.
 
-You can switch sources on or off and remove them without affecting installed plugins.
+## Troubleshoot a missing registry
 
-## How the Store reads registries
-
-- The manager reads enabled registries when you browse the Store.
-- If a registry fails, other sources and ZIP uploads remain available.
-- Local packages take precedence over remote ones, followed by registries in configuration order.
-- The manager rechecks the selected source at installation.
-- Agents receive packages from the manager, not from registries.
+- **Certificate signed by unknown authority.** Check the certificate chain served to the manager and the CA certificates trusted inside its container. A browser on another machine may trust a different CA.
+- **Registry unavailable.** The manager needs access to a public HTTPS URL that returns the JSON index. Check DNS and outbound connectivity from the manager. Other sources and [ZIP uploads](/docs/plugins/install#upload-a-zip) still work.
+- **A listing is missing.** Check for an existing package with the same ID. Local packages take priority, followed by enabled registries in configuration order.
 
 ## Configure registries in YAML
 
-Changes in the UI are saved in the manager's `/app/data/plugins.yaml` or `plugins.yml`. Restart the manager after manual edits.
+To manage sources in a file, add this top-level entry to the manager's [settings file](/docs/plugins/configure#settings-file) and restart the manager.
 
 ```yaml
 registries:
-  - url: https://registry.getarcane.app/plugins.json
+  - url: https://plugins.getarcane.app
     enabled: true
-plugins: {}
 ```
-
-The single `registry` key also accepts one enabled source.
 
 ## Publish a registry
 
-Run these from the root of the [Arcane repository](https://github.com/getarcaneapp/arcane). You need Go 1.27 or newer and `arcane-cli`. See [Write a plugin in Go](/docs/plugins/build).
+The [plugins repository](https://github.com/getarcaneapp/plugins) contains the community packages, the TypeScript generator and the Cloudflare deployment configuration.
 
-1. Build the publisher.
-
-   ```bash
-   go build -tags exclude_frontend -o backend/.bin/plugin-registry ./backend/cmd/plugin-registry
-   ```
-
-2. Build each plugin and extract it into a directory named after its plugin ID, then generate the registry.
+1. Start with a checkout of that repository. Install Go, [arcane-cli with plugin support](/docs/plugins/build#check-your-tools), Node.js 26 and Vite+.
+2. Add a directory under `plugins/` for each package you want to publish. The directory name must match the plugin ID. For a Svelte page, follow the [Plugin storage example](/docs/plugins/examples).
+3. Run these commands at the repository root.
 
    ```bash
-   mkdir -p dist/packages
-   for name in business-hours maintenance retention autologin rolling-restart log-index; do
-     arcane-cli plugin build "examples/plugins/$name" -o "dist/$name.zip"
-     unzip -o "dist/$name.zip" -d "dist/packages/$name"
-   done
-   backend/.bin/plugin-registry dist/plugin-registry dist/packages/*/
+   vp install --frozen-lockfile
+   vp run generate
    ```
 
-3. Serve the contents of `dist/plugin-registry/` at the site root. Publish the ZIPs first and `plugins.json` last.
-
-Keep the templates index in `registry.json`. Adding a plugin requires only publishing the updated registry. The install flow does not upgrade a plugin already installed under that ID.
+4. Inspect `build/index.json` and the ZIPs in `build/`. The generator replaces this directory each time.
+5. Publish the ZIPs and serve the index at the registry URL. The generated `_redirects` file maps `/` to `/index.json` on Cloudflare. On another host, configure an equivalent rewrite.
 
 ## Index format
 
-The index contains `name`, `version`, and a `plugins` array. Each entry includes these fields.
+The JSON index contains a `name`, a string `version` and a `plugins` array. Each entry contains the package manifest fields plus two values.
 
-- The fields of the package's `plugin.yaml`.
-- `packageUrl`, relative to the index or an absolute HTTPS URL.
-- `sha256`, the ZIP's lowercase hexadecimal checksum.
+| Field | Value |
+| --- | --- |
+| `packageUrl` | A URL relative to the index or an absolute public HTTPS URL. |
+| `sha256` | The SHA-256 digest of the ZIP in hexadecimal. |
 
-| Limit         | Value  |
-| ------------- | ------ |
-| Index size    | 2 MiB  |
-| Each ZIP      | 32 MiB |
+Keep the index under 2 MiB and each ZIP at or below 32 MiB. Each plugin ID must be unique within the index.
 
-## How installs are verified
-
-The manager downloads only the index when browsing. On installation it does the following before writing files.
-
-1. Reloads the entry.
-2. Checks the reviewed version, permissions, and digest.
-3. Verifies the ZIP checksum.
-4. Compares the packaged manifest with the listing.
-
-> [!WARNING]
-> The index supplies the checksums. Choose a registry operator you trust.
+At installation the manager rechecks the listing, verifies the ZIP against its checksum and compares the packaged manifest with the listing. The registry operator supplies both the file and the checksum, so choose a source you trust.
