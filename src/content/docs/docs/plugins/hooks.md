@@ -3,6 +3,9 @@ title: "Hooks and schedules"
 description: "Respond to events, check an action before it runs or schedule work on each machine."
 ---
 
+> [!WARNING]
+> Plugins are in [preview](/docs/plugins). This API may change at any time, without backward compatibility.
+
 Register callbacks in `plugin.Hooks`. The SDK generates the manifest entries. Arcane gives each hook five seconds to finish. For continuous work, use a [persistent worker](/docs/plugins/api#persistent-worker).
 
 ## Check and observe actions

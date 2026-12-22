@@ -3,6 +3,9 @@ title: "Permissions and roles"
 description: "Declare which Arcane operations a plugin needs and restrict individual commands to selected users."
 ---
 
+> [!WARNING]
+> Plugins are in [preview](/docs/plugins). This API may change at any time, without backward compatibility.
+
 ## Request Arcane permissions
 
 For a plugin that lists containers, add this field to `plugin.Plugin` in Go.

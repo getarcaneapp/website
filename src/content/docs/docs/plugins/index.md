@@ -3,6 +3,9 @@ title: "Plugins (Preview)"
 description: "Add features to Arcane without rebuilding the image. Install a plugin from the Store or build your own."
 ---
 
+> [!WARNING]
+> Plugins are in preview. The plugin API and how plugins work may change at any time, without backward compatibility. An Arcane update can stop an installed plugin from working until the plugin is updated.
+
 Open **Plugins (Preview) → Manage** in the sidebar. **Installed** lists each plugin once, with the environments it's installed on. Global administrators also see **Store** and **Manage Registries**.
 
 > [!CAUTION]

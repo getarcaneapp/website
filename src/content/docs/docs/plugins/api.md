@@ -3,6 +3,9 @@ title: "Plugin API"
 description: "Reference for native packages, commands, workers, Activities and calls to Arcane."
 ---
 
+> [!WARNING]
+> Plugins are in [preview](/docs/plugins). This API may change at any time, without backward compatibility.
+
 The [Go quickstart](/docs/plugins/build) creates a complete plugin. This page explains what the CLI packages and how the running plugin communicates with Arcane.
 
 ## Package and manifest

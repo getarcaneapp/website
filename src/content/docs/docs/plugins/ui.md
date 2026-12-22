@@ -3,6 +3,9 @@ title: "Forms, pages and widgets"
 description: "Use Arcane's built-in form controls or package a Svelte page that follows the active theme."
 ---
 
+> [!WARNING]
+> Plugins are in [preview](/docs/plugins). This API may change at any time, without backward compatibility.
+
 ## Native forms
 
 Start with [Node clock](/docs/plugins/build) if you need a button, inputs and a result. Arcane renders `plugin.Form` with its own controls. You write only Go. When the plugin is installed on several environments, the user picks one before submitting.
