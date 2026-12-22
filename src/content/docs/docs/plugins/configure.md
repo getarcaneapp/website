@@ -41,7 +41,7 @@ Restart Arcane on the machine you edited for any other change, including newly a
        enabled: true
    ```
 
-3. Restart that manager or agent. Open **Plugins (Preview) → Manage → Installed** and check that the plugin shows **Enabled** under that environment.
+3. Restart that manager or agent. Open **Plugins (Preview) → Manage → Installed** and check that the plugin lists that environment next to **Installed on**, without a **Disabled** or **Unavailable** label.
 
 ## Plugin settings
 

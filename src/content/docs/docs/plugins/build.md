@@ -3,7 +3,7 @@ title: "Build your first plugin"
 description: "Create a sidebar page that shows the time, hostname and platform of the machine running Arcane."
 ---
 
-You'll build **Node clock** in one Go file. Arcane renders the button and results. The plugin runs on the environment you open, so you can compare the clocks on your manager and agents.
+You'll build **Node clock** in one Go file. Arcane renders the button and results. You choose which environment it runs on, so you can compare the clocks on your manager and agents.
 
 ## Check your tools
 

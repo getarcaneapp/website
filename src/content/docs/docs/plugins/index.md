@@ -3,7 +3,7 @@ title: "Plugins (Preview)"
 description: "Add features to Arcane without rebuilding the image. Install a plugin from the Store or build your own."
 ---
 
-Open **Plugins (Preview) → Manage** in the sidebar. **Installed** shows what runs on each environment. Global administrators also see **Store** and **Manage Registries**.
+Open **Plugins (Preview) → Manage** in the sidebar. **Installed** lists each plugin once, with the environments it's installed on. Global administrators also see **Store** and **Manage Registries**.
 
 > [!CAUTION]
 > Only install plugins you trust. A plugin can read files, run commands, control Docker and send data over the network with Arcane's privileges. Its pages can act as the signed-in user. The permissions shown during installation cover Arcane API calls only.

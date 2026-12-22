@@ -38,7 +38,7 @@ description: "Sign visitors into a shared local account on an isolated demo inst
          username: demo
    ```
 
-5. In the Store, select **Sync to all agents** for **Auto-login** to apply the username, or wait a minute for the manager to pick it up. Then open **Plugins (Preview) → Manage → Installed**. On the manager's **Auto-login** entry, select **Use Auto-login for sign-in** and confirm.
+5. In the Store, select **Sync to all agents** for **Auto-login** to apply the username, or wait a minute for the manager to pick it up. Then open **Plugins (Preview) → Manage → Installed**. On the **Auto-login** row, select **Use Auto-login for sign-in** and confirm.
 6. Open Arcane in a private window and check that the signed-in account is `demo`.
 
 ## Limit access by network

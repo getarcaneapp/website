@@ -5,7 +5,7 @@ description: "Use Arcane's built-in form controls or package a Svelte page that 
 
 ## Native forms
 
-Start with [Node clock](/docs/plugins/build) if you need a button, inputs and a result. Arcane renders `plugin.Form` with its own controls. You write only Go.
+Start with [Node clock](/docs/plugins/build) if you need a button, inputs and a result. Arcane renders `plugin.Form` with its own controls. You write only Go. When the plugin is installed on several environments, the user picks one before submitting.
 
 To add an input, include a field in the form and read the same key from `ctx.Params` in your command.
 
@@ -46,16 +46,29 @@ Use [Plugin storage](/docs/plugins/examples) as a starting point for a table, ch
 Call the plugin's own command after the page mounts. In Svelte, use `onMount` so the call runs inside Arcane after prerendering.
 
 ```ts
-const result = await arcane.call("scan");
-if (result.error) throw new Error(result.error);
-const compact = arcane.context.target === "dashboard.widget";
+const { byEnvironment, failedEnvironments } = await arcane.call("scan");
+for (const { environment, data } of byEnvironment) {
+	console.log(environment.name, data.packages);
+}
+for (const { environment, message } of failedEnvironments) {
+	console.warn(environment.name, message);
+}
+```
+
+A plugin has one page and one dashboard widget for all the environments in view. `arcane.call` runs the command on each of them and returns their replies in `byEnvironment`. An environment that is offline, denies access or returns an `error` goes in `failedEnvironments`. The call throws only when every environment fails.
+
+> [!WARNING]
+> Calls that change something also run on every environment in view. Pass `environments` to choose where they run.
+
+```ts
+await arcane.call("cleanup", { days: 30 }, { environments: [environmentId] });
 ```
 
 | Browser helper | Purpose |
 | --- | --- |
-| `arcane.call(method, params)` | Run a registered command on the page's environment. |
+| `arcane.call(method, params, options)` | Run a registered command on every environment in view, or only on the IDs in `options.environments`. |
 | `arcane.api(operation, options)` | [Call an Arcane API operation](/docs/plugins/api#use-arcane-operations). |
-| `arcane.context` | Read `pluginId`, `environmentId`, `target` and, in container views, `containerId`. |
+| `arcane.context` | Read `pluginId`, `environments` (each with an `id` and `name`), `target` and, in container views, `containerId`. |
 | `arcane.document` | Access the parent Arcane document as trusted, same-origin code. |
 | `arcane.signal` | Cancel requests or remove listeners when the page unmounts. |
 
@@ -82,9 +95,9 @@ Use these keys in `Hooks.UI`. The SDK adds the `ui.` prefix when it generates th
 | --- | --- |
 | `sidebar` | A link under **Plugins (Preview)**. Users can [move or hide it](/docs/settings/appearance#customize-the-sidebar). The opened page receives target `page`. |
 | `dashboard.widget` | A compact view on the dashboard. |
-| `container.tab` | A tab for the selected container. |
+| `container.tab` | A tab for the selected container. `arcane.context.environments` holds only that container's environment. |
 | `container.actions` | A link to the plugin for that container. |
-| `app` | A hidden entry loaded by the signed-in app from the manager. Use it for global shortcuts or banners. Requires a custom page. |
+| `app` | A hidden entry loaded once by the signed-in app for the environments in view. Use it for global shortcuts or banners. Requires a custom page. |
 
 ### Native action buttons
 

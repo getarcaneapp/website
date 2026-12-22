@@ -18,9 +18,9 @@ Sign in as a **global administrator**. The manager and agents need a version of 
 
 ## Check that it works
 
-Open **Installed** and find **Plugin storage** under the manager. Look for **Enabled** and select **Open**. You should see the disk usage of the installed packages, broken down by platform. Select **Rescan** to read the files again.
+Open **Installed** and find **Plugin storage**. **Installed on** lists the manager and each agent that has it. Select **Open** to see the disk usage of the installed packages across those environments. Select **Rescan** to read the files again.
 
-The plugin also adds a sidebar link and a dashboard widget. [See how the two views work](/docs/plugins/examples).
+The plugin also adds one sidebar link and one dashboard widget. [See how the two views work](/docs/plugins/examples).
 
 ## Upload a ZIP
 
@@ -28,7 +28,7 @@ The plugin also adds a sidebar link and a dashboard widget. [See how the two vie
 2. Find the local package and select **Review install**. Uploading alone leaves it disabled.
 3. Review the package, confirm trust and select **Install everywhere**.
 
-If you're starting from a **Disabled** entry under **Installed**, select **View in store** to reach the same review. Choose background access and role creation again, because reinstalling a disabled plugin replaces its earlier choices.
+If the manager's copy shows **Disabled** under **Installed**, select **View in store** to reach the same review. Choose background access and role creation again, because reinstalling a disabled plugin replaces its earlier choices.
 
 ## Requirements and distribution
 
@@ -36,7 +36,7 @@ The manager saves `distribute: true` in its [settings file](/docs/plugins/config
 
 | What you see | What to do |
 | --- | --- |
-| An environment is missing from **Installed** | Check the environment filter and your access to that environment. |
+| An environment is missing from **Installed on** | Check the environment filter and your access to that environment. |
 | Store is empty | Check that a [registry](/docs/plugins/registries) is enabled or upload a ZIP. |
 | An agent was offline | Let it reconnect for automatic sync, or use **Sync to all agents** in the Store to retry. |
 | Plugin is unavailable | Arcane retries a stopped distributed plugin automatically. If it stays unavailable, check that machine's logs, file permissions and [build target](/docs/plugins/build#choose-build-targets). |
@@ -46,7 +46,7 @@ The manager saves `distribute: true` in its [settings file](/docs/plugins/config
 ## Uninstall a plugin
 
 1. As a global administrator, open **Plugins (Preview) → Manage → Installed**.
-2. For a Store installation, find the manager's entry and select **Uninstall everywhere**. For a plugin installed manually on one machine, select **Uninstall** next to that machine's copy.
+2. For a Store installation, find the plugin and select **Uninstall everywhere**. For a plugin installed manually, select **Uninstall**. If it's on several machines, choose one from the menu.
 3. Check the scope in the confirmation dialog. Back up any files you need from the plugin directory before confirming.
 
 Arcane stops the plugin, removes its files and settings, and clears its sign-in provider selection if active. Existing user sessions, custom roles and values saved with the [storage API](/docs/plugins/api#storage) remain.

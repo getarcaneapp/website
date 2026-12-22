@@ -5,7 +5,7 @@ description: "Explore the two plugins in the community repository and build thei
 
 ## Plugin storage
 
-[Install Plugin storage](/docs/plugins/install) and open its sidebar page. Select **Rescan** to measure the packages on that environment. Filter the table by plugin ID to see which files account for the total.
+[Install Plugin storage](/docs/plugins/install) and open its sidebar page. Select **Rescan** to measure the packages on every environment in view. The page shows a total for each one. Filter the table by plugin ID to see which files account for the total.
 
 | Category | What's counted |
 | --- | --- |
@@ -13,11 +13,11 @@ description: "Explore the two plugins in the community repository and build thei
 | Other platforms | Binaries packaged for other managers and agents. |
 | Assets & metadata | The manifest, frontend and other files outside `bin/`. |
 
-The dashboard widget shows the same measurements in a compact view. Both views use the same code.
+The dashboard widget shows the totals without the plugin table. Both views use the same code.
 
 1. The [Go backend](https://github.com/getarcaneapp/plugins/blob/main/plugins/plugin-storage/main.go) registers a `scan` command and the `sidebar` and `dashboard.widget` targets.
 2. The [Svelte page](https://github.com/getarcaneapp/plugins/blob/main/plugins/plugin-storage/src/routes/%2Bpage.svelte) calls `arcane.call("scan")` when it mounts and when you select **Rescan**.
-3. The handler walks the plugin directories on that machine. It returns the platform and file sizes in bytes. The page checks `arcane.context.target` to decide whether to show the full table.
+3. The handler walks the plugin directories on that machine. It returns the platform and file sizes in bytes. The page adds up the replies from each environment and checks `arcane.context.target` to decide whether to show the full table.
 
 ## Auto-login
 

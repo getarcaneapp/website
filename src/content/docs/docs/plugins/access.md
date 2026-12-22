@@ -6,7 +6,7 @@ description: "Choose who can see plugin pages and run commands on each environme
 ## Give a user access
 
 1. [Assign the built-in Plugin User role](/docs/access/roles#assign-a-role) to a user or group. Choose a specific environment or grant global access.
-2. Have the user open **Plugins (Preview) → Manage → Installed** and find the plugin under that environment.
+2. Have the user open **Plugins (Preview) → Manage → Installed** and check that the environment is listed next to **Installed on** for the plugin.
 3. For Plugin storage, select **Open** and then **Rescan**. This checks both page and command access.
 
 Only global administrators can install code, manage sources or choose a sign-in provider.
@@ -28,4 +28,4 @@ A user who can open a page may still need a [plugin-specific permission](/docs/p
 
 ## Where plugins run
 
-The manager forwards a command to the environment you open. Access on one agent gives no access to another. Check the role assignment on the affected environment if a plugin works on the manager but fails on an agent.
+A plugin page runs commands on every environment in view where you have access. Access on one agent gives no access to another. If a page reports that one environment failed, check the role assignment there.

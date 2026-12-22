@@ -97,10 +97,12 @@ The bridge supports permissioned JSON operations with responses up to 1 MiB. The
 ### From a custom page
 
 ```ts
-const response = await arcane.api("list-containers", { query: { all: "true" } });
+const { byEnvironment, failedEnvironments } = await arcane.api("list-containers", {
+	query: { all: "true" },
+});
 ```
 
-Supply path and query values as strings and JSON input as `body`. The helper returns the response body and throws on HTTP errors. Use `arcane.call` for the plugin's own commands.
+Supply path and query values as strings and JSON input as `body`. The operation runs on every environment in view. Each entry in `byEnvironment` has the response body in `data`, and HTTP errors go in `failedEnvironments`. Add `environments: ["0"]` to the options to run a manager operation, or use another environment ID to target one agent. Use `arcane.call` for the plugin's own commands.
 
 ## Outbound HTTP
 
@@ -148,6 +150,8 @@ curl "$ARCANE_URL/api/agents/0/plugins/node-clock/api/check" \
 ```
 
 Use `0` for the manager or an agent ID for a remote environment. Send command parameters as a JSON object. The response wraps the command result in `data`.
+
+To list plugins or run a command on several environments, separate their IDs with commas, such as `/api/agents/0,<agent-id>/plugins`. Each result is in `environments`, and failures are in `failedEnvironments`. Running a command this way requires `plugins:execute` on every environment in the list.
 
 | Request | Purpose |
 | --- | --- |
