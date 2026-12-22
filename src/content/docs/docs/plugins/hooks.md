@@ -34,6 +34,8 @@ Arcane runs checks after authorization in plugin ID order. Returning `nil` allow
 
 Only plugins with the action's background permission participate. Calls from an action hook skip further action hooks to avoid recursion.
 
+When a request covers several agents, each one runs its own hooks for its part of the request. A check on the manager can't block an action on an agent.
+
 ### After hooks
 
 Read `ctx.Params["status"]` to see the HTTP status after the handler runs. An after hook cannot change the response. A veto skips the handler and after hooks.

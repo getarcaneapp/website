@@ -27,7 +27,7 @@ Arcane checks the grants when enabling the plugin. For an interactive [API call]
 
 ### Wildcard grants
 
-A settings grant of `permissions: ["*"]` accepts every permission the plugin requests, including future additions. If the manifest also requests `"*"`, the plugin can call any supported operation the caller can access. Prefer explicit grants.
+A settings grant of `permissions: ["*"]` accepts every permission the plugin requests, including future additions. If the manifest also requests `"*"`, the plugin can call any supported operation the caller can access. It can also offer [roles](#plugin-roles) with any built-in Arcane permission, but not with another plugin's permissions. Background access still lists each permission separately for you to approve. Prefer explicit grants.
 
 ## Register permissions and roles
 

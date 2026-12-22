@@ -108,6 +108,8 @@ A valid trigger returns `202 Accepted` and `{"success": true, "data": {"status":
 
 The token in the URL is the credential. It's shown once at creation, and Arcane only stores a hash. Disabled webhooks return `403`, and unknown or invalid tokens return `404`.
 
+Arcane checks the permissions of the user or API key that created the webhook each time it runs. If they no longer have access to the target, the action doesn't run and the failure appears in the event log, even though the trigger returned `202`.
+
 Create and manage webhooks in **System → Webhooks**. The list shows webhooks from every agent, and **Agent** sets where a new webhook runs.
 
 <ScreenshotFrame

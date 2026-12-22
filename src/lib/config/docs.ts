@@ -101,6 +101,7 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 		label: 'Users & Access',
 		items: [
 			doc('access/sso'),
+			doc('access/scim'),
 			doc('access/passkeys'),
 			doc('access/roles'),
 			doc('access/federated-credentials'),

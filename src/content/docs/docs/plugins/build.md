@@ -98,7 +98,7 @@ The default ZIP includes the build machine and all seven Arcane release targets.
 | Linux | `linux-386`, `linux-amd64`, `linux-arm` (ARMv7), `linux-arm64`, `linux-riscv64` |
 | macOS | `darwin-amd64`, `darwin-arm64` |
 
-Use `--target` to include only the platforms you specify. Include the manager and every agent that should run the plugin. Use `-o` to set the output path.
+Use `--target` to include only the platforms you specify. Include the manager and every agent that should run the plugin. Use `-o` or `--archive` to set the ZIP path.
 
 ```bash
 arcane-cli plugin build ./node-clock --target linux-amd64 --target linux-arm64 -o clock-linux.zip
@@ -106,7 +106,7 @@ arcane-cli plugin build ./node-clock --target linux-amd64 --target linux-arm64 -
 
 ## Grow beyond one file
 
-Without a `go.mod`, the CLI builds only `main.go` using its embedded SDK. For multiple Go files or external dependencies, add a Go module with the `getarcane.dev/types/v3/plugin` package available. The builder sets `GOWORK=off` and `CGO_ENABLED=0`.
+You can split a plugin across several Go files in the same directory. Without a `go.mod`, the CLI compiles them together using its embedded SDK. Platform-specific files such as `disk_linux.go`, build tags and `//go:embed` work as usual. For external dependencies, add a Go module with the `getarcane.dev/types/v3/plugin` package available. The builder sets `GOWORK=off` and `CGO_ENABLED=0`.
 
 - [Add a Svelte page or dashboard widget](/docs/plugins/ui#custom-pages).
 - [Run a command as a cancellable Activity](/docs/plugins/api#long-running-commands).

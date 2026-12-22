@@ -162,5 +162,7 @@ Global administrators can also manage packages on the manager. For a registry in
 | `GET /api/plugins/store` | Browse packages. |
 | `POST /api/plugins/store` | Upload a ZIP. |
 | `PATCH /api/plugins/store/registries` | Manage registry sources. |
-| `POST /api/plugins/store/{pluginId}/install` | Install and distribute a package. |
+| `POST /api/plugins/store/{pluginId}/install` | Install and distribute a package. Add `"sync": true` to resend an installed plugin without enabling a disabled one. |
+| `DELETE /api/plugins/store/{pluginId}?environmentId={id}&distributed=false` | Uninstall a local package on one machine. |
+| `DELETE /api/plugins/store/{pluginId}?environmentId=0&distributed=true` | Uninstall a distributed package on the manager and enabled agents. |
 | `PUT /api/plugins/signin` | Select or clear the sign-in provider. |

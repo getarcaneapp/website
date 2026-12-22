@@ -11,6 +11,9 @@ description: "Choose who can see plugin pages and run commands on each environme
 
 Only global administrators can install code, manage sources or choose a sign-in provider.
 
+> [!NOTE]
+> If you already had a custom role named **Plugin User**, upgrading renames it to **Plugin User (`<role-id>`)**. Its permissions and members stay the same.
+
 ## Choose individual permissions
 
 Use a [custom role](/docs/access/roles#create-a-custom-role) for more specific access. **Plugin User** includes all three permissions below.

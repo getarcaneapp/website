@@ -38,7 +38,7 @@ description: "Sign visitors into a shared local account on an isolated demo inst
          username: demo
    ```
 
-5. Restart the manager. Open **Plugins (Preview) → Manage → Installed**. On the manager's **Auto-login** entry, select **Use Auto-login for sign-in** and confirm.
+5. In the Store, select **Sync to all agents** for **Auto-login** to apply the username, or wait a minute for the manager to pick it up. Then open **Plugins (Preview) → Manage → Installed**. On the manager's **Auto-login** entry, select **Use Auto-login for sign-in** and confirm.
 6. Open Arcane in a private window and check that the signed-in account is `demo`.
 
 ## Limit access by network
@@ -55,7 +55,7 @@ The plugin checks the IP address Arcane sees. Behind a reverse proxy, verify whi
 
 ## Configure auto-login manually
 
-For a manager-only installation, [extract the ZIP](/docs/plugins/configure#install-a-plugin-manually) into `/app/data/plugins/autologin/`. Supply the password as above and merge these entries into the manager's settings file. Restart the manager to apply them.
+For a manager-only installation, [extract the ZIP](/docs/plugins/configure#install-a-plugin-manually) into `/app/data/plugins/autologin/`. Supply the password as above and merge these entries into the manager's settings file. Restart the manager to load the new plugin directory.
 
 ```yaml
 signInProvider: autologin
@@ -71,6 +71,8 @@ If the normal login page appears, check the selected provider, the password file
 ## Disable auto-login
 
 Under **Installed**, select **Stop using Auto-login for sign-in** and confirm. This stops new automatic sign-ins. Existing sessions remain active.
+
+If you manage the settings file directly, remove `signInProvider` instead. The change applies within a minute. Disabling the plugin also stops automatic sign-in, and enabling it again restores your selection.
 
 ## Migrate from Buildables
 

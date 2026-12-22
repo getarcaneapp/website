@@ -251,6 +251,8 @@ This upgrades Arcane itself on the Manager and every agent. It needs the `system
 
 Agents update first, 4 at a time by default. Change that with **Parallel agent upgrades** (1–16) in the **Agents** settings. The Manager updates last and restarts only if its image changed. Offline agents are skipped, and so is the Manager if it's [running without local Docker](#run-the-manager-without-local-docker).
 
+Arcane can't upgrade itself when it runs as a Docker Swarm service. Redeploy the stack with the new image, or run `docker service update --image <image> <service>` on a Swarm manager node.
+
 | Status                                      | Meaning                                                                  |
 | ------------------------------------------- | ------------------------------------------------------------------------ |
 | **Pending** / **Updating…**                 | Waiting in the queue, or upgrade in progress.                            |

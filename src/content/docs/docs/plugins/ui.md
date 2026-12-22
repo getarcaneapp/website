@@ -80,7 +80,7 @@ Use these keys in `Hooks.UI`. The SDK adds the `ui.` prefix when it generates th
 
 | Key | Where it appears |
 | --- | --- |
-| `sidebar` | A link under **Plugins (Preview)**. The opened page receives target `page`. |
+| `sidebar` | A link under **Plugins (Preview)**. Users can [move or hide it](/docs/settings/appearance#customize-the-sidebar). The opened page receives target `page`. |
 | `dashboard.widget` | A compact view on the dashboard. |
 | `container.tab` | A tab for the selected container. |
 | `container.actions` | A link to the plugin for that container. |

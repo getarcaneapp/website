@@ -45,6 +45,15 @@ To choose, move, and resize Dashboard widgets, select **Edit layout** on the Das
 
 On desktop, list pages have a **List view** / **Grid view** toggle in the table toolbar. Table view modes, hidden columns, filters, sort order, page size, sidebar pinning, log viewer options, deploy options, and split pane sizes are saved to your account and follow you across browsers and devices.
 
+### Customize the sidebar
+
+1. Open your user menu at the bottom of the sidebar and select **Customize sidebar**.
+2. Drag a section or link to move it. With the keyboard, focus an item and press the up or down arrow. You can move links between sections.
+3. Select the eye icon to hide or show a section or link.
+4. Select **Done**. **Reset** restores the default layout.
+
+The layout is saved to your account and also applies to the mobile menu. Hiding a link doesn't change permissions, and the page stays available from its URL.
+
 ## Language & Region
 
 - **Language:** the interface language.
