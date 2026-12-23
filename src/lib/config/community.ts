@@ -4,6 +4,15 @@ import virtualizationHowtoThumbnail from '../../assets/community/virtualizationh
 const communityItems: CommunityItem[] = [
 	{
 		kind: 'video',
+		videoId: 'aPgjYa8qKEA',
+		title: 'Portainer Alternative: Install Arcane With This Simple Guide',
+		author: 'Learn Linux TV',
+		url: 'https://www.youtube.com/watch?v=aPgjYa8qKEA',
+		publishedAt: '2026-12-23',
+		featured: true
+	},
+	{
+		kind: 'video',
 		videoId: 'I1_vosdG4Zw',
 		title: 'Watchertower is dead, Arcane replaces it',
 		author: 'TechSimpld',
