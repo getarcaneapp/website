@@ -32,6 +32,20 @@ registries:
     enabled: true
 ```
 
+## Publish on GitHub
+
+For a single plugin, you can use a public GitHub repository as a registry.
+
+1. From the parent directory of the [Node clock example](/docs/plugins/build), run `arcane-cli plugin build ./node-clock --index`.
+2. Attach both `node-clock.zip` and `index.json` to the same GitHub release. Keep the ZIP name unchanged because the index includes its relative URL and SHA-256 checksum.
+3. Publish the release as the latest stable release. Check that `https://github.com/owner/repo/releases/latest/download/index.json` works without signing in.
+4. Share the [repository URL](/docs/plugins/install#install-from-github). For each update, increase the plugin version and publish both files again.
+
+The CLI writes one listing to `index.json` beside the ZIP, replacing any existing index there. For several plugins, combine their entries into one [index](#index-format) and attach all referenced ZIPs.
+
+> [!IMPORTANT]
+> Older preview builds can reject an entire index when one entry uses new manifest fields such as `http`, `publicRoutes` or `hookOptions`. Check compatibility before adding these entries to a shared registry.
+
 ## Publish a registry
 
 The [plugins repository](https://github.com/getarcaneapp/plugins) contains the community packages, the TypeScript generator and the Cloudflare deployment configuration.

@@ -467,7 +467,7 @@ Build the [Node clock example](/docs/plugins/build) from its parent directory. T
 arcane-cli plugin build ./node-clock
 ```
 
-The CLI writes `node-clock.zip` to the current directory. Use `-o` or `--archive` to choose the ZIP path, `--output json` to print the result as JSON, or `--target` to [select platforms](/docs/plugins/build#choose-build-targets). [Upload the ZIP](/docs/plugins/install#upload-a-zip) to install it.
+The CLI writes `node-clock.zip` to the current directory. Add `--index` to generate `index.json` beside the ZIP for [GitHub releases](/docs/plugins/registries#publish-on-github). Use `-o` or `--archive` to choose the ZIP path, `--output json` to print the result as JSON, or `--target` to [select platforms](/docs/plugins/build#choose-build-targets). [Upload the ZIP](/docs/plugins/install#upload-a-zip) to install it.
 
 ## Updater
 

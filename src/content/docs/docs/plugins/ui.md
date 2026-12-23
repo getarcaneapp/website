@@ -90,6 +90,14 @@ Arcane supplies base styles for headings, buttons, inputs and text. The page rec
 
 The page has its own document. Bundle any other styles or components you use. Arcane's compiled Tailwind classes and Svelte components live in the parent application. Dashboard widgets already have an outer layout, so avoid adding a second padded card.
 
+## Dashboard widgets
+
+In dashboard edit mode, drag a plugin widget to move it, resize it from the corner or hide it. Save the layout to keep your changes. Use **Add widget** to restore a hidden widget. **Reset to default** also restores plugin widgets.
+
+Arcane remembers each widget's position while its plugin is unavailable or its environment is filtered out. If the layout already has 50 widgets, remove one before adding another.
+
+Design for a resizable box. Tall content scrolls inside the widget. Use `arcane.context.target` to show a compact summary for `dashboard.widget` and keep detailed tables on the full page.
+
 ## Add UI to Arcane
 
 Use these keys in `Hooks.UI`. The SDK adds the `ui.` prefix when it generates the manifest.

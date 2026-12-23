@@ -6,7 +6,7 @@ description: "Respond to events, check an action before it runs or schedule work
 > [!WARNING]
 > Plugins are in [preview](/docs/plugins). This API may change at any time, without backward compatibility.
 
-Register callbacks in `plugin.Hooks`. The SDK generates the manifest entries. Arcane gives each hook five seconds to finish. For continuous work, use a [persistent worker](/docs/plugins/api#persistent-worker).
+Register callbacks in `plugin.Hooks`. The SDK generates the manifest entries. Arcane gives each hook five seconds to finish by default. For continuous work, use a [persistent worker](/docs/plugins/api#persistent-worker).
 
 ## Check and observe actions
 
@@ -29,7 +29,39 @@ For other operations, register `action.before.<operationId>` or `action.after.<o
 
 ### Hook parameters
 
-Read `ctx.Hook` for the hook name. `ctx.Params` contains `operation`, `method`, `permission`, `action` and `path`. The path includes parameters such as `containerId`. Request headers and bodies stay private.
+Read `ctx.Hook` for the hook name. `ctx.Params` contains `operation`, `method`, `permission`, `action` and `path`. The path includes parameters such as `containerId`. Headers stay private. Action hooks receive the JSON request body only when they opt in.
+
+### Read or change a request
+
+For example, add a default restart policy when creating a container. Request `containers:create` and grant it for background use. Put these fields inside `plugin.Hooks`.
+
+```go
+On: map[string]plugin.Handler{
+	"action.before.create-container": func(ctx plugin.Context) error {
+		body, ok := ctx.Params["body"].(map[string]any)
+		if !ok {
+			return nil
+		}
+		if _, set := body["restartPolicy"]; set {
+			return nil
+		}
+		body["restartPolicy"] = "unless-stopped"
+		return ctx.SetBody(body)
+	},
+},
+Options: map[string]plugin.HookOptions{
+	"action.before.create-container": {Body: true, TimeoutSeconds: 10},
+},
+```
+
+`ctx.SetBody` replaces the entire request. Later hooks see the replacement before Arcane validates and runs it. After hooks can read the body but cannot replace it. When a matching hook requests the body of a JSON operation, Arcane rejects requests larger than 4 MiB with HTTP 413.
+
+> [!WARNING]
+> Request bodies can contain secrets. Enable `Body` only for operations you need and avoid logging the payload.
+
+### Change a deadline
+
+Set `TimeoutSeconds` from 1 to 1,800 for an action, event or schedule. Zero uses the five-second default. Key `Hooks.Options` by the registered hook name or the exact cron expression from `Hooks.Schedules`. A before hook delays the caller until the check finishes.
 
 ### Before hooks
 

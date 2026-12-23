@@ -16,6 +16,17 @@ Sign in as a **global administrator**. The manager and agents need a version of 
 4. Check the source, version and requested permissions. Plugin storage needs no Arcane API grants. Other plugins may also ask to [create roles](/docs/plugins/permissions#plugin-roles) or [run background hooks](/docs/plugins/hooks#run-in-the-background).
 5. Select **I trust this plugin and its author** and choose **Install everywhere**. Review the result for each environment.
 
+## Install from GitHub
+
+In **Manage Registries**, choose **Add Registry** and paste a public repository URL such as `https://github.com/owner/repo`. Arcane reads the [release index](/docs/plugins/registries#publish-on-github). If the repository lists one plugin, its install review opens automatically. For multiple plugins, choose one in **Store**. Later releases appear as updates.
+
+## Review public routes
+
+Leave **Allow access without an Arcane login** unchecked to keep the listed [HTTP routes](/docs/plugins/api#serve-http-through-arcane) behind Arcane sign-in. Check it only if every listed path should be reachable by anyone who can reach the manager. For manual installs, list approved paths under the plugin's `publicRoutes` in [settings](/docs/plugins/configure#settings-file). Each path must match a declaration in the manifest.
+
+> [!WARNING]
+> Public routes pass `Authorization` and `X-Api-Key` to the plugin. Use credentials issued for that plugin. Sending your Arcane API key to a public route gives the plugin your key.
+
 ## Check that it works
 
 Open **Installed** and find **Plugin storage**. **Installed on** lists the manager and each agent that has it. Select **Open** to see the disk usage of the installed packages across those environments. Select **Rescan** to read the files again.

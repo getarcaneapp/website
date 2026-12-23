@@ -31,7 +31,8 @@ Arcane starts a native process for each enabled plugin on each machine. The work
 | `Commands` | On request. Cancellation follows the request context. |
 | `Activities` | Named commands queued as Activities, with up to 30 minutes of execution time. |
 | `Run` | Once per process, alongside commands, until it returns or the plugin stops. |
-| `Hooks.On` and `Hooks.Schedules` | On a matching [hook or schedule](/docs/plugins/hooks), with a five-second deadline. |
+| `Hooks.On` and `Hooks.Schedules` | On a matching [hook or schedule](/docs/plugins/hooks), with a default deadline of five seconds. |
+| `HTTP` | On the manager, for [requests to the plugin](#serve-http-through-arcane). |
 
 A handler takes a `plugin.Context` and returns an error. Read `ctx.Params` for caller input and `ctx.Config` for [machine-local settings](/docs/plugins/configure). Write response fields to `ctx.Result`. The SDK sends an ordinary command error as an `error` field.
 
@@ -93,9 +94,28 @@ ctx.Result["response"] = response
 return nil
 ```
 
-The bridge supports permissioned JSON operations with responses up to 1 MiB. The manager can call manager operations and its local environment. Agents can call their own environment. Arcane supplies the environment ID.
+`ctx.Call` and `arcane.api` support permissioned JSON operations with responses up to 1 MiB. The manager can call manager operations and its local environment. Agents can call their own environment. Arcane supplies the environment ID.
 
-[Plugin grants and user permissions](/docs/plugins/permissions) both apply to interactive calls. Operations without a named permission, plugin management, streams and file transfers are outside the bridge.
+[Plugin grants and user permissions](/docs/plugins/permissions) both apply to interactive calls. Operations without a named permission and plugin management are unavailable. Request bodies must be JSON.
+
+### Stream a response
+
+Use `web.Open` from `getarcane.dev/types/v3/plugin/web` for large or non-JSON responses. It uses the same grants as `ctx.Call`. This example writes the container list to an `io.Writer` named `dst`. It uses `fmt` and `io`.
+
+```go
+resp, err := web.Open(ctx, plugin.Request{Operation: "list-containers"})
+if err != nil {
+	return err
+}
+defer resp.Body.Close()
+if resp.StatusCode != 200 {
+	return fmt.Errorf("list containers: %s", resp.Status)
+}
+_, err = io.Copy(dst, resp.Body)
+return err
+```
+
+Check the status yourself, including redirects. Read the body before returning from the handler. The stream ends with the invocation.
 
 ### From a custom page
 
@@ -106,6 +126,33 @@ const { byEnvironment, failedEnvironments } = await arcane.api("list-containers"
 ```
 
 Supply path and query values as strings and JSON input as `body`. The operation runs on every environment in view. Each entry in `byEnvironment` has the response body in `data`, and HTTP errors go in `failedEnvironments`. Add `environments: ["0"]` to the options to run a manager operation, or use another environment ID to target one agent. Use `arcane.call` for the plugin's own commands.
+
+## Serve HTTP through Arcane
+
+Add this field to the [Node clock plugin](/docs/plugins/build) and import `net/http` and `getarcane.dev/types/v3/plugin/web`. Arcane starts the HTTP server on a private Unix socket. You don't need to publish another port.
+
+```go
+HTTP: web.Serve(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet || r.URL.Path != "/health" {
+		http.NotFound(w, r)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+})),
+```
+
+After reinstalling, open `/api/plugins/node-clock/health` on the manager. A signed-in user with `plugins:execute` on environment `0` gets HTTP 204. The handler sees `/health`. The IDs `store` and `signin` are reserved for Arcane.
+
+- Arcane forwards GET, HEAD, POST, PUT, PATCH and DELETE, including streaming responses and WebSocket upgrades. Browser WebSockets must pass Arcane's origin check.
+- Use relative asset links or build URLs with `X-Forwarded-Prefix`. Arcane scopes cookies and rewrites local redirect paths under the plugin prefix.
+- On protected routes, Arcane strips `Authorization` and `X-Api-Key` and supplies `X-Arcane-User-Id` and `X-Arcane-Username` when a user is available.
+- Use `web.PluginContext(r)` to call Arcane from a handler. These calls use the plugin's [background permissions](/docs/plugins/hooks#run-in-the-background). Check the caller's access before performing a privileged action.
+
+### Request a public route
+
+Add `PublicRoutes: []string{"/health"},` alongside `HTTP` to request [administrator approval](/docs/plugins/install#review-public-routes). Paths match exactly unless they end in a slash. For example, `/hooks/` covers the entire subtree and `/` opens the whole plugin. Approval applies to every HTTP method on the path.
+
+Approved paths bypass Arcane authentication. Validate webhook signatures or other plugin credentials yourself. Arcane forwards caller credentials on these paths and rate limits public traffic to 1,200 requests per minute per IP with a burst of 300. Excess requests return HTTP 429.
 
 ## Outbound HTTP
 
@@ -162,7 +209,7 @@ To list plugins or run a command on several environments, separate their IDs wit
 | `GET /api/agents/{id}/plugins/{pluginId}/page` | Fetch page source. |
 | `POST /api/agents/{id}/plugins/{pluginId}/api/{method}` | Run a command. |
 
-Global administrators can also manage packages on the manager. For a registry install, include the reviewed `registryUrl` and `sha256`.
+Global administrators can also manage packages on the manager. For a registry install, include the reviewed `registryUrl` and `sha256`. The listing separates requested `publicRoutes` from `approvedRoutes`. Send only the paths you approve in the install body, for example `"publicRoutes": ["/health"]`.
 
 | Request | Purpose |
 | --- | --- |
