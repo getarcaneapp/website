@@ -13,7 +13,8 @@ Arcane works with any OpenID Connect provider, including Authentik, Keycloak, Po
 
 1. Register an OIDC application with your provider.
 2. Add `https://<your-arcane-url>/auth/oidc/callback` as its redirect URI.
-3. Copy its client ID, client secret, and issuer URL. Remove any trailing slash from the issuer URL.
+3. Add `arcane-mobile://oidc-callback` as an additional redirect URI if using the mobile app.
+4. Copy its client ID, client secret, and issuer URL. Remove any trailing slash from the issuer URL.
 
 </Steps>
 
