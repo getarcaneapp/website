@@ -25,4 +25,8 @@ The [Node clock tutorial](/docs/plugins/build) walks you through building a plug
 
 For a custom interface, [see how Plugin storage works](/docs/plugins/examples). It uses the same Svelte page for the sidebar and the dashboard widget.
 
-If you try the preview, tell us [in Discord](https://discord.gg/WyXYpdyV3Z) what you built and where you got stuck.
+## Share your plugin
+
+We're excited to see what you build! If you have a plugin you'd like to share, feel free to open a pull request in the [plugins repository](https://github.com/getarcaneapp/plugins).
+
+You can also [join us on Discord](https://discord.gg/WyXYpdyV3Z) to show us what you built or tell us where you got stuck.

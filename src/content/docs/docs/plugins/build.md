@@ -10,19 +10,13 @@ You'll build **Node clock** in one Go file. Arcane renders the button and result
 
 ## Check your tools
 
-Install Go 1.27 or later and the standalone [Arcane CLI](/docs/reference/cli/install) with plugin support. You can build locally without signing in.
+Install Go 1.27 or later, then follow the [official Arcane CLI installation guide](/docs/reference/cli/install) for your platform. You can build plugins locally without signing in.
+
+Check your Go version and confirm that the CLI supports `plugin build`.
 
 ```bash
 go version
 arcane-cli plugin build --help
-```
-
-If your CLI lacks `plugin build`, you can build the CLI from the matching [Arcane](https://github.com/getarcaneapp/arcane) preview checkout. From its root, run the following commands in the same shell.
-
-```bash
-mkdir -p ./bin
-go build -o ./bin/arcane-cli ./cli
-export PATH="$PWD/bin:$PATH"
 ```
 
 ## Create the plugin
