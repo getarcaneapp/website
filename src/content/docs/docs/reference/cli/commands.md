@@ -3,7 +3,7 @@ title: "CLI Commands"
 description: "Practical arcane-cli invocations for everyday tasks."
 ---
 
-Here are the `arcane-cli` commands you'll use most, grouped by task. Make sure you've set your server URL and signed in first (see [CLI Configuration](/docs/reference/cli/config)). Run `arcane-cli <command> --help` for all flags, or `arcane-cli --help` for the full command tree.
+Here are the `arcane-cli` commands you'll use most, grouped by task. For commands that contact Arcane, [configure your server URL and sign in](/docs/reference/cli/config) first. Run `arcane-cli <command> --help` for all flags, or `arcane-cli --help` for the full command tree.
 
 ## Sign in
 
@@ -458,6 +458,16 @@ arcane-cli webhooks list
 ```bash
 arcane-cli webhooks trigger <token>
 ```
+
+## Build a plugin
+
+Build the [Node clock example](/docs/plugins/build) from its parent directory. This runs the plugin locally to generate its manifest, so only build trusted source. You can build without connecting to a server.
+
+```bash
+arcane-cli plugin build ./node-clock
+```
+
+The CLI writes `node-clock.zip` to the current directory. Add `--index` to generate `index.json` beside the ZIP for [GitHub releases](/docs/plugins/registries#publish-on-github). Use `-o` or `--archive` to choose the ZIP path, `--output json` to print the result as JSON, or `--target` to [select platforms](/docs/plugins/build#choose-build-targets). [Upload the ZIP](/docs/plugins/install#upload-a-zip) to install it.
 
 ## Updater
 

@@ -76,9 +76,32 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 		]
 	},
 	{
+		label: 'Plugins',
+		items: [
+			doc('plugins', 'Overview'),
+			doc('plugins/install'),
+			doc('plugins/registries'),
+			doc('plugins/configure'),
+			doc('plugins/access'),
+			doc('plugins/auto-login'),
+			{
+				label: 'Build Plugins',
+				items: [
+					doc('plugins/build'),
+					doc('plugins/examples', 'Example plugins'),
+					doc('plugins/ui'),
+					doc('plugins/hooks'),
+					doc('plugins/permissions'),
+					doc('plugins/api')
+				]
+			}
+		]
+	},
+	{
 		label: 'Users & Access',
 		items: [
 			doc('access/sso'),
+			doc('access/scim'),
 			doc('access/passkeys'),
 			doc('access/roles'),
 			doc('access/federated-credentials'),
@@ -129,11 +152,7 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 	},
 	{
 		label: 'Contributing',
-		items: [
-			doc('development/contribute'),
-			doc('development/translate'),
-			parent('Buildables', 'development/buildables', [doc('development/buildables/autologin')])
-		]
+		items: [doc('development/contribute'), doc('development/translate')]
 	}
 ];
 

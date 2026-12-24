@@ -28,6 +28,19 @@ Keys must be valid POSIX environment names: letters, digits, and underscores, no
 - Allowed: `DB_PASSWORD`, `_INTERNAL`
 - Rejected: `db-password`, `2FAST`
 
+### Built-in agent variables
+
+Arcane provides two variables that describe the agent running the project. Use them to share one Compose file across agents, for example `${ARCANE_AGENT_NAME}.example.com`.
+
+| Variable | Value |
+| --- | --- |
+| `ARCANE_AGENT_NAME` | The agent's name in Arcane. |
+| `ARCANE_AGENT_IP` | For a remote agent, the address its connection reaches the manager from. Behind NAT, that's the public address. For the manager's own Docker host, the address its hostname resolves to. |
+
+`ARCANE_AGENT_IP` is unset when Arcane can't find a suitable address, so give it a default if your project depends on it: `${ARCANE_AGENT_IP:-192.0.2.10}`.
+
+These variables are for `${VAR}` substitution only and are never injected into containers. To override one, add a variable with the same key.
+
 ## External secret providers
 
 The manager fetches secrets and syncs them to the agents you select. Open **Providers → Add Provider** and choose a preset:
@@ -101,6 +114,8 @@ Enter the token in the generated **Bearer token** field, never in the YAML or a 
 
 Use `options` for dropdowns and `when` to show fields based on another input. For two-step authentication, `login` can capture a response value for `fetch` to use as `{{ .login.token }}`. Only `login` and fields support `when`, not `fetch`.
 
+To show an icon for the provider in the **Secrets** and **Providers** tables, add a top-level `icon` with an image URL or [icon catalog slug](/docs/reference/compose-labels#set-service-icons). Use `iconLight` and `iconDark` for theme-specific icons. Presets already include theirs.
+
 ## Substitution or injection
 
 By default, a variable is only used for `${VAR}` substitution in Compose files. Containers don't see it unless a service passes it on, for example `environment: - DOMAIN=${DOMAIN}`.
@@ -131,10 +146,11 @@ On first sync, Arcane imports the remote environment's existing `.env.global` va
 Compose resolves `${VAR}` in this order. Later values win:
 
 1. Arcane's own process environment, but only `TZ`, `LANG`, `LANGUAGE`, and `LC_ALL`.
-2. External provider keys.
-3. Manual variables and secrets from `.env.global`.
-4. The project's own `.env`, unless `COMPOSE_DISABLE_ENV_FILE` disables it.
-5. Files listed in `COMPOSE_ENV_FILES`, in order.
+2. [Built-in agent variables](#built-in-agent-variables).
+3. External provider keys.
+4. Manual variables and secrets from `.env.global`.
+5. The project's own `.env`, unless `COMPOSE_DISABLE_ENV_FILE` disables it.
+6. Files listed in `COMPOSE_ENV_FILES`, in order.
 
 > [!WARNING]
 > Projects don't inherit any other variables from the Arcane container, including through `environment: - VAR`. This keeps container-specific values and Arcane secrets out of projects. If `${VAR}` resolves empty, define it here or in the project's `.env`.
