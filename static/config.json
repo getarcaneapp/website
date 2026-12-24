@@ -216,6 +216,7 @@
     "REGISTRY_TIMEOUT": "ARCANE_REGISTRY_TIMEOUT",
     "SCHEDULED_PRUNE_ENABLED": "ARCANE_SCHEDULED_PRUNE_ENABLED",
     "SCHEDULED_PRUNE_INTERVAL": "ARCANE_SCHEDULED_PRUNE_INTERVAL",
+    "SCIM_ENABLED": "ARCANE_SCIM_ENABLED",
     "SWARM_OPERATION_TIMEOUT": "ARCANE_SWARM_OPERATION_TIMEOUT",
     "SWARM_STACK_SOURCES_DIRECTORY": "ARCANE_SWARM_STACK_SOURCES_DIRECTORY",
     "TEMPLATES_DIRECTORY": "ARCANE_TEMPLATES_DIRECTORY",
@@ -1561,6 +1562,20 @@
       "source": "settings.Settings",
       "sourceFile": "backend/internal/settings/model.go",
       "sourceSymbol": "settings.Settings.OidcUserinfoEndpoint",
+      "sensitive": false,
+      "public": false
+    },
+    {
+      "env": "ARCANE_SCIM_ENABLED",
+      "key": "scimEnabled",
+      "type": "boolean",
+      "default": "false",
+      "scope": "manager",
+      "description": "Let an identity provider create, update, deactivate, and delete users over SCIM 2.0",
+      "category": "authentication",
+      "source": "settings.Settings",
+      "sourceFile": "backend/internal/settings/model.go",
+      "sourceSymbol": "settings.Settings.ScimEnabled",
       "sensitive": false,
       "public": false
     },

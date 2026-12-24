@@ -3,14 +3,14 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "sbom",
-  "documentNamespace": "https://anchore.com/syft/dir/sbom-4b9ae5cd-df35-44b8-a47b-d19090142498",
+  "documentNamespace": "https://anchore.com/syft/dir/sbom-21d73823-57c7-4e22-ac31-1e556a0c60a9",
   "creationInfo": {
     "licenseListVersion": "3.29",
     "creators": [
       "Organization: Anchore, Inc",
       "Tool: syft-v1.57.2"
     ],
-    "created": "2026-12-20T15:58:22Z"
+    "created": "2026-12-24T19:48:38Z"
   },
   "packages": [
     {
@@ -446,15 +446,15 @@
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-9e6814412c38ff58",
-      "versionInfo": "v1.51.1",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-3e610b237208d881",
+      "versionInfo": "v1.51.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "a3731963f9fec5ddc41066deda05a1a3adb8aebb6634721502f59de8cc34b6f5"
+          "checksumValue": "a9cb45823fbdce4ad37023aa1e6e5996b5d3a325572cf518176b8548ee1919f6"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -465,31 +465,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2:v1.51.1:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2:v1.51.2:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2:v1.51.1:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2:v1.51.2:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.1"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.51.2"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-5200f286698d8496",
-      "versionInfo": "v1.8.1",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-d00beaa45f98f979",
+      "versionInfo": "v1.8.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "9a6777d9aee76a1fea5db0698eeab61cba3595aba40f900ce5a60d738eaea7e7"
+          "checksumValue": "6efe70890bf02f6edcfe07502158bb5ca41d5ff55cd973c9be55f8ebc7bd2c04"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -500,31 +500,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/aws\\/protocol\\/eventstream:v1.8.1:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/aws\\/protocol\\/eventstream:v1.8.2:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/aws\\/protocol\\/eventstream:v1.8.1:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/aws\\/protocol\\/eventstream:v1.8.2:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.8.1"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream@v1.8.2"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/config",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-37178916881010e3",
-      "versionInfo": "v1.34.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-2b9d684da2bfd1bd",
+      "versionInfo": "v1.34.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "d7212aff94b19fc1d14153e08ba56ffc9af00819d3ee7cc4d24f8a860ec9951c"
+          "checksumValue": "2be7370bd07d888e7c841f371a5bc2d996e83f392fb73a6e832d39ec33a8353f"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -535,31 +535,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/config:v1.34.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/config:v1.34.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/config:v1.34.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/config:v1.34.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.34.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/config@v1.34.3"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/credentials",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-9d0d2a34bc2bf2bc",
-      "versionInfo": "v1.22.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-1f6f5c618df5e739",
+      "versionInfo": "v1.22.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "52571807efc0c1accf9b8ccec03da479dad76d06c3a68e8206142e1047a97ec3"
+          "checksumValue": "2a73014cf114154bc737b33e53cd97b5dd5ad30938955855194ed41ad5bdffc2"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -570,31 +570,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/credentials:v1.22.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/credentials:v1.22.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/credentials:v1.22.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/credentials:v1.22.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.22.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.22.3"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/feature/ec2/imds",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-ab94745ef273b0af",
-      "versionInfo": "v1.20.16",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-301caeab9f6900b1",
+      "versionInfo": "v1.20.17",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "33580ed37c4f9bb678c20a4510ef603dc02e08bac2b56150b49c3ef76cbd00ee"
+          "checksumValue": "0bc2a74507b103d9fe4aba9fdaca6af4dc85f99929eee44217213107429123c6"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -605,31 +605,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/feature\\/ec2\\/imds:v1.20.16:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/feature\\/ec2\\/imds:v1.20.17:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/feature\\/ec2\\/imds:v1.20.16:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/feature\\/ec2\\/imds:v1.20.17:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.16"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/feature/ec2/imds@v1.20.17"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/configsources",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-912653f2c899423d",
-      "versionInfo": "v1.5.19",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-31ed467ec59a92ef",
+      "versionInfo": "v1.5.20",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "d21e7bf09446e4d0d0c8f9eb8e1f8f72835d4482fdf16c90153ec426f48c337a"
+          "checksumValue": "2567d56902420d94fd15a94c8d78b92d850017e6d84cc3948c0e712f5e782ce9"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -640,31 +640,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/internal\\/configsources:v1.5.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/internal\\/configsources:v1.5.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/internal\\/configsources:v1.5.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/internal\\/configsources:v1.5.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.19"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/configsources@v1.5.20"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/endpoints/v2",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-b0db7cdaefcf33c5",
-      "versionInfo": "v2.8.19",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-352b03a7724559b8",
+      "versionInfo": "v2.8.20",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "154cd71e3b1ce2dcefacf442a1816a4e7657476798c3e2c2454e55f528d61a5b"
+          "checksumValue": "eb0d7f220090d5cd59e8ca8277ced215d06b9ccdb7ad9b5331ad25e562daacd9"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -675,31 +675,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/internal\\/endpoints\\/v2:v2.8.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/internal\\/endpoints\\/v2:v2.8.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/internal\\/endpoints\\/v2:v2.8.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/internal\\/endpoints\\/v2:v2.8.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.19"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/endpoints/v2@v2.8.20"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/internal/v4a",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-f6cf765401862c23",
-      "versionInfo": "v1.5.19",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-d0bdb1739a9649a3",
+      "versionInfo": "v1.5.20",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "cdc74caeea7adb9edd599ecd249dff6ba7b4335b81e2700eff97712c4d7cff36"
+          "checksumValue": "cd7400c21462c9c1c961193bd1a0d5ab9fb56806b4ec6156e8c301c8d28e99f6"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -710,31 +710,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/internal\\/v4a:v1.5.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/internal\\/v4a:v1.5.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/internal\\/v4a:v1.5.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/internal\\/v4a:v1.5.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.19"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/internal/v4a@v1.5.20"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ecr",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-e6e9033fc82c16a7",
-      "versionInfo": "v1.72.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-feb2635dd8696ed8",
+      "versionInfo": "v1.72.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "c33206d357771bf84a999e90e5b7689cad9515b4e44b325b42c95f8ccc1dad93"
+          "checksumValue": "ad9e67978568379868175dcfd3e31d54a81b1b945e7dd5bfc4395b55977f7e4c"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -745,31 +745,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/ecr:v1.72.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/ecr:v1.72.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/ecr:v1.72.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/ecr:v1.72.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@v1.72.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ecr@v1.72.3"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-34eaf98166a3c3ac",
-      "versionInfo": "v1.13.31",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-ad52ed49c4d3af96",
+      "versionInfo": "v1.13.32",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "37b0c63b05c3789e6469f615c710d2e900079f739adaf20c728d6d6f342b278d"
+          "checksumValue": "53383d87ee145bea143c1e18f9310527fff51663f07c854260b413eba1c0d2f1"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -780,31 +780,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/accept-encoding:v1.13.31:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/accept-encoding:v1.13.32:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/accept_encoding:v1.13.31:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/accept_encoding:v1.13.32:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.31"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding@v1.13.32"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/checksum",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-2ff60181670c38d0",
-      "versionInfo": "v1.11.20",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-b860a41212eca3d6",
+      "versionInfo": "v1.11.21",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "d45cb961728869033772e59c396ce0b23084723f0b0da599b2694961da89d7a5"
+          "checksumValue": "6850aad07471fd4d7124d7bdaa1460d2d638528974d5a9d20e21b4e1297bc486"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -815,31 +815,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/checksum:v1.11.20:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/checksum:v1.11.21:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/checksum:v1.11.20:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/checksum:v1.11.21:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@v1.11.20"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/checksum@v1.11.21"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/presigned-url",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-0217142c63100b52",
-      "versionInfo": "v1.14.19",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-c269116eb8fd8fe7",
+      "versionInfo": "v1.14.20",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "fa900caa5be7d35bf3095747ee0f6f0ecdb99437720461cc48e7d78f243c2c21"
+          "checksumValue": "ef26b448e4e7dd38f9297e3cff70d0b7e6eb44b9f5ccfc0f9b05c5db067eb0d3"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -850,31 +850,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/presigned-url:v1.14.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/presigned-url:v1.14.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/presigned_url:v1.14.19:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/presigned_url:v1.14.20:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.19"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/presigned-url@v1.14.20"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/internal/s3shared",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-ab5d048e0e64938c",
-      "versionInfo": "v1.21.1",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-20f8b9bb606e596b",
+      "versionInfo": "v1.21.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "6076b9e551124f8e13fe42bb0d05755951f9d20efd9239b74b039d74581dd2c4"
+          "checksumValue": "0e3f080173c44f7fc6e524ab5eeae38a6965257f0347801e7897e48f27719c7b"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -885,31 +885,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/s3shared:v1.21.1:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/internal\\/s3shared:v1.21.2:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/s3shared:v1.21.1:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/internal\\/s3shared:v1.21.2:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@v1.21.1"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/internal/s3shared@v1.21.2"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/s3",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-e5934475b82dd5a3",
-      "versionInfo": "v1.119.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-20d268495fc2854d",
+      "versionInfo": "v1.119.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8ceee1bd7a005dfeb0a1a874d543ee64b4461a8933c2d825dff9c44143fae327"
+          "checksumValue": "5a902eacbc35dde6bb1fdb929709f347a5f0fc77210da28914cb77f265a6117b"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -920,31 +920,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/s3:v1.119.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/s3:v1.119.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/s3:v1.119.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/s3:v1.119.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@v1.119.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@v1.119.3"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/signin",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-1af6bf76c5816d6b",
-      "versionInfo": "v1.16.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-5483846154b38fb1",
+      "versionInfo": "v1.16.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "306dd608d290710b58dfa95cfe035372a8f345c3286bfef2eb95f605169717a4"
+          "checksumValue": "3f0ba713a734c69a8da621cca60f96b535d74086c526ca41d32ad257e1db5fae"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -955,31 +955,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/signin:v1.16.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/signin:v1.16.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/signin:v1.16.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/signin:v1.16.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.16.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/signin@v1.16.3"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sso",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-91dda81c08ecfc6c",
-      "versionInfo": "v1.41.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-9d6f1fd192cbd347",
+      "versionInfo": "v1.41.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "5757e1d074487a3e6e9464e3590624dae081afacc55929eb4df43f2ce48fea37"
+          "checksumValue": "ea89d4fe00555c15f365929f3930da3dc282d93ebce73b2c3cd45d51b921a2d7"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -990,31 +990,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/sso:v1.41.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/sso:v1.41.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/sso:v1.41.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/sso:v1.41.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.41.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sso@v1.41.3"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/ssooidc",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-a3b9261b63e44e80",
-      "versionInfo": "v1.46.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-e602053f3ee1983e",
+      "versionInfo": "v1.46.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8a289cee277d6ec38945922910a726878744825d40abe449dcfabb059919a7e1"
+          "checksumValue": "abdb3d74d04bace6dd6a27ed112ad0c719e4d35a7a9031efec9ce245a1ebe1bb"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -1025,31 +1025,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/ssooidc:v1.46.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/ssooidc:v1.46.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/ssooidc:v1.46.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/ssooidc:v1.46.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.46.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/ssooidc@v1.46.3"
         }
       ]
     },
     {
       "name": "github.com/aws/aws-sdk-go-v2/service/sts",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-e7d1312e43a6ce27",
-      "versionInfo": "v1.57.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-669f235fb7b62b39",
+      "versionInfo": "v1.57.3",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "b9cedfe442c349bb6741f922a273823fe1e2168507f6f753462bab0573ae0dfb"
+          "checksumValue": "51d715be4bb2982f7f749ed25a386bc7a62dbfc019b7885e59ae48db6bd72f44"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -1060,31 +1060,31 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/sts:v1.57.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws-sdk-go-v2\\/service\\/sts:v1.57.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/sts:v1.57.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:aws_sdk_go_v2\\/service\\/sts:v1.57.3:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.2"
+          "referenceLocator": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/sts@v1.57.3"
         }
       ]
     },
     {
       "name": "github.com/aws/smithy-go",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-smithy-go-c13d919587ce2410",
-      "versionInfo": "v1.31.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-aws-smithy-go-f90b664aefe56d71",
+      "versionInfo": "v1.32.1",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "8c9ae10add381484e818881a1a55cc5d2c93d62d146798d84eb439eb58429bd6"
+          "checksumValue": "2493cc9b7e639be31889ef54daa058ce267221a010b73e49086dc6f1ffc293fa"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -1095,17 +1095,17 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:smithy-go:v1.31.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:smithy-go:v1.32.1:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:aws:smithy_go:v1.31.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:aws:smithy_go:v1.32.1:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/aws/smithy-go@v1.31.2"
+          "referenceLocator": "pkg:golang/github.com/aws/smithy-go@v1.32.1"
         }
       ]
     },
@@ -1266,15 +1266,15 @@
     },
     {
       "name": "github.com/cenkalti/backoff/v7",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-7dd5f43c6738f5ef",
-      "versionInfo": "v7.0.3",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-bf7d3e4c4c36cedb",
+      "versionInfo": "v7.1.0",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "a099570a60e07cd7066158b08a8cf5719d641de6de8cfe0e2df27f82a3105560"
+          "checksumValue": "7aab5a43c7184a3e5c880f803acbc3319c6fd6664257a5b29bae3b42c151c2f0"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -1285,12 +1285,12 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:cenkalti:backoff\\/v7:v7.0.3:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:cenkalti:backoff\\/v7:v7.1.0:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/cenkalti/backoff/v7@v7.0.3"
+          "referenceLocator": "pkg:golang/github.com/cenkalti/backoff/v7@v7.1.0"
         }
       ]
     },
@@ -3611,15 +3611,15 @@
     },
     {
       "name": "github.com/italypaleale/francis",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-italypaleale-francis-548c2869fe4b6ad5",
-      "versionInfo": "v0.4.1",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-italypaleale-francis-838a9d1d64c7a8ba",
+      "versionInfo": "v0.4.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "e6a46136e004b40a5b6c16ca65e191f42d92b773316205841aefe34792b3d1ff"
+          "checksumValue": "ac0145abdf0079e0afde72ea2a0de77e8d91c9d2d8d45706a8b0df2e67a1a16f"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -3630,12 +3630,12 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:italypaleale:francis:v0.4.1:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:italypaleale:francis:v0.4.2:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/italypaleale/francis@v0.4.1"
+          "referenceLocator": "pkg:golang/github.com/italypaleale/francis@v0.4.2"
         }
       ]
     },
@@ -4341,15 +4341,15 @@
     },
     {
       "name": "github.com/lestrrat-go/jwx/v4",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-964c1d9403967045",
-      "versionInfo": "v4.7.2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-e75b4fa2952508a0",
+      "versionInfo": "v4.8.0",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "a1f72f17888cb501fc8a6b4c6dec54905685ddf438226826e2efc93443bf214d"
+          "checksumValue": "57f7ef25f3cc66d76911c324916622b4f1a0ba067a248d9afc3eae10a2397455"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -4360,22 +4360,22 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:lestrrat-go:jwx\\/v4:v4.7.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:lestrrat-go:jwx\\/v4:v4.8.0:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:lestrrat_go:jwx\\/v4:v4.7.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:lestrrat_go:jwx\\/v4:v4.8.0:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:lestrrat:jwx\\/v4:v4.7.2:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:lestrrat:jwx\\/v4:v4.8.0:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/lestrrat-go/jwx/v4@v4.7.2"
+          "referenceLocator": "pkg:golang/github.com/lestrrat-go/jwx/v4@v4.8.0"
         }
       ]
     },
@@ -4591,15 +4591,15 @@
     },
     {
       "name": "github.com/mattn/go-runewidth",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-6ba96b5e2169a149",
-      "versionInfo": "v0.0.33",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-ccfe3baed9e44640",
+      "versionInfo": "v0.0.34",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "068c5d433367bc3c3d0f61de47e70e018fddf92b3237b91501146bfc3e347ed3"
+          "checksumValue": "ff270f100ac30612e32d8f9fb70f4b9006c95efb01343bc3c4a0c30c713a98e9"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -4610,17 +4610,17 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:mattn:go-runewidth:v0.0.33:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:mattn:go-runewidth:v0.0.34:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:mattn:go_runewidth:v0.0.33:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:mattn:go_runewidth:v0.0.34:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/mattn/go-runewidth@v0.0.33"
+          "referenceLocator": "pkg:golang/github.com/mattn/go-runewidth@v0.0.34"
         }
       ]
     },
@@ -5241,15 +5241,15 @@
     },
     {
       "name": "github.com/nicholas-fedor/shoutrrr",
-      "SPDXID": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-133ef91ea73cdcf6",
-      "versionInfo": "v0.27.0",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-0f4e10c3b40af6a4",
+      "versionInfo": "v0.28.0",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "d8ed5ba8c3e075236549d7a8b1dcc301e9fd7860cdb875a074a9b51a0a57a02b"
+          "checksumValue": "5ed62e6d8860b106b4f36a31157598f48fbac63865995a88d061ffa572b3fd76"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -5260,22 +5260,22 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:nicholas-fedor:shoutrrr:v0.27.0:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:nicholas-fedor:shoutrrr:v0.28.0:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:nicholas_fedor:shoutrrr:v0.27.0:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:nicholas_fedor:shoutrrr:v0.28.0:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:nicholas:shoutrrr:v0.27.0:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:nicholas:shoutrrr:v0.28.0:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/github.com/nicholas-fedor/shoutrrr@v0.27.0"
+          "referenceLocator": "pkg:golang/github.com/nicholas-fedor/shoutrrr@v0.28.0"
         }
       ]
     },
@@ -6851,6 +6851,36 @@
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
           "referenceLocator": "pkg:golang/github.com/xhit/go-str2duration/v2@v2.2.0"
+        }
+      ]
+    },
+    {
+      "name": "github.com/yuin/goldmark/v2",
+      "SPDXID": "SPDXRef-Package-go-module-github.com-yuin-goldmark-v2-feddb3c6f33df221",
+      "versionInfo": "v2.2.1",
+      "supplier": "NOASSERTION",
+      "downloadLocation": "NOASSERTION",
+      "filesAnalyzed": false,
+      "checksums": [
+        {
+          "algorithm": "SHA256",
+          "checksumValue": "78c130a11ce061b0652967e4fa50b4a9d33ad2efd58fcbab5255ccd1e9f28249"
+        }
+      ],
+      "sourceInfo": "acquired package info from go module information: /app/arcane",
+      "licenseConcluded": "NOASSERTION",
+      "licenseDeclared": "NOASSERTION",
+      "copyrightText": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "SECURITY",
+          "referenceType": "cpe23Type",
+          "referenceLocator": "cpe:2.3:a:yuin:goldmark\\/v2:v2.2.1:*:*:*:*:*:*:*"
+        },
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceType": "purl",
+          "referenceLocator": "pkg:golang/github.com/yuin/goldmark/v2@v2.2.1"
         }
       ]
     },
@@ -8550,15 +8580,15 @@
     },
     {
       "name": "kit.getarcane.app/builds",
-      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-builds-fcba09709b7ed35a",
-      "versionInfo": "v0.7.1",
+      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-builds-9f1c7a43ce57bafb",
+      "versionInfo": "v0.7.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "863ec5638832b752dd886dadf9245084586900a0b0b9ce31ba8a2d62535315fa"
+          "checksumValue": "f45559fb5693d37026714610b2ed05a96b969e229a225c29b965c34148ed24f9"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -8569,21 +8599,21 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/kit.getarcane.app/builds@v0.7.1"
+          "referenceLocator": "pkg:golang/kit.getarcane.app/builds@v0.7.2"
         }
       ]
     },
     {
       "name": "kit.getarcane.app/docker",
-      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-docker-ac4a6e7bb8cf6ef8",
-      "versionInfo": "v0.4.1",
+      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-docker-7ed3403cf8773184",
+      "versionInfo": "v0.4.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "a0a616dabddfb3a389ebf0350dd9e199ac33035c72e67021e41cf656ff7bad68"
+          "checksumValue": "256687939b1e34b54cd39ca9ea73b1b0d24086205ddae279aebf02e74bd14539"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -8594,21 +8624,21 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/kit.getarcane.app/docker@v0.4.1"
+          "referenceLocator": "pkg:golang/kit.getarcane.app/docker@v0.4.2"
         }
       ]
     },
     {
       "name": "kit.getarcane.app/docker/convert",
-      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-634d08389b0ea6d3",
-      "versionInfo": "v0.5.0",
+      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-41983739c55804f7",
+      "versionInfo": "v0.5.1",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "3f65c755f96d8b8e5cf416152ce64813a1ca2f0b4e65e9f404aeae8abdee3ea1"
+          "checksumValue": "26ae6745a8c1b198d74c5bb89fbdaf26c88ac5828bd554836802fd41e7d400d3"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -8619,12 +8649,12 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:docker:convert:v0.5.0:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:docker:convert:v0.5.1:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/kit.getarcane.app/docker/convert@v0.5.0"
+          "referenceLocator": "pkg:golang/kit.getarcane.app/docker/convert@v0.5.1"
         }
       ]
     },
@@ -8655,15 +8685,15 @@
     },
     {
       "name": "kit.getarcane.app/sys/cgroup",
-      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-ce3cf8898002387a",
-      "versionInfo": "v0.4.3",
+      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-54ad4972f64e5c1e",
+      "versionInfo": "v0.4.4",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "6374a74de196af442dbe0168c18c61ed94333c75e7373b0d21b03cf054b7fbc3"
+          "checksumValue": "f3cca78cef080b610b4fe5443bf31fbe3d9e4e2e1a13d5db921bb5c513f41905"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -8674,12 +8704,12 @@
         {
           "referenceCategory": "SECURITY",
           "referenceType": "cpe23Type",
-          "referenceLocator": "cpe:2.3:a:sys:cgroup:v0.4.3:*:*:*:*:*:*:*"
+          "referenceLocator": "cpe:2.3:a:sys:cgroup:v0.4.4:*:*:*:*:*:*:*"
         },
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/kit.getarcane.app/sys/cgroup@v0.4.3"
+          "referenceLocator": "pkg:golang/kit.getarcane.app/sys/cgroup@v0.4.4"
         }
       ]
     },
@@ -8710,15 +8740,15 @@
     },
     {
       "name": "kit.getarcane.app/updater",
-      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-updater-ef6dce371a0a9a5c",
-      "versionInfo": "v0.15.1",
+      "SPDXID": "SPDXRef-Package-go-module-kit.getarcane.app-updater-21f5614eea4da355",
+      "versionInfo": "v0.15.2",
       "supplier": "NOASSERTION",
       "downloadLocation": "NOASSERTION",
       "filesAnalyzed": false,
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "84114011ffc030bd220017081e03addf05ef053c804a0f0eff2ae82d086105b7"
+          "checksumValue": "1f01da2b4a5dc793baabc50b34a1de0e8721594a3a6aaf837c8527ee37fe6f82"
         }
       ],
       "sourceInfo": "acquired package info from go module information: /app/arcane",
@@ -8729,7 +8759,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:golang/kit.getarcane.app/updater@v0.15.1"
+          "referenceLocator": "pkg:golang/kit.getarcane.app/updater@v0.15.2"
         }
       ]
     },
@@ -9215,7 +9245,7 @@
       "checksums": [
         {
           "algorithm": "SHA256",
-          "checksumValue": "749796b10b1db86c92366dde573afaaf899f601aec613bddf523328a1c393ac5"
+          "checksumValue": "a12e964c5145495040cc28556bd35b537f300370343ec8d9cf685e774876ed19"
         }
       ],
       "licenseConcluded": "NOASSERTION",
@@ -31030,11 +31060,6 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-0217142c63100b52",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-labstack-echo-otel-v5-025f4762611cf189",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -31105,12 +31130,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-felixge-httpsnoop-12b87f9e2a97c7b9",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-0f4e10c3b40af6a4",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-133ef91ea73cdcf6",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-felixge-httpsnoop-12b87f9e2a97c7b9",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31160,11 +31185,6 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-1af6bf76c5816d6b",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-moby-sys-sequential-1b1e606d5d1d2130",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -31190,6 +31210,11 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-1f6f5c618df5e739",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-mattn-go-isatty-1fd03ef1531dbaa2",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -31200,7 +31225,17 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-20d268495fc2854d",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-cloudflare-circl-20f152b1d0265ca2",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-20f8b9bb606e596b",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31211,6 +31246,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-gofrs-flock-21e51bbf9b166566",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-updater-21f5614eea4da355",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31250,6 +31290,11 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-2b9d684da2bfd1bd",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-quic-go-quic-go-2ba036b48ae381cd",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -31270,7 +31315,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-2ff60181670c38d0",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-301caeab9f6900b1",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31285,12 +31330,17 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-31ed467ec59a92ef",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-tonistiigi-vt100-323389c2ed4306ae",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-34eaf98166a3c3ac",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-352b03a7724559b8",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31311,11 +31361,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-go-git-go-billy-v6-36e85acc360ff4bf",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-37178916881010e3",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31370,6 +31415,11 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-3e610b237208d881",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-mellium.im-reader-3eb8d4b87de57b1d",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -31396,6 +31446,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-docker-secrets-engine-secrets-416f7ee5eb874b3e",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-41983739c55804f7",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31485,11 +31540,6 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-5200f286698d8496",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-xhit-go-str2duration-v2-53d5e6d06a641d8d",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -31500,7 +31550,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-italypaleale-francis-548c2869fe4b6ad5",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-5483846154b38fb1",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-54ad4972f64e5c1e",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31560,12 +31615,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-634d08389b0ea6d3",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-shirou-gopsutil-v4-662d71d3b20aea47",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-shirou-gopsutil-v4-662d71d3b20aea47",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-669f235fb7b62b39",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31606,11 +31661,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-golang-jwt-jwt-v5-6afd064bb9fa8648",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-6ba96b5e2169a149",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31700,17 +31750,17 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-7dd5f43c6738f5ef",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-gopkg.in-ini.v1-7deb0dbb56dc91f0",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-wneessen-go-mail-7e2eedcc91371cdf",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-7ed3403cf8773184",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31736,6 +31786,11 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-tripwire-81f1e3e1ac2cc2b8",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-italypaleale-francis-838a9d1d64c7a8ba",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31815,16 +31870,6 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-912653f2c899423d",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-91dda81c08ecfc6c",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-opencontainers-image-spec-927e4ec5565935e1",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -31846,11 +31891,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-tilt-dev-fsnotify-93fb11bf6575aaf7",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-964c1d9403967045",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31895,12 +31935,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-9d0d2a34bc2bf2bc",
+      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-stdout-stdoutmetric-9d5d6aa5f51af92e",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-stdout-stdoutmetric-9d5d6aa5f51af92e",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-9d6f1fd192cbd347",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31910,7 +31950,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-9e6814412c38ff58",
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-builds-9f1c7a43ce57bafb",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31926,11 +31966,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-hashicorp-go-multierror-a36dd07b1f4ef48a",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-a3b9261b63e44e80",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -31955,17 +31990,7 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-ab5d048e0e64938c",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-ab94745ef273b0af",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-ac4a6e7bb8cf6ef8",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-ad52ed49c4d3af96",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -32001,11 +32026,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-remyoudompheng-bigfft-b0a45b32cd65e79d",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-b0db7cdaefcf33c5",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -32050,6 +32070,11 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-b860a41212eca3d6",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-gotest.tools-v3-b9d792df257158d9",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -32065,17 +32090,22 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-bf7d3e4c4c36cedb",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-hashicorp-yamux-c12c38480f6c45a3",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-smithy-go-c13d919587ce2410",
+      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-prometheus-c175a40b86bb4fb6",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-prometheus-c175a40b86bb4fb6",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-c269116eb8fd8fe7",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -32125,6 +32155,11 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-ccfe3baed9e44640",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-golang.org-x-net-cd1b69fd7af555dc",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -32135,17 +32170,22 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-ce3cf8898002387a",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-getarcane.dev-cli-v3-cff7e04d40a5c7a3",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-d00beaa45f98f979",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-jackc-puddle-v2-d01623844f2a4b1d",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-d0bdb1739a9649a3",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -32255,17 +32295,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-e5934475b82dd5a3",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-e602053f3ee1983e",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-e6e9033fc82c16a7",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-e7d1312e43a6ce27",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-e75b4fa2952508a0",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -32315,11 +32350,6 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-updater-ef6dce371a0a9a5c",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
-      "relationshipType": "DEPENDENCY_OF"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-labstack-echo-v4-efd4ec09d1efc160",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
@@ -32340,12 +32370,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-f6cf765401862c23",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-munnerz-goautoneg-f7dcecebc91df5c0",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-munnerz-goautoneg-f7dcecebc91df5c0",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-smithy-go-f90b664aefe56d71",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -32370,7 +32400,12 @@
       "relationshipType": "DEPENDENCY_OF"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-builds-fcba09709b7ed35a",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-feb2635dd8696ed8",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
+      "relationshipType": "DEPENDENCY_OF"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-yuin-goldmark-v2-feddb3c6f33df221",
       "relatedSpdxElement": "SPDXRef-Package-go-module-command-line-arguments-e6f20ced4963652b",
       "relationshipType": "DEPENDENCY_OF"
     },
@@ -32387,12 +32422,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-containerd-continuity-00c6613566b1cd11",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-0217142c63100b52",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32482,13 +32511,13 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-felixge-httpsnoop-12b87f9e2a97c7b9",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-0f4e10c3b40af6a4",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-133ef91ea73cdcf6",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-felixge-httpsnoop-12b87f9e2a97c7b9",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32548,12 +32577,6 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-1af6bf76c5816d6b",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-moby-sys-sequential-1b1e606d5d1d2130",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -32602,6 +32625,12 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-1f6f5c618df5e739",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-mattn-go-isatty-1fd03ef1531dbaa2",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -32614,7 +32643,19 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-20d268495fc2854d",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-cloudflare-circl-20f152b1d0265ca2",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-20f8b9bb606e596b",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32627,6 +32668,12 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-gofrs-flock-21e51bbf9b166566",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-updater-21f5614eea4da355",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32674,6 +32721,12 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-2b9d684da2bfd1bd",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-quic-go-quic-go-2ba036b48ae381cd",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -32698,7 +32751,7 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-2ff60181670c38d0",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-301caeab9f6900b1",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32716,13 +32769,19 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-31ed467ec59a92ef",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-tonistiigi-vt100-323389c2ed4306ae",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-34eaf98166a3c3ac",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-352b03a7724559b8",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32747,12 +32806,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-go-git-go-billy-v6-36e85acc360ff4bf",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-37178916881010e3",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32836,6 +32889,12 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-3e610b237208d881",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-mellium.im-reader-3eb8d4b87de57b1d",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -32867,6 +32926,12 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-docker-secrets-engine-secrets-416f7ee5eb874b3e",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-41983739c55804f7",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -32980,12 +33045,6 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-5200f286698d8496",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-xhit-go-str2duration-v2-53d5e6d06a641d8d",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -32998,7 +33057,13 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-italypaleale-francis-548c2869fe4b6ad5",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-5483846154b38fb1",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-54ad4972f64e5c1e",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33070,12 +33135,6 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-634d08389b0ea6d3",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-deb-ca-certificates-64fd49a5d444c8ed",
       "relatedSpdxElement": "SPDXRef-File-...dpkg-status.d-ca-certificates.md5sums-3b718771edd05538",
       "relationshipType": "OTHER",
@@ -33095,6 +33154,12 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-shirou-gopsutil-v4-662d71d3b20aea47",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-669f235fb7b62b39",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33143,12 +33208,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-golang-jwt-jwt-v5-6afd064bb9fa8648",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-6ba96b5e2169a149",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33286,12 +33345,6 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-7dd5f43c6738f5ef",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-gopkg.in-ini.v1-7deb0dbb56dc91f0",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -33299,6 +33352,12 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-wneessen-go-mail-7e2eedcc91371cdf",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-7ed3403cf8773184",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33329,6 +33388,12 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-tripwire-81f1e3e1ac2cc2b8",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-italypaleale-francis-838a9d1d64c7a8ba",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33436,18 +33501,6 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-912653f2c899423d",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-91dda81c08ecfc6c",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-opencontainers-image-spec-927e4ec5565935e1",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -33473,12 +33526,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-tilt-dev-fsnotify-93fb11bf6575aaf7",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-964c1d9403967045",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33532,13 +33579,13 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-9d0d2a34bc2bf2bc",
+      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-stdout-stdoutmetric-9d5d6aa5f51af92e",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-stdout-stdoutmetric-9d5d6aa5f51af92e",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-9d6f1fd192cbd347",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33550,7 +33597,7 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-9e6814412c38ff58",
+      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-builds-9f1c7a43ce57bafb",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33569,12 +33616,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-hashicorp-go-multierror-a36dd07b1f4ef48a",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-a3b9261b63e44e80",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33604,19 +33645,7 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-ab5d048e0e64938c",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-ab94745ef273b0af",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-docker-ac4a6e7bb8cf6ef8",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-ad52ed49c4d3af96",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33659,12 +33688,6 @@
     },
     {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-remyoudompheng-bigfft-b0a45b32cd65e79d",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-b0db7cdaefcf33c5",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33718,6 +33741,12 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-b860a41212eca3d6",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-gotest.tools-v3-b9d792df257158d9",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -33736,19 +33765,25 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-bf7d3e4c4c36cedb",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-hashicorp-yamux-c12c38480f6c45a3",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-smithy-go-c13d919587ce2410",
+      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-prometheus-c175a40b86bb4fb6",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-go.opentelemetry.io-otel-exporters-prometheus-c175a40b86bb4fb6",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-c269116eb8fd8fe7",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33808,6 +33843,12 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-ccfe3baed9e44640",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-golang.org-x-net-cd1b69fd7af555dc",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -33820,19 +33861,25 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-ce3cf8898002387a",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-getarcane.dev-cli-v3-cff7e04d40a5c7a3",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-d00beaa45f98f979",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-jackc-puddle-v2-d01623844f2a4b1d",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-d0bdb1739a9649a3",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -33982,13 +34029,7 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-e5934475b82dd5a3",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-e6e9033fc82c16a7",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-e602053f3ee1983e",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -34000,7 +34041,7 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-e7d1312e43a6ce27",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-e75b4fa2952508a0",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -34066,12 +34107,6 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-updater-ef6dce371a0a9a5c",
-      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
-      "relationshipType": "OTHER",
-      "comment": "evident-by: indicates the package's existence is evident by the given file"
-    },
-    {
       "spdxElementId": "SPDXRef-Package-go-module-github.com-labstack-echo-v4-efd4ec09d1efc160",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
@@ -34096,13 +34131,13 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-f6cf765401862c23",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-munnerz-goautoneg-f7dcecebc91df5c0",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-github.com-munnerz-goautoneg-f7dcecebc91df5c0",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-smithy-go-f90b664aefe56d71",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -34132,7 +34167,13 @@
       "comment": "evident-by: indicates the package's existence is evident by the given file"
     },
     {
-      "spdxElementId": "SPDXRef-Package-go-module-kit.getarcane.app-builds-fcba09709b7ed35a",
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-feb2635dd8696ed8",
+      "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
+      "relationshipType": "OTHER",
+      "comment": "evident-by: indicates the package's existence is evident by the given file"
+    },
+    {
+      "spdxElementId": "SPDXRef-Package-go-module-github.com-yuin-goldmark-v2-feddb3c6f33df221",
       "relatedSpdxElement": "SPDXRef-File-app-arcane-8fe0be1a21a35a65",
       "relationshipType": "OTHER",
       "comment": "evident-by: indicates the package's existence is evident by the given file"
@@ -34215,97 +34256,97 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-9e6814412c38ff58",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-3e610b237208d881",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-5200f286698d8496",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-aws-protocol-eventstream-d00beaa45f98f979",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-37178916881010e3",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-config-2b9d684da2bfd1bd",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-9d0d2a34bc2bf2bc",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-credentials-1f6f5c618df5e739",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-ab94745ef273b0af",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-feature-ec2-imds-301caeab9f6900b1",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-912653f2c899423d",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-configsources-31ed467ec59a92ef",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-b0db7cdaefcf33c5",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-endpoints-v2-352b03a7724559b8",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-f6cf765401862c23",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-internal-v4a-d0bdb1739a9649a3",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-e6e9033fc82c16a7",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ecr-feb2635dd8696ed8",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-34eaf98166a3c3ac",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-accept-encoding-ad52ed49c4d3af96",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-2ff60181670c38d0",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-checksum-b860a41212eca3d6",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-0217142c63100b52",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-presigned-url-c269116eb8fd8fe7",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-ab5d048e0e64938c",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-internal-s3shared-20f8b9bb606e596b",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-e5934475b82dd5a3",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-s3-20d268495fc2854d",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-1af6bf76c5816d6b",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-signin-5483846154b38fb1",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-91dda81c08ecfc6c",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sso-9d6f1fd192cbd347",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-a3b9261b63e44e80",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-ssooidc-e602053f3ee1983e",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-e7d1312e43a6ce27",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-aws-sdk-go-v2-service-sts-669f235fb7b62b39",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-smithy-go-c13d919587ce2410",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-aws-smithy-go-f90b664aefe56d71",
       "relationshipType": "CONTAINS"
     },
     {
@@ -34335,7 +34376,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-7dd5f43c6738f5ef",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-cenkalti-backoff-v7-bf7d3e4c4c36cedb",
       "relationshipType": "CONTAINS"
     },
     {
@@ -34665,7 +34706,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-italypaleale-francis-548c2869fe4b6ad5",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-italypaleale-francis-838a9d1d64c7a8ba",
       "relationshipType": "CONTAINS"
     },
     {
@@ -34775,7 +34816,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-964c1d9403967045",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-lestrrat-go-jwx-v4-e75b4fa2952508a0",
       "relationshipType": "CONTAINS"
     },
     {
@@ -34810,7 +34851,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-6ba96b5e2169a149",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-mattn-go-runewidth-ccfe3baed9e44640",
       "relationshipType": "CONTAINS"
     },
     {
@@ -34915,7 +34956,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-133ef91ea73cdcf6",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-nicholas-fedor-shoutrrr-0f4e10c3b40af6a4",
       "relationshipType": "CONTAINS"
     },
     {
@@ -35146,6 +35187,11 @@
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
       "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-xhit-go-str2duration-v2-53d5e6d06a641d8d",
+      "relationshipType": "CONTAINS"
+    },
+    {
+      "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-github.com-yuin-goldmark-v2-feddb3c6f33df221",
       "relationshipType": "CONTAINS"
     },
     {
@@ -35440,17 +35486,17 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-builds-fcba09709b7ed35a",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-builds-9f1c7a43ce57bafb",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-docker-ac4a6e7bb8cf6ef8",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-docker-7ed3403cf8773184",
       "relationshipType": "CONTAINS"
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-634d08389b0ea6d3",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-docker-convert-41983739c55804f7",
       "relationshipType": "CONTAINS"
     },
     {
@@ -35460,7 +35506,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-ce3cf8898002387a",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-sys-cgroup-54ad4972f64e5c1e",
       "relationshipType": "CONTAINS"
     },
     {
@@ -35470,7 +35516,7 @@
     },
     {
       "spdxElementId": "SPDXRef-DocumentRoot-Directory-sbom",
-      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-updater-ef6dce371a0a9a5c",
+      "relatedSpdxElement": "SPDXRef-Package-go-module-kit.getarcane.app-updater-21f5614eea4da355",
       "relationshipType": "CONTAINS"
     },
     {
