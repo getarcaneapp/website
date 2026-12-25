@@ -16,9 +16,9 @@ const PREFIXES = [
 const INITIAL_TAB = PREFIXES[0].id;
 
 let activeTab = $state<string>(INITIAL_TAB);
-let cache = $state<Record<string, FileEntry[]>>({});
-let loading = $state<Record<string, boolean>>({});
-let errors = $state<Record<string, string>>({});
+const cache = $state<Record<string, FileEntry[]>>({});
+const loading = $state<Record<string, boolean>>({});
+const errors = $state<Record<string, string>>({});
 
 async function loadFiles(prefix: string) {
 	if (cache[prefix] !== undefined || loading[prefix]) return;

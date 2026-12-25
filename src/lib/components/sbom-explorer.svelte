@@ -39,7 +39,7 @@ function emptyArchSboms(): ArchSboms {
 	return { amd64: null, arm64: null, armv7: null, riscv64: null };
 }
 
-let sbomData = $state<SbomData>({
+const sbomData = $state<SbomData>({
 	metadata: null,
 	manager: emptyArchSboms(),
 	agent: emptyArchSboms()
