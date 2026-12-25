@@ -2,6 +2,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
 import { type Browser, type BrowserContext, chromium, type Locator, type Page } from 'playwright';
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -167,15 +168,8 @@ function stop() {
 
 type ApiOptions = { form?: FormData; token?: string };
 
-async function api(
-	method: string,
-	route: string,
-	body?: unknown,
-	{ form, token }: ApiOptions = {}
-) {
-	const headers: Record<string, string> = token
-		? { Authorization: `Bearer ${token}` }
-		: { 'X-Api-Key': apiKey };
+async function api(method: string, route: string, body?: unknown, { form, token }: ApiOptions = {}) {
+	const headers: Record<string, string> = token ? { Authorization: `Bearer ${token}` } : { 'X-Api-Key': apiKey };
 	if (!form) headers['Content-Type'] = 'application/json';
 	const payload = form ?? (body === undefined ? undefined : JSON.stringify(body));
 	const res = await fetch(`${base}/api${route}`, {
@@ -213,9 +207,7 @@ async function seed(): Promise<Seeded> {
 		const list = containers.items ?? containers.data ?? containers;
 		worker = Array.isArray(list)
 			? // biome-ignore lint/suspicious/noExplicitAny: untyped Arcane API responses
-				list.find((c: any) =>
-					(c.names ?? [c.name]).some((n: unknown) => String(n).includes('demo-worker'))
-				)
+				list.find((c: any) => (c.names ?? [c.name]).some((n: unknown) => String(n).includes('demo-worker')))
 			: undefined;
 		if (!worker) await new Promise((r) => setTimeout(r, 1000));
 	}
@@ -279,14 +271,12 @@ async function settle(page: Page) {
 	const logoState = () =>
 		page.evaluate(() =>
 			[...document.querySelectorAll('aside img, [data-sidebar] img')]
-				.map(
-					(img) => `${(img as HTMLImageElement).currentSrc}|${(img as HTMLImageElement).complete}`
-				)
+				.map((img) => `${(img as HTMLImageElement).currentSrc}|${(img as HTMLImageElement).complete}`)
 				.join(',')
 		);
 	let last = await logoState();
 	let stableSince = Date.now();
-	for (const deadline = Date.now() + 15_000; Date.now() < deadline; ) {
+	for (const deadline = Date.now() + 15_000; Date.now() < deadline;) {
 		await page.waitForTimeout(250);
 		const now = await logoState();
 		if (now !== last) {
@@ -301,10 +291,7 @@ async function settle(page: Page) {
 			() =>
 				document
 					.getAnimations()
-					.every(
-						(a) =>
-							a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity
-					),
+					.every((a) => a.playState !== 'running' || a.effect?.getComputedTiming().iterations === Infinity),
 			undefined,
 			{ timeout: 10_000 }
 		)
@@ -361,10 +348,7 @@ async function attempt(name: string, fn: () => Promise<void>, timeoutMs = stepTi
 		await Promise.race([
 			fn(),
 			new Promise<never>((_, reject) => {
-				timer = setTimeout(
-					() => reject(new Error(`timed out after ${timeoutMs / 60_000} min`)),
-					timeoutMs
-				);
+				timer = setTimeout(() => reject(new Error(`timed out after ${timeoutMs / 60_000} min`)), timeoutMs);
 			})
 		]);
 	} catch (error) {
@@ -408,12 +392,8 @@ function steps(page: Page, theme: 'light' | 'dark', { projectId, workerId }: See
 	return [
 		full('dashboard', '/dashboard'),
 		full('containers-page', '/containers'),
-		full('container-logs', `/containers/${workerId}?env=0&tab=logs`, () =>
-			page.waitForTimeout(2500)
-		),
-		full('container-shell', `/containers/${workerId}?env=0&tab=shell`, () =>
-			page.waitForTimeout(2000)
-		),
+		full('container-logs', `/containers/${workerId}?env=0&tab=logs`, () => page.waitForTimeout(2500)),
+		full('container-shell', `/containers/${workerId}?env=0&tab=shell`, () => page.waitForTimeout(2000)),
 		full('images-page', '/images'),
 		full('projects-page', '/projects'),
 		full('project-workspace', `/projects/${projectId}?env=0&tab=compose`),
@@ -442,9 +422,7 @@ function steps(page: Page, theme: 'light' | 'dark', { projectId, workerId }: See
 		full('variables-page', '/variables'),
 		full('roles-page', '/system/roles'),
 		full('webhooks-page', '/system/webhooks'),
-		dialog('environments-page', '/agents', () =>
-			page.getByRole('button', { name: 'Add Agent', exact: true }).click()
-		),
+		dialog('environments-page', '/agents', () => page.getByRole('button', { name: 'Add Agent', exact: true }).click()),
 		dialog('backup-schedule', '/system/backups', async () => {
 			await page.getByRole('button', { name: 'Create', exact: true }).first().click();
 			await page.getByRole('menuitem', { name: 'Schedule' }).click();
@@ -518,11 +496,7 @@ async function main() {
 			const p = await ctx.newPage();
 			for (const [name, run] of steps(p, theme, ids)) {
 				if (wanted(name))
-					await attempt(
-						`${name} (${theme})`,
-						run,
-						name === 'vulnerabilities' ? scanTimeoutMs : stepTimeoutMs
-					);
+					await attempt(`${name} (${theme})`, run, name === 'vulnerabilities' ? scanTimeoutMs : stepTimeoutMs);
 			}
 			await ctx.close();
 		}

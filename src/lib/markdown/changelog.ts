@@ -19,8 +19,7 @@ const REPO_URL = 'https://github.com/getarcaneapp/arcane';
 const MENTION = /\(#(\d+)\)|\(@([A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?(?:\[bot\])?)\)/g;
 const VERSION_HEADING = /^v?\d+\.\d+/i;
 
-const isChangelog = (ctx: Ctx) =>
-	ctx.fileURL?.pathname.includes('/src/content/changelog/') ?? false;
+const isChangelog = (ctx: Ctx) => ctx.fileURL?.pathname.includes('/src/content/changelog/') ?? false;
 
 const element = (tagName: string, properties: Record<string, unknown>, children: Node[]): Node => ({
 	type: 'paragraph',
@@ -78,9 +77,7 @@ const linkPlugin = {
 			} else {
 				const handle = match[2];
 				parts.push(
-					link(`https://github.com/${handle.replace(/\[bot]$/, '')}`, [
-						{ type: 'text', value: `@${handle}` }
-					])
+					link(`https://github.com/${handle.replace(/\[bot]$/, '')}`, [{ type: 'text', value: `@${handle}` }])
 				);
 			}
 			parts.push({ type: 'text', value: ')' });
@@ -102,8 +99,7 @@ const linkPlugin = {
 function releaseLink(node: Node, ctx: Ctx) {
 	if (node.type !== 'paragraph' || node.children?.length !== 1) return undefined;
 	const [child] = node.children;
-	if (child.type !== 'link' || ctx.textContent(child).trim().toLowerCase() !== 'release')
-		return undefined;
+	if (child.type !== 'link' || ctx.textContent(child).trim().toLowerCase() !== 'release') return undefined;
 	return child.url;
 }
 
@@ -142,11 +138,7 @@ const sectionPlugin = {
 		};
 
 		for (const node of children) {
-			if (
-				node.type === 'heading' &&
-				node.depth === 2 &&
-				VERSION_HEADING.test(ctx.textContent(node))
-			) {
+			if (node.type === 'heading' && node.depth === 2 && VERSION_HEADING.test(ctx.textContent(node))) {
 				flush();
 				current = { heading: node, body: [] };
 				continue;

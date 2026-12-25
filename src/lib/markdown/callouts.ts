@@ -1,4 +1,5 @@
 import { createRequire } from 'node:module';
+
 import { getIconData, iconToHTML, iconToSVG } from '@iconify/utils';
 
 type Node = {
@@ -17,10 +18,7 @@ const require = createRequire(import.meta.url);
 
 function iconify(id: string) {
 	const [prefix, name] = id.split(':');
-	const data = getIconData(
-		require(`@iconify/json/json/${prefix}.json`) as Parameters<typeof getIconData>[0],
-		name
-	);
+	const data = getIconData(require(`@iconify/json/json/${prefix}.json`) as Parameters<typeof getIconData>[0], name);
 	if (!data) throw new Error(`Unknown Iconify icon ${id}`);
 	const { attributes, body } = iconToSVG(data);
 	return iconToHTML(body, {

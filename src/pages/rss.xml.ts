@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss';
 import type { APIRoute } from 'astro';
+
 import { getPublishedPosts } from '../lib/blog';
 
 export const GET: APIRoute = async (context) => {

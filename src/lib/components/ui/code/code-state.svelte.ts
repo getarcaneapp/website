@@ -6,6 +6,7 @@ import DOMPurify from 'isomorphic-dompurify';
 import { Context } from 'runed';
 import type { HighlighterCore } from 'shiki';
 import type { ReadableBoxedValues, WritableBoxedValues } from 'svelte-toolbelt';
+
 import { highlighter } from './shiki.js';
 import type { CodeRootProps } from './types.js';
 

@@ -10,9 +10,7 @@ function setTag(
 ) {
 	const existing = head.find(
 		(h) =>
-			h.tag === tag &&
-			(tag === 'title' ||
-				(key.name ? h.attrs?.name === key.name : h.attrs?.property === key.property))
+			h.tag === tag && (tag === 'title' || (key.name ? h.attrs?.name === key.name : h.attrs?.property === key.property))
 	);
 	if (tag === 'title') {
 		if (existing) existing.content = content;
@@ -46,8 +44,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 
 	if (route.toc) route.toc.items = route.toc.items.filter((item) => item.slug !== '_top');
 
-	if (route.toc && entry.body?.includes('<Collapsible'))
-		addCollapsiblesToToc(entry.body, route.toc.items);
+	if (route.toc && entry.body?.includes('<Collapsible')) addCollapsiblesToToc(entry.body, route.toc.items);
 
 	if (route.id.startsWith('docs/')) {
 		const crumbs = [
@@ -74,11 +71,7 @@ export const onRequest = defineRouteMiddleware((context) => {
 	for (const tag of head) {
 		if (tag.tag === 'link' && tag.attrs?.rel === 'canonical' && typeof tag.attrs.href === 'string')
 			tag.attrs.href = tag.attrs.href.replace(/\.html$/, '');
-		if (
-			tag.tag === 'meta' &&
-			tag.attrs?.property === 'og:url' &&
-			typeof tag.attrs.content === 'string'
-		)
+		if (tag.tag === 'meta' && tag.attrs?.property === 'og:url' && typeof tag.attrs.content === 'string')
 			tag.attrs.content = tag.attrs.content.replace(/\.html$/, '');
 	}
 

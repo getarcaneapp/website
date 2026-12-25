@@ -102,8 +102,7 @@ export const formatPercent = (count: number, total: number): string => {
 	return value > 0 && value < 1 ? '<1%' : `${Math.round(value)}%`;
 };
 
-export const isPrerelease = (version: string): boolean =>
-	version.includes('-') || version.startsWith('next');
+export const isPrerelease = (version: string): boolean => version.includes('-') || version.startsWith('next');
 
 /** Highest stable release in the list, so the UI can tag it as the latest. */
 export const latestRelease = (versions: VersionCount[]): string | undefined =>

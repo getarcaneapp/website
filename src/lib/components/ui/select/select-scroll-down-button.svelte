@@ -1,13 +1,14 @@
 <script lang="ts">
-import { Select as SelectPrimitive } from 'bits-ui';
-import { ArrowDownIcon } from '#lib/icons/index.js';
-import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import { Select as SelectPrimitive } from 'bits-ui';
 
-let {
-	ref = $bindable(null),
-	class: className,
-	...restProps
-}: WithoutChildrenOrChild<SelectPrimitive.ScrollDownButtonProps> = $props();
+	import { ArrowDownIcon } from '#lib/icons/index.js';
+	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+
+	let {
+		ref = $bindable(null),
+		class: className,
+		...restProps
+	}: WithoutChildrenOrChild<SelectPrimitive.ScrollDownButtonProps> = $props();
 </script>
 
 <SelectPrimitive.ScrollDownButton

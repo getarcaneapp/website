@@ -26,10 +26,7 @@ type AnalyticsEvents = {
 	};
 };
 
-type Plausible = (
-	eventName: string,
-	options?: { props?: Record<string, PlausibleProperty> }
-) => void;
+type Plausible = (eventName: string, options?: { props?: Record<string, PlausibleProperty> }) => void;
 
 /** Sends a privacy-safe custom event when the Plausible tracker is available. */
 export function trackEvent<EventName extends keyof AnalyticsEvents>(

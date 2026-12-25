@@ -1,6 +1,7 @@
 ---
 import '../styles/landing.css';
 import { Code } from 'astro:components';
+
 import Announcement from '../components/Announcement.astro';
 import CommunityPreview from '../components/community/CommunityPreview.astro';
 import RedditComments from '../components/community/RedditComments.astro';
@@ -51,8 +52,7 @@ volumes:
   arcane-data:`;
 const images = Object.values(MANAGER_IMAGES);
 
-const focusRing =
-	'rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+const focusRing = 'rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
 const sectionTitle = 'text-2xl font-semibold tracking-tight text-foreground md:text-3xl';
 
 const MOBILE_BETA_URL = '/docs/settings/mobile-app';
@@ -80,35 +80,37 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 <!doctype html>
 <html lang="en" data-theme="dark">
 	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
-		<meta name="description" content={description}>
-		<link rel="canonical" href={canonical}>
-		<link rel="icon" href="/img/favicon.ico">
-		<link rel="sitemap" href="/sitemap-index.xml">
-		<meta property="og:type" content="website">
-		<meta property="og:title" content={title}>
-		<meta property="og:description" content={description}>
-		<meta property="og:url" content={canonical}>
-		<meta property="og:site_name" content="Arcane">
-		{head.map(({ tag: Tag, attrs }) => <Tag {...attrs} />)}
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+		<link rel="icon" href="/img/favicon.ico" />
+		<link rel="sitemap" href="/sitemap-index.xml" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:site_name" content="Arcane" />
+		{head.map(({ tag: Tag, attrs }) => (
+			<Tag {...attrs} />
+		))}
 		<script async src={PLAUSIBLE_SRC}></script>
 		<script is:inline set:html={PLAUSIBLE_INIT} />
 		<script is:inline>
-		(() => {
-			let stored = null;
-			try {
-				stored = localStorage.getItem('starlight-theme');
-			} catch {}
-			const theme =
-				stored === 'light' || stored === 'dark'
-					? stored
-					: matchMedia('(prefers-color-scheme: light)').matches
-						? 'light'
-						: 'dark';
-			document.documentElement.dataset.theme = theme;
-		})();
+			(() => {
+				let stored = null;
+				try {
+					stored = localStorage.getItem('starlight-theme');
+				} catch {}
+				const theme =
+					stored === 'light' || stored === 'dark'
+						? stored
+						: matchMedia('(prefers-color-scheme: light)').matches
+							? 'light'
+							: 'dark';
+				document.documentElement.dataset.theme = theme;
+			})();
 		</script>
 	</head>
 	<body class="overflow-x-clip overscroll-none">
@@ -119,10 +121,7 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 				class="pointer-events-none absolute inset-x-0 -top-16 -z-10 h-136 hero-dot-grid opacity-55"
 				aria-hidden="true"
 			></div>
-			<div
-				class="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-128 glow-top"
-				aria-hidden="true"
-			></div>
+			<div class="pointer-events-none absolute inset-x-0 -top-24 -z-10 h-128 glow-top" aria-hidden="true"></div>
 			<section
 				class="grid grid-cols-1 items-center gap-10 pt-12 pb-20 md:pt-16 lg:grid-cols-2 lg:gap-16"
 				aria-labelledby="hero-title"
@@ -152,7 +151,7 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 						class="text-3xl font-semibold tracking-tighter text-foreground sm:text-4xl lg:text-[clamp(2rem,3.2vw,3rem)]"
 					>
 						<span class="sm:whitespace-nowrap">Modern Docker management,</span>
-						<br>
+						<br />
 						<span class="text-primary">designed for everyone.</span>
 					</h1>
 
@@ -178,9 +177,7 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 							<span class="sr-only">(opens in a new tab)</span>
 						</a>
 					</div>
-					<p class="mt-5 text-sm font-medium tracking-wide text-primary">
-						Always free. Forever. Never changing.
-					</p>
+					<p class="mt-5 text-sm font-medium tracking-wide text-primary">Always free. Forever. Never changing.</p>
 				</div>
 
 				<div class="relative mx-auto w-full max-w-2xl lg:max-w-none [&_figure]:!my-0">
@@ -204,7 +201,9 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 				aria-labelledby="install-title"
 			>
 				<div>
-					<h2 id="install-title" class={sectionTitle}>Running in one file</h2>
+					<h2 id="install-title" class={sectionTitle}>
+						Running in one file
+					</h2>
 					<p class="mt-2 text-muted-foreground">
 						Arcane is a single container. It uses the Docker socket you already have.
 					</p>
@@ -244,9 +243,7 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 							class="h-px w-full bg-linear-to-r from-transparent via-primary/50 to-transparent"
 							aria-hidden="true"
 						></div>
-						<div
-							class="flex items-center gap-3 border-b border-border bg-surface-muted px-4 py-2.5"
-						>
+						<div class="flex items-center gap-3 border-b border-border bg-surface-muted px-4 py-2.5">
 							<span class="font-mono text-xs text-muted-foreground">compose.yaml</span>
 							<button
 								type="button"
@@ -273,10 +270,10 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 			</section>
 
 			<section class="border-t border-border py-16" aria-labelledby="features-title">
-				<h2 id="features-title" class={sectionTitle}>Everything you need to manage Docker</h2>
-				<ul
-					class="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3"
-				>
+				<h2 id="features-title" class={sectionTitle}>
+					Everything you need to manage Docker
+				</h2>
+				<ul class="mt-8 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
 					{features.map((feature) => (
 						<li
 							class:list={[
@@ -289,9 +286,7 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 							</span>
 							<div>
 								<h3 class="text-base font-medium text-foreground">{feature.title}</h3>
-								<p class="mt-1 text-sm leading-relaxed text-muted-foreground">
-									{feature.description}
-								</p>
+								<p class="mt-1 text-sm leading-relaxed text-muted-foreground">{feature.description}</p>
 							</div>
 						</li>
 					))}
@@ -310,55 +305,53 @@ const WIDE_FEATURES = new Set(['Containers', 'Remote hosts']);
 		<SiteScripts />
 
 		<script>
-		const preview = document.querySelector<HTMLElement>('[data-compose-preview]');
-		if (preview) {
-			const variants = [...preview.querySelectorAll<HTMLElement>('[data-compose-variant]')];
-			let index = 0;
-			let hovered = false;
-			let fadeTimer: ReturnType<typeof setTimeout> | undefined;
-			const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-			const holdMs = reduceMotion ? 5000 : 3200;
-			const fadeMs = reduceMotion ? 0 : 280;
+			const preview = document.querySelector<HTMLElement>('[data-compose-preview]');
+			if (preview) {
+				const variants = [...preview.querySelectorAll<HTMLElement>('[data-compose-variant]')];
+				let index = 0;
+				let hovered = false;
+				let fadeTimer: ReturnType<typeof setTimeout> | undefined;
+				const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+				const holdMs = reduceMotion ? 5000 : 3200;
+				const fadeMs = reduceMotion ? 0 : 280;
 
-			const show = (next: number) => {
-				variants.forEach((variant, i) => {
-					variant.hidden = i !== next;
+				const show = (next: number) => {
+					variants.forEach((variant, i) => {
+						variant.hidden = i !== next;
+					});
+					index = next;
+				};
+
+				preview.addEventListener('mouseenter', () => {
+					hovered = true;
+					if (fadeTimer) clearTimeout(fadeTimer);
+					delete preview.dataset.swapping;
 				});
-				index = next;
-			};
+				preview.addEventListener('mouseleave', () => (hovered = false));
 
-			preview.addEventListener('mouseenter', () => {
-				hovered = true;
-				if (fadeTimer) clearTimeout(fadeTimer);
-				delete preview.dataset.swapping;
-			});
-			preview.addEventListener('mouseleave', () => (hovered = false));
+				if (variants.length > 1) {
+					setInterval(() => {
+						if (hovered) return;
+						if (fadeMs === 0) return show((index + 1) % variants.length);
+						preview.dataset.swapping = '';
+						fadeTimer = setTimeout(() => {
+							if (!hovered) show((index + 1) % variants.length);
+							requestAnimationFrame(() => requestAnimationFrame(() => delete preview.dataset.swapping));
+						}, fadeMs);
+					}, holdMs);
+				}
 
-			if (variants.length > 1) {
-				setInterval(() => {
-					if (hovered) return;
-					if (fadeMs === 0) return show((index + 1) % variants.length);
-					preview.dataset.swapping = '';
-					fadeTimer = setTimeout(() => {
-						if (!hovered) show((index + 1) % variants.length);
-						requestAnimationFrame(() =>
-							requestAnimationFrame(() => delete preview.dataset.swapping)
-						);
-					}, fadeMs);
-				}, holdMs);
+				const copyButton = preview.querySelector<HTMLButtonElement>('[data-compose-copy]');
+				copyButton?.addEventListener('click', async () => {
+					await navigator.clipboard.writeText(variants[index]?.dataset.code ?? '');
+					copyButton.querySelector('[data-copy-icon]')?.classList.add('hidden');
+					copyButton.querySelector('[data-copied-icon]')?.classList.remove('hidden');
+					setTimeout(() => {
+						copyButton.querySelector('[data-copy-icon]')?.classList.remove('hidden');
+						copyButton.querySelector('[data-copied-icon]')?.classList.add('hidden');
+					}, 1500);
+				});
 			}
-
-			const copyButton = preview.querySelector<HTMLButtonElement>('[data-compose-copy]');
-			copyButton?.addEventListener('click', async () => {
-				await navigator.clipboard.writeText(variants[index]?.dataset.code ?? '');
-				copyButton.querySelector('[data-copy-icon]')?.classList.add('hidden');
-				copyButton.querySelector('[data-copied-icon]')?.classList.remove('hidden');
-				setTimeout(() => {
-					copyButton.querySelector('[data-copy-icon]')?.classList.remove('hidden');
-					copyButton.querySelector('[data-copied-icon]')?.classList.add('hidden');
-				}, 1500);
-			});
-		}
 		</script>
 	</body>
 </html>

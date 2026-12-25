@@ -43,15 +43,13 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'ndwb4ti',
 		author: 'Anarchist_Future',
-		excerpt:
-			'I just installed it on TrueNAS and an Ubuntu Server VPS. It is now my favourite Docker manager!',
+		excerpt: 'I just installed it on TrueNAS and an Ubuntu Server VPS. It is now my favourite Docker manager!',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1nfekvj/release_arcane_docker_management_v100/ndwb4ti/'
 	},
 	{
 		id: 'ox57y0n',
 		author: 'walkention',
-		excerpt:
-			"Switched to this from Portainer and it's vastly better. … Overall the UI is cleaner and easier to use.",
+		excerpt: "Switched to this from Portainer and it's vastly better. … Overall the UI is cleaner and easier to use.",
 		url: 'https://www.reddit.com/r/selfhosted/comments/1uum8fn/portainer_alternatives_what_are_you_using/ox57y0n/'
 	},
 	{
@@ -83,8 +81,7 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'p6gbeqt',
 		author: 'TJRDU',
-		excerpt:
-			"Went from Portainer to Arcane. Feels like i'm way more in control now. Also it's just so much faster.",
+		excerpt: "Went from Portainer to Arcane. Feels like i'm way more in control now. Also it's just so much faster.",
 		url: 'https://www.reddit.com/r/selfhosted/comments/1w0mnlz/what_are_you_using_to_manage_docker/p6gbeqt/'
 	},
 	{
@@ -137,15 +134,13 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'p6sqj24',
 		author: 'K-Zawis',
-		excerpt:
-			'Arcane! … I like it a lot and use it a lot more than I did portainer. Looks nicer too which is a bonus.',
+		excerpt: 'Arcane! … I like it a lot and use it a lot more than I did portainer. Looks nicer too which is a bonus.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1w1zvnz/portainer_vs_dockhand_which_one_do_you_prefer_and/p6sqj24/'
 	},
 	{
 		id: 'o48sa97',
 		author: 'Slidetest17',
-		excerpt:
-			'Arcane for me. Simple and full of features I actually need… I replaced Dockge+Diun+Cup with this one.',
+		excerpt: 'Arcane for me. Simple and full of features I actually need… I replaced Dockge+Diun+Cup with this one.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1qy1fxo/dokploy_vs_komodo_vs_arcane/o48sa97/'
 	},
 	{
@@ -179,8 +174,7 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'mqpisrr',
 		author: 'DJ_Lobster',
-		excerpt:
-			'Really digging the UI and how simple it seems without sacrificing important features.',
+		excerpt: 'Really digging the UI and how simple it seems without sacrificing important features.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1kf3mqr/release_arcane_docker_management_ui/mqpisrr/'
 	},
 	{
@@ -200,8 +194,7 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'o5bzxbl',
 		author: 'Rufgar',
-		excerpt:
-			'Transferred off of portainer a while back and over to Arcane. It is so much better. Highly recommend it',
+		excerpt: 'Transferred off of portainer a while back and over to Arcane. It is so much better. Highly recommend it',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1r48ay5/anyone_else_find_portainer_isnt_all_that_great/o5bzxbl/'
 	},
 	{
@@ -220,29 +213,25 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'o98ua3c',
 		author: 'ZeroThaHero',
-		excerpt:
-			'Arcane wins hands down for me. … Point Arcane at your "stacks" folder and the rest is gravy.',
+		excerpt: 'Arcane wins hands down for me. … Point Arcane at your "stacks" folder and the rest is gravy.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1rnimp6/dockge_alternative_based_on_docker_compose/o98ua3c/'
 	},
 	{
 		id: 'pbfo7fj',
 		author: 'planetearth80',
-		excerpt:
-			'Switched to Arcane and pretty happy with it. Only complaint is that I should have moved earlier',
+		excerpt: 'Switched to Arcane and pretty happy with it. Only complaint is that I should have moved earlier',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1wnhg3b/portainer_cuts_the_cord_between_its_free_and_paid/pbfo7fj/'
 	},
 	{
 		id: 'o6t0owv',
 		author: 'Reasonable-Papaya843',
-		excerpt:
-			'I moved my entire homeland down to a 2 servers, both run arcane. I absolutely love it.',
+		excerpt: 'I moved my entire homeland down to a 2 servers, both run arcane. I absolutely love it.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1rbhyng/dockge_alternatives/o6t0owv/'
 	},
 	{
 		id: 'mtaosrx',
 		author: 'madeWithAi',
-		excerpt:
-			"I also like Arcane, it's modern and slick and has the features I want, replaced Portainer for me",
+		excerpt: "I also like Arcane, it's modern and slick and has the features I want, replaced Portainer for me",
 		url: 'https://www.reddit.com/r/selfhosted/comments/1kq0zg6/do_you_use_a_docker_manager_like_portainer/mtaosrx/'
 	},
 	{
@@ -255,15 +244,13 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'oxa1y2s',
 		author: 'CptComputer',
-		excerpt:
-			'Another for Arcane, I used Portainer for awhile but Arcane is WAY better, and no limitations.',
+		excerpt: 'Another for Arcane, I used Portainer for awhile but Arcane is WAY better, and no limitations.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1uum8fn/portainer_alternatives_what_are_you_using/oxa1y2s/'
 	},
 	{
 		id: 'odzjx4p',
 		author: 'anturk',
-		excerpt:
-			"…recently switched to Arcane i couldn't be happier how everything looks and works great.",
+		excerpt: "…recently switched to Arcane i couldn't be happier how everything looks and works great.",
 		url: 'https://www.reddit.com/r/selfhosted/comments/1salkni/laugh_at_my_pain_and_learn_from_my_mistakes/odzjx4p/'
 	},
 	{
@@ -275,8 +262,7 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'o6slztj',
 		author: 'Renoglodon',
-		excerpt:
-			'Another vote for Arcane. Switched from Portainer a couple of months ago and absolutely loving it.',
+		excerpt: 'Another vote for Arcane. Switched from Portainer a couple of months ago and absolutely loving it.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1rbhyng/dockge_alternatives/o6slztj/'
 	},
 	{
@@ -306,8 +292,7 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'o8ovtup',
 		author: 'frazell',
-		excerpt:
-			'…in my limited testing of Arcane I like it more. All new docker loads will be in the Arcane hosts.',
+		excerpt: '…in my limited testing of Arcane I like it more. All new docker loads will be in the Arcane hosts.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1rkqtqv/do_you_use_portainer/o8ovtup/'
 	},
 	{
@@ -346,8 +331,7 @@ export const redditComments: RedditComment[] = [
 	{
 		id: 'mt35ixe',
 		author: 'CGA1',
-		excerpt:
-			'I recently switched from Portainer to Arcane which is more than enough for my modest needs.',
+		excerpt: 'I recently switched from Portainer to Arcane which is more than enough for my modest needs.',
 		url: 'https://www.reddit.com/r/selfhosted/comments/1kq0zg6/do_you_use_a_docker_manager_like_portainer/mt35ixe/'
 	},
 	{

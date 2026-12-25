@@ -1,22 +1,22 @@
 <script lang="ts">
-import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
-import { cn, type WithElementRef } from '#lib/utils.js';
+	import type { HTMLInputAttributes, HTMLInputTypeAttribute } from 'svelte/elements';
 
-type InputType = Exclude<HTMLInputTypeAttribute, 'file'>;
+	import { cn, type WithElementRef } from '#lib/utils.js';
 
-type Props = WithElementRef<
-	Omit<HTMLInputAttributes, 'type'> &
-		({ type: 'file'; files?: FileList } | { type?: InputType; files?: undefined })
->;
+	type InputType = Exclude<HTMLInputTypeAttribute, 'file'>;
 
-let {
-	ref = $bindable(null),
-	value = $bindable(),
-	type,
-	files = $bindable(),
-	class: className,
-	...restProps
-}: Props = $props();
+	type Props = WithElementRef<
+		Omit<HTMLInputAttributes, 'type'> & ({ type: 'file'; files?: FileList } | { type?: InputType; files?: undefined })
+	>;
+
+	let {
+		ref = $bindable(null),
+		value = $bindable(),
+		type,
+		files = $bindable(),
+		class: className,
+		...restProps
+	}: Props = $props();
 </script>
 
 {#if type === 'file'}
@@ -33,7 +33,7 @@ let {
 		bind:files
 		bind:value
 		{...restProps}
-	>
+	/>
 {:else}
 	<input
 		bind:this={ref}
@@ -47,5 +47,5 @@ let {
 		{type}
 		bind:value
 		{...restProps}
-	>
+	/>
 {/if}

@@ -1,49 +1,46 @@
 <script lang="ts">
-import { cn } from '#lib/utils.js';
-import { formatCount, formatDate, formatTick, niceTicks, type StatsHistoryEntry } from './stats';
+	import { cn } from '#lib/utils.js';
 
-let {
-	history,
-	label,
-	axis = false,
-	class: className
-}: {
-	history: StatsHistoryEntry[];
-	label: string;
-	/** Draws y gridlines plus the first, middle and last dates. */
-	axis?: boolean;
-	class?: string;
-} = $props();
+	import { formatCount, formatDate, formatTick, niceTicks, type StatsHistoryEntry } from './stats';
 
-const gradientId = $props.id();
+	let {
+		history,
+		label,
+		axis = false,
+		class: className
+	}: {
+		history: StatsHistoryEntry[];
+		label: string;
+		/** Draws y gridlines plus the first, middle and last dates. */
+		axis?: boolean;
+		class?: string;
+	} = $props();
 
-let active = $state<number | null>(null);
+	const gradientId = $props.id();
 
-const peak = $derived(Math.max(1, ...history.map((entry) => entry.count)));
-const ticks = $derived(axis ? niceTicks(peak) : []);
-const top = $derived(axis ? (ticks.at(-1) ?? peak) : peak * 1.08);
-const step = $derived(history.length > 1 ? 100 / (history.length - 1) : 100);
+	let active = $state<number | null>(null);
 
-const points = $derived(
-	history.map((entry, index) => ({
-		...entry,
-		x: history.length > 1 ? index * step : 50,
-		y: 100 - (entry.count / top) * 100
-	}))
-);
-const line = $derived(
-	points.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ')
-);
-const shown = $derived(active === null ? undefined : points[active]);
-const dot = $derived(shown ?? points.at(-1));
-const dateLabels = $derived(
-	history.length > 2
-		? [history[0], history[Math.floor(history.length / 2)], history[history.length - 1]]
-		: history
-);
+	const peak = $derived(Math.max(1, ...history.map((entry) => entry.count)));
+	const ticks = $derived(axis ? niceTicks(peak) : []);
+	const top = $derived(axis ? (ticks.at(-1) ?? peak) : peak * 1.08);
+	const step = $derived(history.length > 1 ? 100 / (history.length - 1) : 100);
 
-const tooltipAlign = (index: number) =>
-	index < 2 ? '' : index >= history.length - 2 ? '-translate-x-full' : '-translate-x-1/2';
+	const points = $derived(
+		history.map((entry, index) => ({
+			...entry,
+			x: history.length > 1 ? index * step : 50,
+			y: 100 - (entry.count / top) * 100
+		}))
+	);
+	const line = $derived(points.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' '));
+	const shown = $derived(active === null ? undefined : points[active]);
+	const dot = $derived(shown ?? points.at(-1));
+	const dateLabels = $derived(
+		history.length > 2 ? [history[0], history[Math.floor(history.length / 2)], history[history.length - 1]] : history
+	);
+
+	const tooltipAlign = (index: number) =>
+		index < 2 ? '' : index >= history.length - 2 ? '-translate-x-full' : '-translate-x-1/2';
 </script>
 
 <div class={cn('relative', axis ? 'h-44 ps-9 pb-6' : 'h-24 pe-3 pt-3', className)}>
@@ -53,10 +50,9 @@ const tooltipAlign = (index: number) =>
 			style:bottom={`calc(1.5rem + (100% - 1.5rem) * ${tick / top})`}
 			aria-hidden="true"
 		>
-			<span
-				class="absolute start-0 w-7 -translate-y-1/2 text-right text-[11px] text-muted-foreground tabular-nums"
-				>{formatTick(tick)}</span
-			>
+			<span class="absolute start-0 w-7 -translate-y-1/2 text-right text-[11px] text-muted-foreground tabular-nums">
+				{formatTick(tick)}
+			</span>
 			<span class="block border-t border-dashed border-border"></span>
 		</div>
 	{/each}
@@ -133,8 +129,9 @@ const tooltipAlign = (index: number) =>
 				style:left={`${shown.x}%`}
 				style:top={`${shown.y}%`}
 				aria-hidden="true"
-				>{`${formatDate(shown.date)} · ${formatCount(shown.count)}`}</span
 			>
+				{`${formatDate(shown.date)} · ${formatCount(shown.count)}`}
+			</span>
 		{/if}
 	</div>
 

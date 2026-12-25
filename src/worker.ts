@@ -17,8 +17,7 @@ type Env = {
 type Context = { waitUntil: (promise: Promise<unknown>) => void };
 
 const ALLOWED_PREFIXES = ['bin/arcane-next/', 'bin/cli-next/'];
-const DISCORD_INVITE_URL =
-	'https://discord.com/api/v10/invites/WyXYpdyV3Z?with_counts=true&with_expiration=true';
+const DISCORD_INVITE_URL = 'https://discord.com/api/v10/invites/WyXYpdyV3Z?with_counts=true&with_expiration=true';
 const DISCORD_PRESENCE_PATH = '/api/discord/presence';
 
 const DOC_REDIRECTS = new Map([
@@ -122,11 +121,7 @@ function getDiscordPresenceCount(data: unknown): number | null {
 	return data.approximate_presence_count;
 }
 
-async function getDiscordPresenceResponse(
-	request: Request,
-	url: URL,
-	ctx: Context
-): Promise<Response> {
+async function getDiscordPresenceResponse(request: Request, url: URL, ctx: Context): Promise<Response> {
 	if (request.method !== 'GET') {
 		return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET' } });
 	}
@@ -184,10 +179,7 @@ async function getR2ListResponse(url: URL, env: Env): Promise<Response> {
 
 	const listed = await env.BUCKET.list({ prefix });
 	const files = listed.objects
-		.filter(
-			(object) =>
-				!object.key.endsWith('.txt') && !object.key.endsWith('index.html') && object.size > 0
-		)
+		.filter((object) => !object.key.endsWith('.txt') && !object.key.endsWith('index.html') && object.size > 0)
 		.map((object) => ({ key: object.key, size: object.size, modified: object.uploaded }));
 
 	return Response.json({ files }, { headers: { 'Cache-Control': 'public, max-age=60' } });

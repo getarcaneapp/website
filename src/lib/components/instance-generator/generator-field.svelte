@@ -1,33 +1,28 @@
 <script lang="ts">
-import { Button } from '#lib/components/ui/button/index.js';
-import { Input } from '#lib/components/ui/input/index.js';
-import { Label } from '#lib/components/ui/label/index.js';
-import * as Select from '#lib/components/ui/select/index.js';
-import { Switch } from '#lib/components/ui/switch/index.js';
-import { RefreshIcon } from '#lib/icons/index.js';
-import type { GeneratorField } from '#lib/types/instance-generator.type.js';
-import { generateRandomKey } from '#lib/utils/instance-generator.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { Label } from '#lib/components/ui/label/index.js';
+	import * as Select from '#lib/components/ui/select/index.js';
+	import { Switch } from '#lib/components/ui/switch/index.js';
+	import { RefreshIcon } from '#lib/icons/index.js';
+	import type { GeneratorField } from '#lib/types/instance-generator.type.js';
+	import { generateRandomKey } from '#lib/utils/instance-generator.js';
 
-interface Props {
-	field: GeneratorField;
-	value: string | boolean;
-	/** Validation message from the parent, which owns validation for the whole form. */
-	error?: string;
-}
+	interface Props {
+		field: GeneratorField;
+		value: string | boolean;
+		/** Validation message from the parent, which owns validation for the whole form. */
+		error?: string;
+	}
 
-let { field, value = $bindable(), error }: Props = $props();
+	let { field, value = $bindable(), error }: Props = $props();
 
-let hintId = $derived(`${field.key}-hint`);
-let errorId = $derived(`${field.key}-error`);
-let describedBy = $derived(
-	[field.description && hintId, error && errorId].filter(Boolean).join(' ') || undefined
-);
-let selectLabel = $derived(
-	field.options?.find((option) => option.value === value)?.label ?? field.placeholder
-);
+	let hintId = $derived(`${field.key}-hint`);
+	let errorId = $derived(`${field.key}-error`);
+	let describedBy = $derived([field.description && hintId, error && errorId].filter(Boolean).join(' ') || undefined);
+	let selectLabel = $derived(field.options?.find((option) => option.value === value)?.label ?? field.placeholder);
 
-const focusRing =
-	'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
+	const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring';
 </script>
 
 {#if field.type === 'checkbox'}

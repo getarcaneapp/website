@@ -9,17 +9,8 @@ import type {
 	GeneratorValues
 } from '#lib/types/instance-generator.type.js';
 
-const MANAGER_TARGETS: DeploymentTargetId[] = [
-	'docker',
-	'podman-rootless',
-	'podman-rootful',
-	'podman-quadlet'
-];
-const PODMAN_TARGETS: DeploymentTargetId[] = [
-	'podman-rootless',
-	'podman-rootful',
-	'podman-quadlet'
-];
+const MANAGER_TARGETS: DeploymentTargetId[] = ['docker', 'podman-rootless', 'podman-rootful', 'podman-quadlet'];
+const PODMAN_TARGETS: DeploymentTargetId[] = ['podman-rootless', 'podman-rootful', 'podman-quadlet'];
 const AGENT_CONTAINER_TARGETS: DeploymentTargetId[] = ['agent-container'];
 const AGENT_TARGETS: DeploymentTargetId[] = [...AGENT_CONTAINER_TARGETS, 'agent-binary'];
 
@@ -27,9 +18,7 @@ function validatePort(value: string): string | undefined {
 	const trimmed = value.trim();
 	if (!trimmed) return undefined;
 	const port = Number(trimmed);
-	return /^\d+$/.test(trimmed) && port >= 1 && port <= 65535
-		? undefined
-		: 'Use a port between 1 and 65535.';
+	return /^\d+$/.test(trimmed) && port >= 1 && port <= 65535 ? undefined : 'Use a port between 1 and 65535.';
 }
 
 function validateId(value: string): string | undefined {
@@ -45,9 +34,7 @@ function validateUrl(value: string): string | undefined {
 }
 
 function validateIssuerUrl(value: string): string | undefined {
-	return (
-		validateUrl(value) ?? (value.trim().endsWith('/') ? 'Remove the trailing slash.' : undefined)
-	);
+	return validateUrl(value) ?? (value.trim().endsWith('/') ? 'Remove the trailing slash.' : undefined);
 }
 
 function validatePath(value: string): string | undefined {
@@ -85,9 +72,7 @@ function validateEncryptionKey(value: string): string | undefined {
 	const key = value.trim();
 	if (!key) return undefined;
 	if (key.startsWith('hex:')) {
-		return /^[\da-f]{64}$/i.test(key.slice(4).trim())
-			? undefined
-			: 'A hex: key needs exactly 64 hex characters.';
+		return /^[\da-f]{64}$/i.test(key.slice(4).trim()) ? undefined : 'A hex: key needs exactly 64 hex characters.';
 	}
 	if (key.startsWith('base64:')) {
 		return /^[A-Za-z\d+/]{43}=$/.test(key.slice(7).trim())
@@ -117,8 +102,7 @@ export const deploymentGroups: DeploymentGroup[] = [
 				id: 'podman-rootless',
 				label: 'Rootless Podman Compose',
 				description: "Run Arcane with Compose on your user's rootless Podman socket.",
-				resultDescription:
-					'Run these as the Linux user that owns the rootless Podman socket, not as root.',
+				resultDescription: 'Run these as the Linux user that owns the rootless Podman socket, not as root.',
 				docsHref: '/docs/podman/setup',
 				docsLabel: 'Podman setup guide'
 			},
@@ -133,8 +117,7 @@ export const deploymentGroups: DeploymentGroup[] = [
 			{
 				id: 'podman-quadlet',
 				label: 'Rootless Podman Quadlet',
-				description:
-					"Run Arcane as a systemd service from a Quadlet .container file on your user's Podman.",
+				description: "Run Arcane as a systemd service from a Quadlet .container file on your user's Podman.",
 				resultDescription:
 					'Run these as the Linux user that owns the rootless Podman socket, not as root. Update Arcane with Podman auto-update; its own update action is turned off in a Quadlet.',
 				docsHref: '/docs/podman/setup',
@@ -151,8 +134,7 @@ export const deploymentGroups: DeploymentGroup[] = [
 			{
 				id: 'agent-container',
 				label: 'Agent container',
-				description:
-					'Run the agent with Docker Compose. It connects out to the Manager and opens no ports.',
+				description: 'Run the agent with Docker Compose. It connects out to the Manager and opens no ports.',
 				resultDescription: 'Save the Compose file on the remote host, then start the agent.',
 				docsHref: '/docs/remote/agents',
 				docsLabel: 'Remote agents guide'
@@ -170,9 +152,7 @@ export const deploymentGroups: DeploymentGroup[] = [
 	}
 ];
 
-export const deploymentTargets: DeploymentTarget[] = deploymentGroups.flatMap(
-	(group) => group.targets
-);
+export const deploymentTargets: DeploymentTarget[] = deploymentGroups.flatMap((group) => group.targets);
 
 export function getDeploymentTarget(id: DeploymentTargetId): DeploymentTarget {
 	return deploymentTargets.find((target) => target.id === id) ?? deploymentTargets[0];
@@ -254,8 +234,7 @@ export const generatorConfig: GeneratorConfig = [
 						defaultValue: '1000',
 						placeholder: '1000',
 						includeInEnv: true,
-						visibleWhen: ({ target, config }) =>
-							!(target === 'podman-rootful' && config.systemdAccess === true),
+						visibleWhen: ({ target, config }) => !(target === 'podman-rootful' && config.systemdAccess === true),
 						validate: validateId
 					},
 					{
@@ -267,8 +246,7 @@ export const generatorConfig: GeneratorConfig = [
 						defaultValue: '1000',
 						placeholder: '1000',
 						includeInEnv: true,
-						visibleWhen: ({ target, config }) =>
-							!(target === 'podman-rootful' && config.systemdAccess === true),
+						visibleWhen: ({ target, config }) => !(target === 'podman-rootful' && config.systemdAccess === true),
 						validate: validateId
 					}
 				]
@@ -347,16 +325,14 @@ export const generatorConfig: GeneratorConfig = [
 						defaultValue: '/var/run/docker.sock',
 						placeholder: '/var/run/docker.sock',
 						targets: ['docker', ...AGENT_CONTAINER_TARGETS],
-						visibleWhen: ({ target, config }) =>
-							!(target === 'docker' && config.useSocketProxy === true),
+						visibleWhen: ({ target, config }) => !(target === 'docker' && config.useSocketProxy === true),
 						validate: validatePath
 					},
 					{
 						key: 'useSocketProxy',
 						envName: '',
 						label: 'Use a socket proxy',
-						description:
-							'Send Docker API calls through a filtering proxy instead of mounting the socket.',
+						description: 'Send Docker API calls through a filtering proxy instead of mounting the socket.',
 						type: 'checkbox',
 						defaultValue: false,
 						targets: ['docker']
@@ -426,8 +402,7 @@ export const generatorConfig: GeneratorConfig = [
 			{
 				id: 'projects',
 				title: 'Project Storage',
-				description:
-					'Optional host folder for Compose projects, mounted at the same path inside the container.',
+				description: 'Optional host folder for Compose projects, mounted at the same path inside the container.',
 				icon: 'folder',
 				fields: [
 					{
@@ -614,8 +589,7 @@ export const generatorConfig: GeneratorConfig = [
 						key: 'trustedProxies',
 						envName: 'ARCANE_TRUSTED_PROXIES',
 						label: 'Trusted proxies',
-						description:
-							'Comma-separated CIDR ranges of your proxies. Arcane trusts their forwarded headers.',
+						description: 'Comma-separated CIDR ranges of your proxies. Arcane trusts their forwarded headers.',
 						type: 'text',
 						defaultValue: '',
 						placeholder: '172.18.0.0/16',
@@ -677,8 +651,7 @@ export const generatorConfig: GeneratorConfig = [
 						key: 'encryptionKey',
 						envName: 'ARCANE_ENCRYPTION_KEY',
 						label: 'Encryption key',
-						description:
-							"Encrypts stored secrets. Save a copy: Arcane can't decrypt them without it.",
+						description: "Encrypts stored secrets. Save a copy: Arcane can't decrypt them without it.",
 						type: 'password',
 						defaultValue: '',
 						placeholder: 'Click Generate to create one',
@@ -900,9 +873,7 @@ export function getTabsForTarget(target: DeploymentTargetId): GeneratorTab[] {
 	return generatorConfig.filter(
 		(tab) =>
 			appliesTo(tab.targets, target) &&
-			tab.sections.some((section) =>
-				section.fields.some((field) => appliesTo(field.targets, target))
-			)
+			tab.sections.some((section) => section.fields.some((field) => appliesTo(field.targets, target)))
 	);
 }
 
@@ -918,9 +889,7 @@ export function isFieldVisible(field: GeneratorField, context: FieldContext): bo
 }
 
 export function getDefaultConfigValues(): GeneratorValues {
-	return Object.fromEntries(
-		getAllFields().map((field) => [field.key, field.defaultValue] as const)
-	);
+	return Object.fromEntries(getAllFields().map((field) => [field.key, field.defaultValue] as const));
 }
 
 export function getActiveFields(context: FieldContext): GeneratorField[] {

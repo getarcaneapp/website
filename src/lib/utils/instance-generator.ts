@@ -6,11 +6,8 @@ import type {
 	GeneratorField,
 	GeneratorValues
 } from '#lib/types/instance-generator.type.js';
-import {
-	buildSocketProxyService,
-	SOCKET_PROXY_NETWORK,
-	type SocketProxyProvider
-} from './socket-proxy.js';
+
+import { buildSocketProxyService, SOCKET_PROXY_NETWORK, type SocketProxyProvider } from './socket-proxy.js';
 
 type ComposeRecord = Record<string, unknown>;
 type ComposeSection = Record<string, ComposeRecord>;
@@ -82,9 +79,7 @@ export function dotenvLine(entry: string): string {
 
 /** Makes a new 32-byte hex secret. Call it from form state only, never while building output. */
 export function generateRandomKey(): string {
-	return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) =>
-		byte.toString(16).padStart(2, '0')
-	).join('');
+	return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
 
 function getString(config: GeneratorValues, key: string, fallback: string): string {
@@ -136,9 +131,7 @@ function projectsEnvironment(projectsPath: string): string[] {
 
 function tlsPaths(config: GeneratorValues): string[] {
 	if (config.enableTls !== true) return [];
-	return [getString(config, 'tlsCertFile', ''), getString(config, 'tlsKeyFile', '')].filter(
-		Boolean
-	);
+	return [getString(config, 'tlsCertFile', ''), getString(config, 'tlsKeyFile', '')].filter(Boolean);
 }
 
 function databaseSettings(config: GeneratorValues) {
@@ -174,10 +167,7 @@ function buildDockerCompose(config: GeneratorValues): ComposeDocument {
 	const dataVolume = getString(config, 'dataPath', 'arcane-data');
 	const projectsPath = getString(config, 'projectsHostPath', '');
 	const database = databaseSettings(config);
-	const dependsOn = [
-		...(useSocketProxy ? ['docker-socket-proxy'] : []),
-		...(useDatabase ? ['postgres'] : [])
-	];
+	const dependsOn = [...(useSocketProxy ? ['docker-socket-proxy'] : []), ...(useDatabase ? ['postgres'] : [])];
 
 	const arcane: ComposeRecord = {
 		image: getManagerImage(config),
@@ -185,9 +175,7 @@ function buildDockerCompose(config: GeneratorValues): ComposeDocument {
 		ports: [composeScalar(`${getString(config, 'port', '3552')}:3552`)],
 		...(selinux && !useSocketProxy ? { security_opt: ['label:disable'] } : {}),
 		volumes: [
-			...(useSocketProxy
-				? []
-				: [`${getString(config, 'dockerSocket', '/var/run/docker.sock')}:/var/run/docker.sock`]),
+			...(useSocketProxy ? [] : [`${getString(config, 'dockerSocket', '/var/run/docker.sock')}:/var/run/docker.sock`]),
 			`${dataVolume}:/app/data`,
 			...(projectsPath ? [`${projectsPath}:${projectsPath}${selinux ? ':z' : ''}`] : []),
 			...tlsPaths(config).map((path) => `${path}:${path}:ro${selinux ? ',z' : ''}`),
@@ -204,9 +192,7 @@ function buildDockerCompose(config: GeneratorValues): ComposeDocument {
 				: [])
 		].map(composeScalar),
 		// Joining arcane-internal drops Arcane off the default network, so rejoin it to reach postgres.
-		...(useSocketProxy
-			? { networks: [SOCKET_PROXY_NETWORK, ...(useDatabase ? ['default'] : [])] }
-			: {}),
+		...(useSocketProxy ? { networks: [SOCKET_PROXY_NETWORK, ...(useDatabase ? ['default'] : [])] } : {}),
 		...(dependsOn.length > 0 ? { depends_on: dependsOn } : {}),
 		...(lxc ? {} : { cgroup: 'host' }),
 		...(config.healthcheck === true ? { healthcheck: ARCANE_HEALTHCHECK } : {}),
@@ -215,9 +201,7 @@ function buildDockerCompose(config: GeneratorValues): ComposeDocument {
 
 	return {
 		services: {
-			...(useSocketProxy
-				? { 'docker-socket-proxy': buildSocketProxyService(getSocketProxyProvider(config)) }
-				: {}),
+			...(useSocketProxy ? { 'docker-socket-proxy': buildSocketProxyService(getSocketProxyProvider(config)) } : {}),
 			arcane,
 			...(useDatabase ? { postgres: buildPostgresService(config) } : {})
 		},
@@ -225,16 +209,11 @@ function buildDockerCompose(config: GeneratorValues): ComposeDocument {
 			[dataVolume]: useSocketProxy ? { name: composeScalar(dataVolume) } : {},
 			...(useDatabase ? { 'postgres-data': {} } : {})
 		},
-		networks: useSocketProxy
-			? { [SOCKET_PROXY_NETWORK]: { driver: 'bridge', name: SOCKET_PROXY_NETWORK } }
-			: {}
+		networks: useSocketProxy ? { [SOCKET_PROXY_NETWORK]: { driver: 'bridge', name: SOCKET_PROXY_NETWORK } } : {}
 	};
 }
 
-function buildPodmanCompose(
-	target: 'podman-rootless' | 'podman-rootful',
-	config: GeneratorValues
-): ComposeDocument {
+function buildPodmanCompose(target: 'podman-rootless' | 'podman-rootful', config: GeneratorValues): ComposeDocument {
 	const rootless = target === 'podman-rootless';
 	const systemdAccess = config.systemdAccess === true;
 	const uid = getString(config, 'puid', '1000');
@@ -282,9 +261,7 @@ function buildAgentCompose(config: GeneratorValues): ComposeDocument {
 		image: AGENT_IMAGE,
 		container_name: 'arcane-agent',
 		...(lxc ? { pid: 'host' } : {}),
-		environment: [...agentConnectionEnvironment(context), ...buildEnvironment(context)].map(
-			composeScalar
-		),
+		environment: [...agentConnectionEnvironment(context), ...buildEnvironment(context)].map(composeScalar),
 		volumes: [
 			`${getString(config, 'dockerSocket', '/var/run/docker.sock')}:/var/run/docker.sock`,
 			'arcane-data:/app/data',
@@ -327,12 +304,7 @@ function appendYamlValue(lines: string[], key: string, value: unknown, indent: n
 	lines.push(`${prefix}${key}: ${value}`);
 }
 
-function appendYamlSection(
-	lines: string[],
-	name: string,
-	section: ComposeSection,
-	blankAfterEntry = false
-): void {
+function appendYamlSection(lines: string[], name: string, section: ComposeSection, blankAfterEntry = false): void {
 	lines.push(`${name}:`);
 	for (const [entryName, entryConfig] of Object.entries(section)) {
 		lines.push(`  ${yamlScalar(entryName)}:`);
@@ -398,9 +370,7 @@ function buildQuadlet(config: GeneratorValues): string {
 		'Volume=%t/podman/podman.sock:/var/run/docker.sock',
 		...(systemdAccess ? ['Volume=%t/bus:%t/bus'] : []),
 		`Volume=${systemdLiteral(getString(config, 'dataPath', 'arcane-data'))}:/app/data`,
-		...(projectsPath
-			? [`Volume=${systemdLiteral(projectsPath)}:${systemdLiteral(projectsPath)}`]
-			: []),
+		...(projectsPath ? [`Volume=${systemdLiteral(projectsPath)}:${systemdLiteral(projectsPath)}`] : []),
 		...tlsPaths(config).map((path) => `Volume=${systemdLiteral(path)}:${systemdLiteral(path)}:ro`),
 		'Secret=arcane-encryption-key,type=mount,target=/run/secrets/arcane-key,mode=0444',
 		'',
@@ -465,8 +435,7 @@ function quadletFiles(config: GeneratorValues): GeneratedFile[] {
 		{
 			id: 'start',
 			title: 'Start Arcane',
-			description:
-				'Load the Quadlet, start Arcane, and turn on the Podman auto-update timer that keeps it updated.',
+			description: 'Load the Quadlet, start Arcane, and turn on the Podman auto-update timer that keeps it updated.',
 			lang: 'bash',
 			code: [
 				'systemctl --user daemon-reload',
@@ -488,11 +457,7 @@ function agentBinaryFiles(config: GeneratorValues): GeneratedFile[] {
 			description: 'Save this as .env next to the arcane-agent binary.',
 			filename: '.env',
 			lang: 'dotenv',
-			code: [
-				...agentConnectionEnvironment(context),
-				'ARCANE_ENVIRONMENT=production',
-				...buildEnvironment(context)
-			]
+			code: [...agentConnectionEnvironment(context), 'ARCANE_ENVIRONMENT=production', ...buildEnvironment(context)]
 				.map(dotenvLine)
 				.join('\n')
 		},
@@ -514,10 +479,7 @@ function startFile(command: string, title = 'Start Arcane'): GeneratedFile {
 	};
 }
 
-export function generateInstance(
-	target: DeploymentTargetId,
-	config: GeneratorValues
-): GeneratedFile[] {
+export function generateInstance(target: DeploymentTargetId, config: GeneratorValues): GeneratedFile[] {
 	switch (target) {
 		case 'docker':
 			return [composeFile(buildDockerCompose(config)), startFile('docker compose up -d')];
@@ -536,10 +498,7 @@ export function generateInstance(
 		case 'podman-quadlet':
 			return quadletFiles(config);
 		case 'agent-container':
-			return [
-				composeFile(buildAgentCompose(config)),
-				startFile('docker compose up -d', 'Start the agent')
-			];
+			return [composeFile(buildAgentCompose(config)), startFile('docker compose up -d', 'Start the agent')];
 		case 'agent-binary':
 			return agentBinaryFiles(config);
 	}

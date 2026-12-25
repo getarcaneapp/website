@@ -40,14 +40,14 @@
 
 - `pnpm dev` or `vp run dev` (Astro dev server on port 3001)
 - `pnpm build` or `vp run build`
-- `pnpm check` (`astro sync` generates types, then incremental `svelte-check` uses `tsrs` for Astro, Svelte, and TypeScript, followed by `biome check`)
+- `pnpm check` (`astro sync` generates types, then incremental `svelte-check` uses `tsrs` for Astro, Svelte, and TypeScript, followed by `vp fmt --check` and `biome lint`)
 - `pnpm lint` (`biome lint`)
-- `pnpm format` (`biome format --write`)
-- `pnpm fix` (`biome check --write`: format, lint fixes, import sorting, Tailwind class sorting)
+- `pnpm format` (`vp fmt`: formatting, import sorting, Tailwind class sorting)
+- `pnpm fix` (`biome lint --write`, then `vp fmt`)
 
 Astro owns the dev server and build, so use `vp run dev` / `vp run build`, never the built-in `vp dev` / `vp build`, which run plain Vite without Astro. Vite+ runs the commit hook (`vp staged`, configured in `vite.config.ts`).
 
-Biome formats and lints everything, including `.astro` and `.svelte` (config in `biome.json`). Its Astro/Svelte support is experimental, so expect the odd false positive in those files.
+Vite+ (`vp fmt`, Oxfmt) formats everything, including `.astro` and `.svelte` (config in the `fmt` block of `vite.config.ts`). Biome only lints (config in `biome.json`). Its Astro/Svelte support is experimental, so expect the odd lint false positive in those files.
 
 `pnpm screenshots` regenerates the docs screenshots in `src/assets/screenshots/` (light and dark pairs) from a temporary Arcane container with demo data; it needs Docker and Playwright's Chromium. `<ScreenshotFrame name="dashboard" />` picks the pair by name and fails the build when one is missing.
 

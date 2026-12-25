@@ -1,13 +1,14 @@
 <script lang="ts">
-import { Switch as SwitchPrimitive } from 'bits-ui';
-import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+	import { Switch as SwitchPrimitive } from 'bits-ui';
 
-let {
-	ref = $bindable(null),
-	checked = $bindable(false),
-	class: className,
-	...restProps
-}: WithoutChildrenOrChild<SwitchPrimitive.RootProps> = $props();
+	import { cn, type WithoutChildrenOrChild } from '#lib/utils.js';
+
+	let {
+		ref = $bindable(null),
+		checked = $bindable(false),
+		class: className,
+		...restProps
+	}: WithoutChildrenOrChild<SwitchPrimitive.RootProps> = $props();
 </script>
 
 <!-- The ::after layer widens the hit area to 44px on touch screens and 24px from sm up without changing the visual size. -->

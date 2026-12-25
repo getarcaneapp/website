@@ -1,7 +1,7 @@
 <script lang="ts">
-import type { SVGAttributes } from 'svelte/elements';
+	import type { SVGAttributes } from 'svelte/elements';
 
-let { class: className, ...restProps }: SVGAttributes<SVGElement> = $props();
+	let { class: className, ...restProps }: SVGAttributes<SVGElement> = $props();
 </script>
 
 <svg
@@ -20,18 +20,8 @@ let { class: className, ...restProps }: SVGAttributes<SVGElement> = $props();
 			pathLength="1"
 			d="M4 83 32 19Q37 6 50 6H56Q69 6 74 18L80 32Q84 40 75 40H65Q59 40 57 35L53 28 28 90Q25 97 17 97H12Q-2 97 4 83Z"
 		/>
-		<path
-			class="logo-trace"
-			style="--i: 1;"
-			pathLength="1"
-			d="M49 61Q49 55 54 53L62 50Q67 48 67 54V64L49 69Z"
-		/>
-		<path
-			class="logo-trace"
-			style="--i: 2;"
-			pathLength="1"
-			d="M72 51Q72 46 77 46H85Q90 46 90 51V58L72 63Z"
-		/>
+		<path class="logo-trace" style="--i: 1;" pathLength="1" d="M49 61Q49 55 54 53L62 50Q67 48 67 54V64L49 69Z" />
+		<path class="logo-trace" style="--i: 2;" pathLength="1" d="M72 51Q72 46 77 46H85Q90 46 90 51V58L72 63Z" />
 		<path
 			class="logo-trace"
 			style="--i: 3;"

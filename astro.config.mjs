@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
 import starlightLinksValidator from 'starlight-links-validator';
 import Icons from 'unplugin-icons/vite';
+
 import { DISCORD_URL, GITHUB_REPO, sidebar } from './src/lib/config/docs.ts';
 import { arcaneMarkdown } from './src/lib/markdown/index.ts';
 import { sharedHead } from './src/sharedHead.ts';
@@ -30,8 +31,7 @@ export default defineConfig({
 		build: {
 			rolldownOptions: {
 				onLog(level, log, handler) {
-					if (log.code === 'MODULE_LEVEL_DIRECTIVE' && log.message.includes('astro:head-inject'))
-						return;
+					if (log.code === 'MODULE_LEVEL_DIRECTIVE' && log.message.includes('astro:head-inject')) return;
 					handler(level, log);
 				}
 			}
@@ -51,16 +51,7 @@ export default defineConfig({
 			plugins: [
 				starlightLinksValidator({
 					errorOnLocalLinks: false,
-					exclude: [
-						'/',
-						'/blog',
-						'/blog/**',
-						'/changelog',
-						'/community',
-						'/generator',
-						'/sbom',
-						'/rss.xml'
-					]
+					exclude: ['/', '/blog', '/blog/**', '/changelog', '/community', '/generator', '/sbom', '/rss.xml']
 				})
 			],
 			components: {

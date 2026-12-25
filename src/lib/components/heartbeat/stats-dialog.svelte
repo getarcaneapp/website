@@ -1,100 +1,92 @@
 <script lang="ts">
-import * as Dialog from '#lib/components/ui/dialog/index.js';
-import HistoryChart from './history-chart.svelte';
-import ShareBar from './share-bar.svelte';
-import {
-	compareVersionsDesc,
-	fillHistory,
-	formatCount,
-	formatDate,
-	formatPercent,
-	isPrerelease,
-	latestRelease,
-	majorOf,
-	OTHER_SHADE,
-	type ShareSegment,
-	type StatsResponse,
-	shadeAt,
-	sortHistory,
-	type VersionCount
-} from './stats';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
 
-let { stats, versions }: { stats: StatsResponse; versions: VersionCount[] } = $props();
+	import HistoryChart from './history-chart.svelte';
+	import ShareBar from './share-bar.svelte';
+	import {
+		compareVersionsDesc,
+		fillHistory,
+		formatCount,
+		formatDate,
+		formatPercent,
+		isPrerelease,
+		latestRelease,
+		majorOf,
+		OTHER_SHADE,
+		type ShareSegment,
+		type StatsResponse,
+		shadeAt,
+		sortHistory,
+		type VersionCount
+	} from './stats';
 
-const COLLAPSED_ROWS = 12;
+	let { stats, versions }: { stats: StatsResponse; versions: VersionCount[] } = $props();
 
-type VersionSort = 'count' | 'version';
-let versionSort = $state<VersionSort>('count');
-let majorFilter = $state('all');
-let expanded = $state(false);
+	const COLLAPSED_ROWS = 12;
 
-const percent = (count: number) => formatPercent(count, stats.total);
+	type VersionSort = 'count' | 'version';
+	let versionSort = $state<VersionSort>('count');
+	let majorFilter = $state('all');
+	let expanded = $state(false);
 
-const sortedHistory = $derived(sortHistory(stats.history));
-const history = $derived(fillHistory(sortedHistory));
-const updated = $derived(sortedHistory.at(-1));
-const latest = $derived(latestRelease(versions));
+	const percent = (count: number) => formatPercent(count, stats.total);
 
-const typeSegments = $derived<(ShareSegment & { label: string; mono?: boolean })[]>(
-	Object.entries(stats.by_type ?? {})
-		.map(([type, count]) => ({ key: type, count }))
-		.sort((a, b) => (a.key === 'unknown' ? 1 : b.key === 'unknown' ? -1 : b.count - a.count))
-		.map((segment, index) => ({
-			...segment,
-			label: segment.key.charAt(0).toUpperCase() + segment.key.slice(1),
-			color: segment.key === 'unknown' ? OTHER_SHADE : shadeAt(index * 2)
-		}))
-);
+	const sortedHistory = $derived(sortHistory(stats.history));
+	const history = $derived(fillHistory(sortedHistory));
+	const updated = $derived(sortedHistory.at(-1));
+	const latest = $derived(latestRelease(versions));
 
-const majorSegments = $derived.by(() => {
-	const totals: Record<string, number> = {};
-	for (const { version, count } of versions) {
-		const major = majorOf(version);
-		totals[major] = (totals[major] ?? 0) + count;
-	}
-	return Object.entries(totals)
-		.map(([major, count]) => ({ key: major, count }))
-		.sort((a, b) => compareVersionsDesc(`${a.key}.0.0`, `${b.key}.0.0`))
-		.map((segment, index) => ({
-			...segment,
-			label: segment.key,
-			mono: segment.key !== 'Other',
-			color: segment.key === 'Other' ? OTHER_SHADE : shadeAt(index)
-		}));
-});
+	const typeSegments = $derived<(ShareSegment & { label: string; mono?: boolean })[]>(
+		Object.entries(stats.by_type ?? {})
+			.map(([type, count]) => ({ key: type, count }))
+			.sort((a, b) => (a.key === 'unknown' ? 1 : b.key === 'unknown' ? -1 : b.count - a.count))
+			.map((segment, index) => ({
+				...segment,
+				label: segment.key.charAt(0).toUpperCase() + segment.key.slice(1),
+				color: segment.key === 'unknown' ? OTHER_SHADE : shadeAt(index * 2)
+			}))
+	);
 
-const filters = $derived([
-	{ value: 'all', label: 'All' },
-	...majorSegments.filter((m) => m.key !== 'Other').map((m) => ({ value: m.key, label: m.key }))
-]);
-const SORTS: { value: VersionSort; label: string }[] = [
-	{ value: 'count', label: 'Most used' },
-	{ value: 'version', label: 'Newest' }
-];
+	const majorSegments = $derived.by(() => {
+		const totals: Record<string, number> = {};
+		for (const { version, count } of versions) {
+			const major = majorOf(version);
+			totals[major] = (totals[major] ?? 0) + count;
+		}
+		return Object.entries(totals)
+			.map(([major, count]) => ({ key: major, count }))
+			.sort((a, b) => compareVersionsDesc(`${a.key}.0.0`, `${b.key}.0.0`))
+			.map((segment, index) => ({
+				...segment,
+				label: segment.key,
+				mono: segment.key !== 'Other',
+				color: segment.key === 'Other' ? OTHER_SHADE : shadeAt(index)
+			}));
+	});
 
-const versionMax = $derived(Math.max(1, versions[0]?.count ?? 0));
-const filteredVersions = $derived.by(() => {
-	const rows =
-		majorFilter === 'all' ? versions : versions.filter((v) => majorOf(v.version) === majorFilter);
-	return versionSort === 'count'
-		? rows
-		: [...rows].sort((a, b) => compareVersionsDesc(a.version, b.version));
-});
-const visibleVersions = $derived(
-	expanded ? filteredVersions : filteredVersions.slice(0, COLLAPSED_ROWS)
-);
+	const filters = $derived([
+		{ value: 'all', label: 'All' },
+		...majorSegments.filter((m) => m.key !== 'Other').map((m) => ({ value: m.key, label: m.key }))
+	]);
+	const SORTS: { value: VersionSort; label: string }[] = [
+		{ value: 'count', label: 'Most used' },
+		{ value: 'version', label: 'Newest' }
+	];
 
-const segmentButton = (selected: boolean) => [
-	'rounded-sm px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none',
-	selected ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
-];
+	const versionMax = $derived(Math.max(1, versions[0]?.count ?? 0));
+	const filteredVersions = $derived.by(() => {
+		const rows = majorFilter === 'all' ? versions : versions.filter((v) => majorOf(v.version) === majorFilter);
+		return versionSort === 'count' ? rows : [...rows].sort((a, b) => compareVersionsDesc(a.version, b.version));
+	});
+	const visibleVersions = $derived(expanded ? filteredVersions : filteredVersions.slice(0, COLLAPSED_ROWS));
+
+	const segmentButton = (selected: boolean) => [
+		'rounded-sm px-2.5 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary motion-reduce:transition-none',
+		selected ? 'bg-muted text-foreground' : 'text-muted-foreground hover:text-foreground'
+	];
 </script>
 
-{#snippet breakdown(
-	id: string,
-	title: string,
-	segments: (ShareSegment & { label: string; mono?: boolean })[]
-)}
+{#snippet breakdown(id: string, title: string, segments: (ShareSegment & { label: string; mono?: boolean })[])}
 	<section aria-labelledby={id} class="flex flex-col gap-4">
 		<h3 {id} class="text-sm text-muted-foreground">{title}</h3>
 		<ShareBar
@@ -106,13 +98,9 @@ const segmentButton = (selected: boolean) => [
 			{#each segments as segment (segment.key)}
 				<li class="grid grid-cols-[0.625rem_minmax(0,1fr)_auto_3rem] items-center gap-2.5">
 					<span class="size-2.5 rounded-[3px]" style:background={segment.color}></span>
-					<span class={['truncate text-foreground', segment.mono && 'font-mono text-xs']}
-						>{segment.label}</span
-					>
+					<span class={['truncate text-foreground', segment.mono && 'font-mono text-xs']}>{segment.label}</span>
 					<span class="text-right text-foreground tabular-nums">{formatCount(segment.count)}</span>
-					<span class="text-right text-muted-foreground tabular-nums"
-						>{percent(segment.count)}</span
-					>
+					<span class="text-right text-muted-foreground tabular-nums">{percent(segment.count)}</span>
 				</li>
 			{/each}
 		</ul>
@@ -130,8 +118,9 @@ const segmentButton = (selected: boolean) => [
 			<a
 				href="/docs/settings/analytics"
 				class="rounded-sm text-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-				>How analytics work</a
 			>
+				How analytics work
+			</a>
 		</Dialog.Description>
 	</Dialog.Header>
 
@@ -146,11 +135,7 @@ const segmentButton = (selected: boolean) => [
 			</p>
 		</div>
 		{#if history.length}
-			<HistoryChart
-				{history}
-				axis
-				label={`Instances per day for the last ${history.length} days`}
-			/>
+			<HistoryChart {history} axis label={`Instances per day for the last ${history.length} days`} />
 		{/if}
 	</section>
 
@@ -209,27 +194,17 @@ const segmentButton = (selected: boolean) => [
 						aria-hidden="true"
 					></span>
 					<span class="relative flex min-w-0 items-center gap-2">
-						<span class="truncate font-mono text-xs text-foreground" title={version.version}
-							>{version.version}</span
-						>
+						<span class="truncate font-mono text-xs text-foreground" title={version.version}>{version.version}</span>
 						{#if version.version === latest}
-							<span
-								class="shrink-0 rounded-full bg-success/15 px-1.5 text-[11px] leading-5 font-medium text-success"
-								>latest</span
-							>
+							<span class="shrink-0 rounded-full bg-success/15 px-1.5 text-[11px] leading-5 font-medium text-success">
+								latest
+							</span>
 						{:else if isPrerelease(version.version)}
-							<span
-								class="shrink-0 rounded-full bg-muted px-1.5 text-[11px] leading-5 text-muted-foreground"
-								>pre</span
-							>
+							<span class="shrink-0 rounded-full bg-muted px-1.5 text-[11px] leading-5 text-muted-foreground">pre</span>
 						{/if}
 					</span>
-					<span class="relative text-right text-foreground tabular-nums"
-						>{formatCount(version.count)}</span
-					>
-					<span class="relative text-right text-muted-foreground tabular-nums"
-						>{percent(version.count)}</span
-					>
+					<span class="relative text-right text-foreground tabular-nums">{formatCount(version.count)}</span>
+					<span class="relative text-right text-muted-foreground tabular-nums">{percent(version.count)}</span>
 				</li>
 			{/each}
 		</ul>

@@ -14,10 +14,7 @@ const rowId = (env: string) => `setting-${env.toLowerCase()}`;
 		</thead>
 		<tbody>
 			{envSettingsOverrides.map((item) => (
-				<tr
-					id={rowId(item.env)}
-					data-search={`${item.env} ${item.settingKey} ${item.description}`.toLowerCase()}
-				>
+				<tr id={rowId(item.env)} data-search={`${item.env} ${item.settingKey} ${item.description}`.toLowerCase()}>
 					<td>
 						<a class="env-anchor" href={`#${rowId(item.env)}`}>
 							<code>{item.env}</code>

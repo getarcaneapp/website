@@ -1,4 +1,5 @@
 import type { CommunityItem } from '#lib/types/community.type.js';
+
 import virtualizationHowtoThumbnail from '../../assets/community/virtualizationhowto-docker-ui.webp';
 
 const communityItems: CommunityItem[] = [
@@ -49,13 +50,11 @@ const communityItems: CommunityItem[] = [
 	},
 	{
 		kind: 'article',
-		title:
-			'Switching from Portainer to Arcane - Why We Looked for an Alternative in Docker Management',
+		title: 'Switching from Portainer to Arcane - Why We Looked for an Alternative in Docker Management',
 		author: 'Erhan Baştürk',
 		url: 'https://erhanbasturk.com.tr/blog/en/switching-from-portainer-to-arcane-docker-management',
 		publishedAt: '2026-06-29',
-		thumbnail:
-			'https://miro.medium.com/v2/resize:fit:1400/format:webp/1*f2CZGei9wnyXzsD7Q4MJDQ.png',
+		thumbnail: 'https://miro.medium.com/v2/resize:fit:1400/format:webp/1*f2CZGei9wnyXzsD7Q4MJDQ.png',
 		featured: true
 	},
 	{

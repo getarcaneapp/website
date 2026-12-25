@@ -1,4 +1,5 @@
 import type { ComponentProps } from 'svelte';
+
 import Badge from './badge.svelte';
 
 type BadgeVariant = ComponentProps<typeof Badge>['variant'];

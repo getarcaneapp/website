@@ -1,32 +1,30 @@
 @layer base, starlight, theme, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-@import "tw-animate-css";
-@import "./starlight.css";
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import 'tw-animate-css';
+@import './starlight.css';
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @font-face {
-	font-family: "Geist";
+	font-family: 'Geist';
 	font-style: normal;
 	font-weight: 100 900;
 	font-display: swap;
-	src: url("/fonts/Geist/geist.woff2") format("woff2");
+	src: url('/fonts/Geist/geist.woff2') format('woff2');
 }
 @font-face {
-	font-family: "Geist Mono";
+	font-family: 'Geist Mono';
 	font-style: normal;
 	font-weight: 100 900;
 	font-display: swap;
-	src: url("/fonts/Geist/geist-mono.woff2") format("woff2");
+	src: url('/fonts/Geist/geist-mono.woff2') format('woff2');
 }
 
 @theme static {
-	--font-sans:
-		"Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-		sans-serif;
-	--font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+	--font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 	--font-heading: var(--font-sans);
 }
 
@@ -256,7 +254,7 @@
 }
 
 /* Crisp light neutrals with Arcane violet reserved as a sharp accent. */
-:root[data-theme="light"] {
+:root[data-theme='light'] {
 	--sl-color-white: #09090b;
 	--sl-color-gray-1: #18181b;
 	--sl-color-gray-2: #3f3f46;
@@ -336,7 +334,7 @@
 		margin: 0;
 		padding: 0;
 	}
-	:is(.arcane-ui, [data-slot]) :where(button, [role="button"]) {
+	:is(.arcane-ui, [data-slot]) :where(button, [role='button']) {
 		cursor: pointer;
 	}
 	:is(.arcane-ui, [data-slot]) :where(h1, h2, h3, h4, h5, h6, p, ul, ol, figure) {
@@ -380,26 +378,14 @@
 }
 
 @utility glow-top {
-	background-image: radial-gradient(
-		ellipse 50% 50% at 50% 0%,
-		oklch(0.65 0.24 292.717 / 0.15),
-		transparent 70%
-	);
+	background-image: radial-gradient(ellipse 50% 50% at 50% 0%, oklch(0.65 0.24 292.717 / 0.15), transparent 70%);
 	@variant light {
-		background-image: radial-gradient(
-			ellipse 50% 50% at 50% 0%,
-			oklch(0.6 0.26 292.717 / 0.2),
-			transparent 70%
-		);
+		background-image: radial-gradient(ellipse 50% 50% at 50% 0%, oklch(0.6 0.26 292.717 / 0.2), transparent 70%);
 	}
 }
 
 @utility glow-center {
-	background-image: radial-gradient(
-		ellipse 50% 50% at 50% 50%,
-		oklch(0.6 0.26 292.717 / 0.1),
-		transparent 70%
-	);
+	background-image: radial-gradient(ellipse 50% 50% at 50% 50%, oklch(0.6 0.26 292.717 / 0.1), transparent 70%);
 }
 
 @utility no-scrollbar {
@@ -435,14 +421,14 @@
 		position: relative;
 		touch-action: manipulation;
 		&::after {
-			content: "";
+			content: '';
 			position: absolute;
 			inset: calc(var(--spacing) * -2);
 		}
 	}
 }
 
-[data-slot="code"] {
+[data-slot='code'] {
 	& pre.shiki {
 		border-radius: 0.5rem;
 		font-size: 0.875rem;
@@ -491,8 +477,8 @@
 	}
 }
 
-[data-theme="dark"] .shiki,
-[data-theme="dark"] .shiki span {
+[data-theme='dark'] .shiki,
+[data-theme='dark'] .shiki span {
 	color: var(--shiki-dark) !important;
 	font-style: var(--shiki-dark-font-style) !important;
 	font-weight: var(--shiki-dark-font-weight) !important;

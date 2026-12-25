@@ -9,26 +9,10 @@
 		"includes": ["**", "!!**/dist", "!!**/.astro", "!static", "!src/content", "!pnpm-lock.yaml"]
 	},
 	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab",
-		"lineWidth": 100
-	},
-	"javascript": {
-		"formatter": {
-			"quoteStyle": "single",
-			"trailingCommas": "none"
-		}
-	},
-	"json": {
-		"formatter": {
-			"trailingCommas": "none"
-		}
+		"enabled": false
 	},
 	"html": {
-		"experimentalFullSupportEnabled": true,
-		"formatter": {
-			"enabled": true
-		}
+		"experimentalFullSupportEnabled": true
 	},
 	"tailwind": {
 		"stylesheet": "./src/styles/global.css",
@@ -38,13 +22,7 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"preset": "recommended",
-			"nursery": {
-				"useTailwindSortedClasses": {
-					"level": "error",
-					"fix": "safe"
-				}
-			}
+			"preset": "recommended"
 		}
 	},
 	"overrides": [
@@ -73,11 +51,6 @@
 		}
 	],
 	"assist": {
-		"enabled": true,
-		"actions": {
-			"source": {
-				"organizeImports": "on"
-			}
-		}
+		"enabled": false
 	}
 }

@@ -11,11 +11,9 @@ export const DEMO_URL = 'https://demo.getarcane.app';
 
 type SidebarLink = string | { slug: string; label: string };
 type SidebarGroup = { label: string; collapsed?: boolean; items: SidebarItem[] };
-type SidebarItem =
-	SidebarLink | SidebarGroup | { label: string; link: string; attrs?: Record<string, string> };
+type SidebarItem = SidebarLink | SidebarGroup | { label: string; link: string; attrs?: Record<string, string> };
 
-const doc = (path: string, label?: string): SidebarLink =>
-	label ? { slug: `docs/${path}`, label } : `docs/${path}`;
+const doc = (path: string, label?: string): SidebarLink => (label ? { slug: `docs/${path}`, label } : `docs/${path}`);
 
 const parent = (label: string, path: string, children: SidebarLink[]): SidebarGroup => ({
 	label,
@@ -121,11 +119,7 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 	},
 	{
 		label: 'Reverse Proxy & Networking',
-		items: [
-			doc('networking/reverse-proxy'),
-			doc('networking/tls'),
-			doc('networking/outbound-proxy')
-		]
+		items: [doc('networking/reverse-proxy'), doc('networking/tls'), doc('networking/outbound-proxy')]
 	},
 	{
 		label: 'Security',
@@ -144,10 +138,7 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 			doc('reference/compose-labels'),
 			doc('reference/api'),
 			doc('reference/permissions'),
-			parent('CLI', 'reference/cli/install', [
-				doc('reference/cli/config'),
-				doc('reference/cli/commands')
-			])
+			parent('CLI', 'reference/cli/install', [doc('reference/cli/config'), doc('reference/cli/commands')])
 		]
 	},
 	{

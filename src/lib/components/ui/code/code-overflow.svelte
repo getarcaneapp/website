@@ -3,25 +3,22 @@
 -->
 
 <script lang="ts">
-import { box } from 'svelte-toolbelt';
-import Button from '#lib/components/ui/button/button.svelte';
-import { cn } from '#lib/utils.js';
-import { useCodeOverflow } from './code-state.svelte.js';
-import type { CodeOverflowProps } from './types.js';
+	import { box } from 'svelte-toolbelt';
 
-let {
-	collapsed = $bindable(true),
-	class: className,
-	children,
-	...props
-}: CodeOverflowProps = $props();
+	import Button from '#lib/components/ui/button/button.svelte';
+	import { cn } from '#lib/utils.js';
 
-const state = useCodeOverflow({
-	collapsed: box.with(
-		() => collapsed,
-		(v) => (collapsed = v)
-	)
-});
+	import { useCodeOverflow } from './code-state.svelte.js';
+	import type { CodeOverflowProps } from './types.js';
+
+	let { collapsed = $bindable(true), class: className, children, ...props }: CodeOverflowProps = $props();
+
+	const state = useCodeOverflow({
+		collapsed: box.with(
+			() => collapsed,
+			(v) => (collapsed = v)
+		)
+	});
 </script>
 
 <div
@@ -32,9 +29,7 @@ const state = useCodeOverflow({
 >
 	{@render children?.()}
 	{#if collapsed}
-		<div
-			class="absolute bottom-0 left-0 z-10 h-full w-full bg-gradient-to-t from-background to-transparent"
-		></div>
+		<div class="absolute bottom-0 left-0 z-10 h-full w-full bg-gradient-to-t from-background to-transparent"></div>
 	{/if}
 	{#if collapsed}
 		<Button

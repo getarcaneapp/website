@@ -6,15 +6,10 @@ import CommunityGrid from './CommunityGrid.astro';
 
 {featuredCommunityItems.length > 0 && (
 	<section class="border-t border-border py-16" aria-labelledby="community-preview-title">
-		<h2
-			id="community-preview-title"
-			class="text-2xl font-semibold tracking-tight text-foreground md:text-3xl"
-		>
+		<h2 id="community-preview-title" class="text-2xl font-semibold tracking-tight text-foreground md:text-3xl">
 			Made by the community
 		</h2>
-		<p class="mt-2 text-muted-foreground">
-			Tutorials, reviews, and write-ups from people using Arcane.
-		</p>
+		<p class="mt-2 text-muted-foreground">Tutorials, reviews, and write-ups from people using Arcane.</p>
 		<div class="mt-8">
 			<CommunityGrid items={featuredCommunityItems} />
 		</div>

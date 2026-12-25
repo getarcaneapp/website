@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+
 import { PlayIcon } from '../../lib/icons/index';
 
 interface Props {
@@ -28,18 +29,14 @@ const poster = thumbnail ?? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
 			class="h-full w-full object-cover"
 			loading="lazy"
 		/>
-		<span
-			class="absolute inset-0 m-auto flex size-11 items-center justify-center rounded-full bg-black/70 transition-colors group-hover/play:bg-black/85 motion-reduce:transition-none"
-		>
+		<span class="absolute inset-0 m-auto flex size-11 items-center justify-center rounded-full bg-black/70 transition-colors group-hover/play:bg-black/85 motion-reduce:transition-none">
 			<PlayIcon class="size-5 translate-x-0.5 text-white" />
 		</span>
 	</button>
 </div>
 
 <script>
-document
-	.querySelectorAll<HTMLButtonElement>('[data-video-embed] button[data-video-id]')
-	.forEach((button) => {
+	document.querySelectorAll<HTMLButtonElement>('[data-video-embed] button[data-video-id]').forEach((button) => {
 		button.addEventListener('click', () => {
 			const iframe = document.createElement('iframe');
 			iframe.className = 'absolute inset-0 h-full w-full';

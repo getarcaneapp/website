@@ -8,15 +8,15 @@
 		"#components/*": "./src/components/*"
 	},
 	"scripts": {
-		"preinstall": "npx only-allow pnpm",
-		"dev": "astro dev --port 3001",
 		"build": "astro build",
-		"preview": "astro preview",
-		"prepare": "vp config",
-		"check": "astro sync && svelte-check --tsgo --incremental --tsconfig ./tsconfig.json && biome check",
-		"format": "biome format --write",
+		"check": "astro sync && svelte-check --tsgo --incremental --tsconfig ./tsconfig.json && vp fmt --check && biome lint",
+		"dev": "astro dev --port 3001",
+		"fix": "biome lint --write && vp fmt",
+		"format": "vp fmt",
 		"lint": "biome lint",
-		"fix": "biome check --write",
+		"preinstall": "npx only-allow pnpm",
+		"prepare": "vp config",
+		"preview": "astro preview",
 		"screenshots": "node scripts/screenshots.ts"
 	},
 	"dependencies": {

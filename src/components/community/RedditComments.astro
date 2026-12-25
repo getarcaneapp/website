@@ -60,23 +60,19 @@ const SECONDS_PER_CARD = 4;
 </section>
 
 <script>
-document.querySelectorAll<HTMLElement>('[data-reddit-marquee]').forEach((marquee) => {
-	const lists = [...marquee.querySelectorAll<HTMLElement>('[data-reddit-list]')];
-	const ids = [...(lists[0]?.children ?? [])].map(
-		(li) => (li as HTMLElement).dataset.commentId ?? ''
-	);
-	for (let i = ids.length - 1; i > 0; i--) {
-		const j = Math.floor(Math.random() * (i + 1));
-		[ids[i], ids[j]] = [ids[j], ids[i]];
-	}
-	for (const list of lists) {
-		const byId = new Map(
-			[...list.children].map((li) => [(li as HTMLElement).dataset.commentId ?? '', li])
-		);
-		for (const id of ids) {
-			const li = byId.get(id);
-			if (li) list.append(li);
+	document.querySelectorAll<HTMLElement>('[data-reddit-marquee]').forEach((marquee) => {
+		const lists = [...marquee.querySelectorAll<HTMLElement>('[data-reddit-list]')];
+		const ids = [...(lists[0]?.children ?? [])].map((li) => (li as HTMLElement).dataset.commentId ?? '');
+		for (let i = ids.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1));
+			[ids[i], ids[j]] = [ids[j], ids[i]];
 		}
-	}
-});
+		for (const list of lists) {
+			const byId = new Map([...list.children].map((li) => [(li as HTMLElement).dataset.commentId ?? '', li]));
+			for (const id of ids) {
+				const li = byId.get(id);
+				if (li) list.append(li);
+			}
+		}
+	});
 </script>

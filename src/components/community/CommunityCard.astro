@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+
 import { NewsIcon } from '../../lib/icons/index';
 import type { CommunityItem } from '../../lib/types/community.type';
 import VideoEmbed from './VideoEmbed.astro';
@@ -65,13 +66,14 @@ const meta = [
 				rel="noopener noreferrer"
 				class="rounded-sm underline-offset-4 hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 			>
-				{item.title}<span class="sr-only"> (opens in a new tab)</span>
+				{item.title}
+				<span class="sr-only"> (opens in a new tab)</span>
 			</a>
 		</h3>
 		<p class="text-sm text-muted-foreground">
-			{meta.join(' · ')}{' · '}<time datetime={item.publishedAt}
-				>{formatDate(item.publishedAt)}</time
-			>
+			{meta.join(' · ')}
+			{' · '}
+			<time datetime={item.publishedAt}>{formatDate(item.publishedAt)}</time>
 		</p>
 		{item.description && <p class="text-sm text-muted-foreground">{item.description}</p>}
 	</div>

@@ -31,17 +31,17 @@ const featured = await getFeaturedPost();
 )}
 
 <script is:inline>
-(() => {
-	document.querySelectorAll('[data-announcement]').forEach((el) => {
-		const key = `arcane:dismissed-announcement:${el.dataset.announcement}`;
-		if (localStorage.getItem(key) === '1') {
-			el.remove();
-			return;
-		}
-		el.querySelector('[data-announcement-dismiss]')?.addEventListener('click', () => {
-			localStorage.setItem(key, '1');
-			el.remove();
+	(() => {
+		document.querySelectorAll('[data-announcement]').forEach((el) => {
+			const key = `arcane:dismissed-announcement:${el.dataset.announcement}`;
+			if (localStorage.getItem(key) === '1') {
+				el.remove();
+				return;
+			}
+			el.querySelector('[data-announcement-dismiss]')?.addEventListener('click', () => {
+				localStorage.setItem(key, '1');
+				el.remove();
+			});
 		});
-	});
-})();
+	})();
 </script>

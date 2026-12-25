@@ -33,31 +33,31 @@ const { showVersion = true, class: className } = Astro.props;
 </a>
 
 <script>
-import { GITHUB_REPO } from '../lib/config/docs';
+	import { GITHUB_REPO } from '../lib/config/docs';
 
-const fill = (selector: string, text: string) => {
-	document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
-		el.textContent = text;
-		el.hidden = false;
-	});
-};
+	const fill = (selector: string, text: string) => {
+		document.querySelectorAll<HTMLElement>(selector).forEach((el) => {
+			el.textContent = text;
+			el.hidden = false;
+		});
+	};
 
-fetch(`https://ungh.cc/repos/${GITHUB_REPO}`)
-	.then((res) => res.json())
-	.then((data: { repo?: { stars?: number } }) => {
-		const stars = data.repo?.stars;
-		if (typeof stars !== 'number') return;
-		fill('[data-github-stars]', stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars));
-	})
-	.catch(() => {});
-
-if (document.querySelector('[data-github-version]')) {
-	fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/refs/heads/main/.arcane.json`)
+	fetch(`https://ungh.cc/repos/${GITHUB_REPO}`)
 		.then((res) => res.json())
-		.then((data: { version?: string }) => {
-			if (typeof data.version !== 'string') return;
-			fill('[data-github-version]', `v${data.version.replace(/^v/, '')}`);
+		.then((data: { repo?: { stars?: number } }) => {
+			const stars = data.repo?.stars;
+			if (typeof stars !== 'number') return;
+			fill('[data-github-stars]', stars >= 1000 ? `${(stars / 1000).toFixed(1)}k` : String(stars));
 		})
 		.catch(() => {});
-}
+
+	if (document.querySelector('[data-github-version]')) {
+		fetch(`https://raw.githubusercontent.com/${GITHUB_REPO}/refs/heads/main/.arcane.json`)
+			.then((res) => res.json())
+			.then((data: { version?: string }) => {
+				if (typeof data.version !== 'string') return;
+				fill('[data-github-version]', `v${data.version.replace(/^v/, '')}`);
+			})
+			.catch(() => {});
+	}
 </script>

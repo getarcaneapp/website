@@ -1,160 +1,156 @@
 <script lang="ts">
-import { Badge } from '#lib/components/ui/badge/index.js';
-import { Button } from '#lib/components/ui/button/index.js';
-import * as Table from '#lib/components/ui/table/index.js';
-import * as Tabs from '#lib/components/ui/tabs/index.js';
-import { AlertTriangleIcon, BoxIcon, CpuIcon, DownloadIcon } from '#lib/icons/index.js';
-import type { SbomMetadata, SpdxDocument } from '#lib/types/sbom.type.js';
-import { extractDisplayPackages } from '#lib/types/sbom.type.js';
+	import { Badge } from '#lib/components/ui/badge/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import * as Table from '#lib/components/ui/table/index.js';
+	import * as Tabs from '#lib/components/ui/tabs/index.js';
+	import { AlertTriangleIcon, BoxIcon, CpuIcon, DownloadIcon } from '#lib/icons/index.js';
+	import type { SbomMetadata, SpdxDocument } from '#lib/types/sbom.type.js';
+	import { extractDisplayPackages } from '#lib/types/sbom.type.js';
 
-let _props: Astro.ClientDirectives = $props();
+	let _props: Astro.ClientDirectives = $props();
 
-const archFiles = {
-	amd64: 'linux_amd64.spdx.json',
-	arm64: 'linux_arm64.spdx.json',
-	armv7: 'linux_armv7.spdx.json',
-	riscv64: 'linux_riscv64.spdx.json'
-} as const;
+	const archFiles = {
+		amd64: 'linux_amd64.spdx.json',
+		arm64: 'linux_arm64.spdx.json',
+		armv7: 'linux_armv7.spdx.json',
+		riscv64: 'linux_riscv64.spdx.json'
+	} as const;
 
-const archLabels = {
-	amd64: 'linux/amd64',
-	arm64: 'linux/arm64',
-	armv7: 'linux/arm/v7',
-	riscv64: 'linux/riscv64'
-} as const;
+	const archLabels = {
+		amd64: 'linux/amd64',
+		arm64: 'linux/arm64',
+		armv7: 'linux/arm/v7',
+		riscv64: 'linux/riscv64'
+	} as const;
 
-type Arch = keyof typeof archFiles;
+	type Arch = keyof typeof archFiles;
 
-const arches = Object.keys(archFiles) as Arch[];
+	const arches = Object.keys(archFiles) as Arch[];
 
-type ArchSboms = Record<Arch, SpdxDocument | null>;
+	type ArchSboms = Record<Arch, SpdxDocument | null>;
 
-interface SbomData {
-	metadata: SbomMetadata | null;
-	manager: ArchSboms;
-	agent: ArchSboms;
-}
+	interface SbomData {
+		metadata: SbomMetadata | null;
+		manager: ArchSboms;
+		agent: ArchSboms;
+	}
 
-function emptyArchSboms(): ArchSboms {
-	return { amd64: null, arm64: null, armv7: null, riscv64: null };
-}
+	function emptyArchSboms(): ArchSboms {
+		return { amd64: null, arm64: null, armv7: null, riscv64: null };
+	}
 
-const sbomData = $state<SbomData>({
-	metadata: null,
-	manager: emptyArchSboms(),
-	agent: emptyArchSboms()
-});
+	const sbomData = $state<SbomData>({
+		metadata: null,
+		manager: emptyArchSboms(),
+		agent: emptyArchSboms()
+	});
 
-let loading = $state(true);
-let error = $state<string | null>(null);
+	let loading = $state(true);
+	let error = $state<string | null>(null);
 
-let selectedImage = $state<'manager' | 'agent'>('manager');
-let selectedArch = $state<Arch>('amd64');
-let packageFilter = $state<'all' | 'go-module' | 'deb'>('all');
-let searchQuery = $state('');
+	let selectedImage = $state<'manager' | 'agent'>('manager');
+	let selectedArch = $state<Arch>('amd64');
+	let packageFilter = $state<'all' | 'go-module' | 'deb'>('all');
+	let searchQuery = $state('');
 
-const currentSbom = $derived(sbomData[selectedImage][selectedArch]);
-const packages = $derived(currentSbom ? extractDisplayPackages(currentSbom) : []);
+	const currentSbom = $derived(sbomData[selectedImage][selectedArch]);
+	const packages = $derived(currentSbom ? extractDisplayPackages(currentSbom) : []);
 
-const filteredPackages = $derived(
-	packages.filter((pkg) => {
-		const matchesFilter = packageFilter === 'all' || pkg.type === packageFilter;
-		const matchesSearch =
-			searchQuery === '' ||
-			pkg.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-			pkg.version.toLowerCase().includes(searchQuery.toLowerCase());
-		return matchesFilter && matchesSearch;
-	})
-);
+	const filteredPackages = $derived(
+		packages.filter((pkg) => {
+			const matchesFilter = packageFilter === 'all' || pkg.type === packageFilter;
+			const matchesSearch =
+				searchQuery === '' ||
+				pkg.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+				pkg.version.toLowerCase().includes(searchQuery.toLowerCase());
+			return matchesFilter && matchesSearch;
+		})
+	);
 
-const packageCounts = $derived({
-	total: packages.length,
-	goModules: packages.filter((p) => p.type === 'go-module').length,
-	debPackages: packages.filter((p) => p.type === 'deb').length
-});
+	const packageCounts = $derived({
+		total: packages.length,
+		goModules: packages.filter((p) => p.type === 'go-module').length,
+		debPackages: packages.filter((p) => p.type === 'deb').length
+	});
 
-async function loadSbomData() {
-	loading = true;
-	error = null;
+	async function loadSbomData() {
+		loading = true;
+		error = null;
 
-	try {
-		// Load metadata first
-		const metaRes = await fetch('/sbom/metadata.json');
-		if (!metaRes.ok) {
-			throw new Error('SBOM data not available. Please check back later.');
+		try {
+			// Load metadata first
+			const metaRes = await fetch('/sbom/metadata.json');
+			if (!metaRes.ok) {
+				throw new Error('SBOM data not available. Please check back later.');
+			}
+			sbomData.metadata = await metaRes.json();
+
+			// Load all SBOM files in parallel
+			await Promise.all(
+				(['manager', 'agent'] as const).flatMap((image) =>
+					arches.map(async (arch) => {
+						const res = await fetch(`/sbom/${image}/${archFiles[arch]}`);
+						sbomData[image][arch] = res.ok ? await res.json() : null;
+					})
+				)
+			);
+		} catch (e) {
+			error = e instanceof Error ? e.message : 'Failed to load SBOM data';
+		} finally {
+			loading = false;
 		}
-		sbomData.metadata = await metaRes.json();
-
-		// Load all SBOM files in parallel
-		await Promise.all(
-			(['manager', 'agent'] as const).flatMap((image) =>
-				arches.map(async (arch) => {
-					const res = await fetch(`/sbom/${image}/${archFiles[arch]}`);
-					sbomData[image][arch] = res.ok ? await res.json() : null;
-				})
-			)
-		);
-	} catch (e) {
-		error = e instanceof Error ? e.message : 'Failed to load SBOM data';
-	} finally {
-		loading = false;
 	}
-}
 
-$effect(() => {
-	loadSbomData();
-});
+	$effect(() => {
+		loadSbomData();
+	});
 
-function formatLicense(license: string): string {
-	if (license === 'NOASSERTION' || !license) return '—';
-	// Truncate long license strings
-	if (license.length > 50) {
-		return `${license.slice(0, 47)}...`;
+	function formatLicense(license: string): string {
+		if (license === 'NOASSERTION' || !license) return '—';
+		// Truncate long license strings
+		if (license.length > 50) {
+			return `${license.slice(0, 47)}...`;
+		}
+		return license;
 	}
-	return license;
-}
 
-function getTypeColor(type: string): 'default' | 'secondary' | 'outline' {
-	switch (type) {
-		case 'go-module':
-			return 'default';
-		case 'deb':
-			return 'secondary';
-		default:
-			return 'outline';
+	function getTypeColor(type: string): 'default' | 'secondary' | 'outline' {
+		switch (type) {
+			case 'go-module':
+				return 'default';
+			case 'deb':
+				return 'secondary';
+			default:
+				return 'outline';
+		}
 	}
-}
 
-function downloadSbom() {
-	if (!currentSbom) return;
-	const filename = `arcane-${selectedImage}-${selectedArch}.spdx.json`;
-	const blob = new Blob([JSON.stringify(currentSbom, null, 2)], { type: 'application/json' });
-	const url = URL.createObjectURL(blob);
-	const a = document.createElement('a');
-	a.href = url;
-	a.download = filename;
-	a.click();
-	URL.revokeObjectURL(url);
-}
+	function downloadSbom() {
+		if (!currentSbom) return;
+		const filename = `arcane-${selectedImage}-${selectedArch}.spdx.json`;
+		const blob = new Blob([JSON.stringify(currentSbom, null, 2)], { type: 'application/json' });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = filename;
+		a.click();
+		URL.revokeObjectURL(url);
+	}
 </script>
 
 <div class="arcane-ui flex w-full flex-col gap-8">
 	{#if loading}
 		<div class="flex flex-col items-center justify-center gap-4 py-16">
-			<div
-				class="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent"
-			></div>
+			<div class="size-8 animate-spin rounded-full border-2 border-primary border-t-transparent"></div>
 			<p class="text-muted-foreground">Loading SBOM data...</p>
 		</div>
 	{:else if error}
-		<div
-			class="flex flex-col items-center gap-4 rounded-xl border border-destructive/20 bg-destructive/10 p-8"
-		>
+		<div class="flex flex-col items-center gap-4 rounded-xl border border-destructive/20 bg-destructive/10 p-8">
 			<AlertTriangleIcon class="size-12 text-destructive" />
 			<p class="text-center text-destructive">{error}</p>
 			<p class="text-center text-sm text-muted-foreground">
-				SBOM data is generated from the latest release. If this is a new deployment, it may take a
-				few minutes for the data to be available.
+				SBOM data is generated from the latest release. If this is a new deployment, it may take a few minutes for the
+				data to be available.
 			</p>
 		</div>
 	{:else}
@@ -176,9 +172,7 @@ function downloadSbom() {
 							})}
 						</span>
 					</div>
-					<p class="text-sm text-muted-foreground">
-						Export the raw SPDX 2.3 JSON if you need to automate audits.
-					</p>
+					<p class="text-sm text-muted-foreground">Export the raw SPDX 2.3 JSON if you need to automate audits.</p>
 				</div>
 				<Button variant="outline" size="sm" onclick={downloadSbom} disabled={!currentSbom}>
 					<DownloadIcon class="mr-2 size-4" />
@@ -239,7 +233,7 @@ function downloadSbom() {
 					placeholder="Search packages..."
 					bind:value={searchQuery}
 					class="h-9.5 rounded-md border border-border bg-background px-3.5 text-sm text-foreground focus-visible:border-primary focus-visible:ring-3 focus-visible:ring-primary/20 focus-visible:outline-none"
-				>
+				/>
 			</label>
 			<div class="grid gap-2">
 				<p class="text-xs font-medium text-muted-foreground">Package type</p>
@@ -296,8 +290,8 @@ function downloadSbom() {
 
 		<div class="text-center text-sm text-muted-foreground">
 			<p>
-				SBOMs are generated during the container image build and extracted from the attestations
-				attached to the published images, so they reflect exactly what ships.
+				SBOMs are generated during the container image build and extracted from the attestations attached to the
+				published images, so they reflect exactly what ships.
 			</p>
 			<p>Format: SPDX 2.3 JSON</p>
 		</div>

@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+
 import { docSections, sectionSlugs } from '../../lib/config/docs';
 import {
 	ArrowRightIcon,
@@ -47,8 +48,7 @@ const SECTION_META = {
 	},
 	'Reverse Proxy & Networking': {
 		icon: NetworksIcon,
-		description:
-			'Put Arcane behind Nginx, Apache, or Traefik, enable TLS, or use an outbound proxy.'
+		description: 'Put Arcane behind Nginx, Apache, or Traefik, enable TLS, or use an outbound proxy.'
 	},
 	Security: {
 		icon: ShieldCheckIcon,
@@ -67,8 +67,7 @@ const SECTION_META = {
 const cards = await Promise.all(
 	docSections
 		.filter(
-			(section): section is typeof section & { label: keyof typeof SECTION_META } =>
-				section.label in SECTION_META
+			(section): section is typeof section & { label: keyof typeof SECTION_META } => section.label in SECTION_META
 		)
 		.map(async (section) => {
 			const slugs = sectionSlugs(section.items);
