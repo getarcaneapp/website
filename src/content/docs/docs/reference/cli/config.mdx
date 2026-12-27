@@ -27,15 +27,41 @@ Use this to sign in through your identity provider in a browser. Your server nee
 arcane-cli auth login
 ```
 
-The session is saved to `~/.arcanecli/auth.json`, not the config file (see [Auth file](#auth-file)). Device-code login can't complete an MFA challenge, so with passkey MFA on, use an API key. See [Passkeys & MFA](/docs/access/passkeys).
+The browser sign-in can't complete an MFA challenge. With MFA on, sign in with your password or use an API key.
+
+### With a password
+
+```bash
+arcane-cli auth login --username alex
+```
+
+The CLI asks for your password. With [MFA](/docs/access/passkeys) on, it also asks for one of your recovery codes, because passkeys need a browser. Each code works once.
 
 ### With an API key
 
 Use this for CI/CD, automation, or accounts with MFA.
 
 ```bash
-arcane-cli config set api-key arc_xxxxxxx
+arcane-cli config set api-key -
 ```
+
+With `-`, you type the key at a hidden prompt or pipe it in. An API key can't change MFA, passkeys, or personal API keys. Those need a signed-in user.
+
+Check that the server accepts your credentials:
+
+```bash
+arcane-cli config test
+```
+
+### Sign out
+
+```bash
+arcane-cli auth logout
+```
+
+This ends your session on this computer. An API key in your config stays and keeps working. Remove it with `arcane-cli config set api-key ""`.
+
+`arcane-cli auth logout --others` keeps you signed in here and signs out every other browser, phone, and CLI. API keys keep working.
 
 ## Change list limits
 
@@ -51,16 +77,24 @@ arcane-cli config set pagination.resources.containers.limit 50 pagination.resour
 
 You can also edit `pagination` in the config file (see the example below). Resource names are `containers`, `images`, `volumes`, `networks`, `projects`, `agents`, `registries`, `templates`, `repos`, `gitops-syncs`, `users`, `roles`, `events`, and `apikeys`.
 
-For `doctor`, shell completion, and other commands, see [CLI Commands](/docs/reference/cli/commands).
+## Set up shell completion
+
+Print the script for `bash`, `zsh`, `fish`, or `powershell`. For example, load it in your current zsh session:
+
+```bash
+source <(arcane-cli completion zsh)
+```
 
 ## Work across agents
 
-Commands cover every enabled agent your server shows you, including local Docker. Pass `--agent <id>` to limit a read to one agent or choose where a create goes:
+Commands cover every enabled agent your server shows you, including local Docker. Pass `--agent` with a name or ID to limit a read to one agent or choose where a create goes:
 
 ```bash
 arcane-cli containers list
-arcane-cli --agent 2 containers list
+arcane-cli containers list --agent production
 ```
+
+If two agents share a name, use the ID from `arcane-cli agents list`. Agents that have never connected are skipped.
 
 Authentication, config, agents, registries, repositories, templates, variables, and system backups aren't tied to an agent, so `--agent` doesn't change them.
 
@@ -89,13 +123,13 @@ A failed agent has `error` instead of `result`, `success` is `false`, and the co
 
 Commands that take a resource name or ID, such as `containers restart nginx`, search every agent. One match runs right away, and stderr shows which agent was picked. Several matches open a picker, or fail without a terminal or with `--json` until you pass `--agent`.
 
-Creates, imports, builds, image pulls and uploads, and conversions need a destination. In a terminal the CLI asks you to pick one; otherwise pass `--agent`.
+Creates, imports, builds, and image pulls and uploads need a destination. The CLI uses your only agent, or asks you to pick one. Without a terminal, pass `--agent`.
 
 ### Changes on every agent
 
-Prune, update checks, updater runs, settings and schedule updates, and similar changes ask `<command> in all N environments?` once, then run on each agent in turn. `--yes` or `--force` skips the question. A failure on one agent doesn't stop the others, but the command exits nonzero.
+Prune, update checks, updater runs, settings and schedule updates, and similar changes ask once, such as `Remove unused images on all 2 agents?`, then run on each agent in turn. `--yes` or `--force` skips the question. A failure on one agent doesn't stop the others, but the command exits nonzero.
 
-If your credentials can't list agents, for example an API key limited to one agent, the CLI stops with `these credentials cannot list agents; pass --agent <id> to choose one`.
+If your credentials can't list agents, for example an API key limited to one agent, the CLI stops with `these credentials cannot list agents`. Pass `--agent` with the agent's ID.
 
 ## Reference
 
@@ -141,7 +175,15 @@ server_url: http://localhost:3552
 
 If `auth.json` is damaged, the CLI ignores it with a warning but can't save new sessions. Run `arcane-cli config backup --auth` to move it to `auth.json.bak`, then sign in again.
 
-API keys set with `arcane-cli config set api-key` stay in the config file. A config with an API key ignores saved sessions and always authenticates with the key.
+API keys stay in the config file. A config with an API key ignores saved sessions, and signing in with `auth login` removes the key. The `ARCANE_TOKEN` variable overrides both.
+
+### Start over
+
+`config backup` **moves** your config file to `<config file>.bak`, so commands have no server or API key afterwards. Create a new one with `arcane-cli config init`, or rename the backup to restore it.
+
+```bash
+arcane-cli config backup
+```
 
 ### Global flags
 
@@ -150,8 +192,8 @@ These flags work on every command.
 | Flag                           | Purpose                                                                  |
 | ------------------------------ | ------------------------------------------------------------------------ |
 | `--output <mode>`              | Output mode, `text` or `json`. `--json` is an alias for `--output json`. |
-| `--agent <id>`                 | Limit the command to one agent. Without it, commands cover all agents.   |
-| `--yes`, `-y`                  | Auto-confirm destructive prompts.                                        |
+| `--agent <name or id>`         | Limit the command to one agent. Without it, commands cover all agents.   |
+| `--yes`, `-y`                  | Answer yes to every prompt.                                              |
 | `--no-color`                   | Disable ANSI color output.                                               |
 | `--request-timeout <duration>` | Override the HTTP timeout for one command.                               |
 | `--config`, `-c <path>`        | Use a config file other than the default.                                |

@@ -138,7 +138,18 @@ export const docSections: { label: string; items: SidebarItem[] }[] = [
 			doc('reference/compose-labels'),
 			doc('reference/api'),
 			doc('reference/permissions'),
-			parent('CLI', 'reference/cli/install', [doc('reference/cli/config'), doc('reference/cli/commands')])
+			parent('CLI', 'reference/cli/install', [
+				doc('reference/cli/config', 'Configuration'),
+				doc('reference/cli/commands', 'Commands'),
+				doc('reference/cli/images', 'Images & Security'),
+				doc('reference/cli/backups', 'Backups'),
+				doc('reference/cli/gitops', 'GitOps & Secrets'),
+				doc('reference/cli/swarm', 'Swarm'),
+				doc('reference/cli/podman', 'Podman'),
+				doc('reference/cli/accounts', 'Accounts & Access'),
+				doc('reference/cli/server', 'Server Administration'),
+				doc('reference/cli/scripting', 'Scripting')
+			])
 		]
 	},
 	{

@@ -232,7 +232,7 @@ Click the badge to see the last check time and affected files or services. **Che
 
 A files-only sync updates the file comparison without replacing the last deployment. **Never (files only)** skips runtime checks. For **Pull** syncs, local environment overrides and files outside the managed set don't count. **Push** backups don't have a drift check.
 
-Review the differences before taking action. **Sync Now** runs the configured sync direction and redeploy policy. **Redeploy** uses the files already on the agent. Drift alone never triggers either action. You can also [export the results with the CLI](/docs/reference/cli/commands#gitops) or [monitor counts with OpenTelemetry](/docs/settings/opentelemetry#what-arcane-sends).
+Review the differences before taking action. **Sync Now** runs the configured sync direction and redeploy policy. **Redeploy** uses the files already on the agent. Drift alone never triggers either action. You can also [export the results with the CLI](/docs/reference/cli/gitops#git-syncs) or [monitor counts with OpenTelemetry](/docs/settings/opentelemetry#what-arcane-sends).
 
 ## Reference
 

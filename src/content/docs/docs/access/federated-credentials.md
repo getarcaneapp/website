@@ -106,7 +106,7 @@ arcane-cli auth federated --token "$MY_OIDC_TOKEN" --audience https://arcane.exa
 | `--token`, `--token-file`, `--token-stdin` | Supply the external token explicitly instead of auto-detecting it.                 |
 | `--export`                                 | Print `export ARCANE_TOKEN=…` for reuse by later commands in the same shell.       |
 | `--json`                                   | Output the result as JSON.                                                         |
-| `--persist`                                | Save the issued token to the CLI config file (off by default).                     |
+| `--persist`                                | Save the issued token to the [auth file](/docs/reference/cli/config#auth-file) (off by default).|
 
 Other clients can call `/api/auth/federated/token` using [OAuth 2.0 Token Exchange (RFC 8693)](https://datatracker.ietf.org/doc/html/rfc8693).
 

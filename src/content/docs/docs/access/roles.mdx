@@ -32,14 +32,14 @@ Arcane checks a permission, such as `containers:start`, on every action. A role 
 The API uses `GET` and `PUT /api/users/{userId}/roles`.
 
 ```bash
-arcane-cli admin roles assignments <user-id>
+arcane-cli admin roles assignments alex
 ```
 
 ```bash
-arcane-cli admin roles assign <user-id> --role role_deployer:<agent-id> --role role_viewer
+arcane-cli admin roles assign alex --role Deployer:production --role Viewer
 ```
 
-`--role ""` clears every manual assignment.
+`assign` replaces every manual assignment. Users, roles, and agents can be names or IDs, and `--role ""` clears them all.
 
 </TabItem>
 </Tabs>
@@ -184,10 +184,10 @@ The API endpoint is `POST /api/roles`.
 
 </Steps>
 
-To scope a grant to one agent, use the CLI. Add `:<agent-id>` to the permission:
+To scope a grant to one agent, use the CLI. Add `@<agent-id>` to the permission:
 
 ```bash
-arcane-cli admin api-keys create ci-deployer -p projects:deploy:2 -p containers:list:2
+arcane-cli admin api-keys create ci-deployer -p projects:deploy@2 -p containers:list@2
 ```
 
 The API equivalent is `POST /api/apikeys` with `environmentId` set on each grant.
