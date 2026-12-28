@@ -87,6 +87,16 @@ Open a volume's **Backups** to create or schedule snapshots on local storage or 
 - [Backups](/docs/docker/backups) covers setup and recovery.
 - [System-managed volume backups](/docs/docker/backups#system-managed-volume-backups) covers scheduling several volumes together.
 
+## Download a volume
+
+To download a volume's contents without creating a backup, use [`arcane-cli`](/docs/reference/cli/install):
+
+```bash
+arcane-cli volumes export app-data app-data.tar.gz
+```
+
+This needs `volumes:backup`. Containers keep running during the export, so stop them first if they write to the volume.
+
 ## Helper containers
 
 Arcane creates helper containers for backup, restore, and workspace access. They carry the label `com.getarcaneapp.internal.resource=true` and are hidden from the Containers list by default—turn on **Show Internal Containers** in the container table's view options if you want to see them.

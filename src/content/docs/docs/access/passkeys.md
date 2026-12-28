@@ -16,7 +16,7 @@ Registering a passkey doesn't turn on MFA automatically; that's a separate switc
 2. Set `ARCANE_APP_URL` to your public HTTPS URL. See [Environment Variables](/docs/reference/environment-variables).
 
 > [!IMPORTANT]
-> The hostname in `ARCANE_APP_URL` becomes the WebAuthn relying party ID. Its scheme and host define the only allowed origin, so passkeys won't work at a different address. If the URL is invalid, Arcane still starts but passkeys are unavailable.
+> The hostname in `ARCANE_APP_URL` becomes the WebAuthn relying party ID. Its scheme and host define the only allowed origin, so passkeys won't work at a different address. It must be a host name such as `arcane.example.com`, not an IP address. If the URL is invalid, Arcane still starts but passkeys are unavailable.
 
 Over plain HTTP, Arcane shows _"Passkeys require a supported browser and a secure HTTPS connection."_ and hides the controls.
 
@@ -53,10 +53,18 @@ Changing passkeys, MFA, or recovery codes requires **Confirm your identity** wit
 
 ## Use the CLI with MFA enabled
 
-`arcane-cli auth login` uses a browser device flow that can't carry an MFA challenge, so it fails with MFA on. Create a personal API key under **API keys** on the **Account** page, then run:
+Sign in with your password and one of your recovery codes. Each code works once.
 
 ```bash
-arcane-cli config set api-key <key>
+arcane-cli auth login --username <name>
+```
+
+The browser sign-in, `arcane-cli auth login` without a username, doesn't work with MFA on.
+
+To avoid using up recovery codes, create a personal API key under **API keys** on the **Account** page, then enter it here:
+
+```bash
+arcane-cli config set api-key -
 ```
 
 A personal API key has the same permissions as your account, checked on every request. For a key limited to specific permissions, create a scoped key under **System → API Keys** and select only what the CLI needs ([Scope API keys](/docs/access/roles#scope-api-keys)). See [CLI Configuration](/docs/reference/cli/config).

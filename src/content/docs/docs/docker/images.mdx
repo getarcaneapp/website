@@ -104,6 +104,15 @@ You can save several registries. Arcane picks credentials by matching the hostna
 > [!NOTE]
 > If you change a registry's URL, re-enter its credentials in the same save. Otherwise Arcane rejects the change, so secrets never go to a new host. The same rule applies wherever a secret is tied to a URL: an environment's API URL, the OIDC issuer, the Trivy server, and notification provider hosts.
 
+### Registries without HTTPS
+
+If a registry only speaks plain HTTP, turn on **Allow Insecure Connection** for it. Until then, Arcane doesn't send its saved password, and browsing, tests, and update checks fail with `the registry only answers over plain HTTP`.
+
+> [!WARNING]
+> With this on, the password travels over your network unencrypted. Use HTTPS where you can.
+
+This setting is only for Arcane. To pull images, also add the registry to [`insecure-registries`](https://docs.docker.com/reference/cli/dockerd/#insecure-registries) in the Docker daemon's configuration on each host.
+
 ### Repository names
 
 List the repositories you push to on this registry, one complete name per line:

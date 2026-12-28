@@ -55,4 +55,4 @@ The Kube, Auto Update, and Install quadlet pages also need `podman:read`.
 
 ## CLI
 
-Everything here is also in `arcane-cli podman`. See [CLI Commands](/docs/reference/cli/commands#podman).
+Everything here is also in `arcane-cli podman`. See [CLI Podman](/docs/reference/cli/podman).

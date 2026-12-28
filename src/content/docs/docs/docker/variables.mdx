@@ -125,7 +125,7 @@ Turn on **Inject into all containers** to also add the variable to every contain
 > [!NOTE]
 > Variables created before this option existed keep their old behavior: they are injected into all containers. Edit a variable and turn the option off to make it substitution-only.
 
-From the CLI, pass `--inject` when creating or updating a variable, manual secret, or provider. See [CLI commands](/docs/reference/cli/commands#secrets).
+From the CLI, pass `--inject` when creating or updating a variable, manual secret, or provider. See [CLI commands](/docs/reference/cli/gitops#secrets).
 
 ## Agent scoping
 
@@ -163,7 +163,7 @@ Compose resolves `${VAR}` in this order. Later values win:
 
 ## Related
 
-- [CLI commands](/docs/reference/cli/commands#secrets): manage secrets and providers from the terminal.
+- [CLI commands](/docs/reference/cli/gitops#secrets): manage secrets and providers from the terminal.
 - [Provider permissions](/docs/access/roles#special-cases): grant access to providers separately from manual variables.
 
 - [Projects](/docs/docker/projects): Compose files and per-project `.env` files.

@@ -5,14 +5,14 @@ description: "Initialize, join, unlock, and update a Docker Swarm cluster."
 
 import ScreenshotFrame from "#components/content/ScreenshotFrame.astro";
 
-**Swarm → Cluster** lists every agent you can read with its Swarm role (**Manager**, **Worker**, or **Not initialized**) and the cluster ID for managers. Click **Inspect** on a row to open that agent's cluster panel.
+**Swarm → Cluster** lists every agent you can read with its Swarm role (**Manager**, **Worker**, **Locked**, or **Not initialized**) and the cluster ID for managers. Click **Inspect** on a row to open that agent's cluster panel.
 
 ## Initialize a Swarm
 
 Use this when an agent isn't in a Swarm yet. Arcane then includes it in the rest of the Swarm workspace.
 
 1. Open **Swarm → Cluster** and click **Inspect** on the agent.
-2. Optionally open **Advanced settings** under **Initialize Cluster** (the defaults work fine for a local or single-network cluster).
+2. On the **Initialize Cluster** tab, optionally open **Advanced settings** (the defaults work fine for a local or single-network cluster).
 3. Click **Initialize**.
 
 <ScreenshotFrame
@@ -38,7 +38,7 @@ Advanced settings:
 To add an agent to a running cluster as a manager or worker:
 
 1. Open **Swarm → Cluster** and click **Inspect** on the agent.
-2. Under **Join Existing Cluster**, enter the remote manager addresses (comma separated), the join token, and optional listen and advertise addresses.
+2. On the **Join Existing Cluster** tab, enter the remote manager addresses (comma separated) and the join token. Listen and advertise addresses are under **Advanced settings**.
 3. Click **Join**.
 
 ## Easy Join remote agents
@@ -67,11 +67,16 @@ In the cluster panel, click **Leave Cluster** to remove that node. Select **Forc
 
 ## Unlock a locked cluster
 
-With **Auto-lock managers** on, a restarted manager keeps the cluster locked until you unlock it.
+With **Auto-lock managers** on, a restarted manager shows as **Locked** until you enter the unlock key. Save the key while the cluster is running.
 
-1. Open **Swarm → Cluster** and click **Inspect** on a manager.
+1. Open **Swarm → Cluster** and click **Inspect** on the locked manager.
 2. Enter the unlock key.
 3. Click **Unlock**.
+
+Without the key, the node can only leave the cluster. Click **Force leave**.
+
+> [!CAUTION]
+> If the locked node is the last manager, all services, stacks, configs, and secrets of the cluster are lost.
 
 ## Rotate join tokens and the unlock key
 
