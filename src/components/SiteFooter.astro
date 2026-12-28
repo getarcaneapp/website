@@ -7,6 +7,8 @@ import dockerDark from '../assets/sponsors/docker-dark.svg';
 import dockerLight from '../assets/sponsors/docker-light.svg';
 import graphite from '../assets/sponsors/graphite.png';
 import greptile from '../assets/sponsors/greptile.svg';
+import macroscopeDark from '../assets/sponsors/macroscope-dark.svg';
+import macroscopeLight from '../assets/sponsors/macroscope-light.svg';
 import orbstack from '../assets/sponsors/orbstack.png';
 import snykDark from '../assets/sponsors/snyk-dark.png';
 import snykLight from '../assets/sponsors/snyk-light.png';
@@ -37,7 +39,8 @@ const sponsors = [
 		imgClass: 'size-6 rounded-md'
 	},
 	{ name: 'Snyk', href: 'https://snyk.io', logo: snykLight, logoDark: snykDark },
-	{ name: 'Docker', href: 'https://www.docker.com', logo: dockerLight, logoDark: dockerDark }
+	{ name: 'Docker', href: 'https://www.docker.com', logo: dockerLight, logoDark: dockerDark },
+	{ name: 'Macroscope', href: 'https://macroscope.com', logo: macroscopeLight, logoDark: macroscopeDark }
 ];
 
 const logoClass =
@@ -105,7 +108,7 @@ const columns = [
 				</div>
 			</div>
 		</div>
-		<div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+		<div class="grid shrink-0 grid-cols-2 gap-8 sm:grid-cols-3">
 			{columns.map((column) => (
 				<div class="flex flex-col gap-3">
 					<span class="text-sm font-medium text-foreground">{column.title}</span>
