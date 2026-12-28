@@ -27,25 +27,49 @@ arcane-cli admin backups recovery verify
 arcane-cli admin backups recovery verify --recovery-key-file ./recovery.key
 ```
 
-## Add S3 storage
+## Add remote storage
 
-Arcane tests the bucket before saving it. The command asks for the secret access key, or reads it from stdin.
+Use `arcane-cli admin backups destinations create` to add storage. Arcane tests the connection before saving it. The CLI prompts for the password or secret, or reads it from stdin.
+
+### SFTP
+
+Use the SFTP username for `--access-key-id`. Omit `--ssh-key` to use a password. Supply the server's public key with `--host-key` or trust the key returned on the first connection.
 
 ```bash
-arcane-cli admin backups s3 create --name offsite --bucket arcane --region eu-west-1 --access-key-id "$ACCESS_KEY_ID"
-arcane-cli admin backups s3 test offsite
+arcane-cli admin backups destinations create --name nas --type sftp --endpoint nas.lan:2222 \
+  --access-key-id backup --prefix /backups/arcane --ssh-key ~/.ssh/id_ed25519
+```
+
+### Google Drive
+
+[Create a Google OAuth client](/docs/docker/backups#google-drive) first. Enter the client secret when prompted, then open the URL printed by the CLI and enter the code to authorize access.
+
+```bash
+arcane-cli admin backups destinations create --name drive --type google_drive \
+  --access-key-id "$GOOGLE_CLIENT_ID" --prefix "Arcane Backups"
+```
+
+### S3
+
+S3 is the default storage type.
+
+```bash
+arcane-cli admin backups destinations create --name offsite --bucket arcane --region eu-west-1 --access-key-id "$ACCESS_KEY_ID"
+arcane-cli admin backups destinations test offsite
 ```
 
 For S3-compatible storage, add its address:
 
 ```bash
-arcane-cli admin backups s3 create --name minio --endpoint minio.example.com:9000 --force-path-style \
+arcane-cli admin backups destinations create --name minio --endpoint minio.example.com:9000 --force-path-style \
   --bucket arcane --access-key-id "$ACCESS_KEY_ID" < secret.txt
 ```
 
-Backups go to local storage by default. To use S3:
+### Choose where backups go
 
-| Command               | S3 only                                    | Local and S3                       |
+Backups go to local storage by default. The `--s3-destination` flag accepts the name or ID of **any** remote destination. Replace `offsite` with `nas` or `drive` to use the examples above.
+
+| Command               | Remote only                                    | Local and remote                       |
 | --------------------- | ------------------------------------------ | ---------------------------------- |
 | Create a backup now   | `--s3-destination offsite`                 | `--s3-destination offsite --local` |
 | Create a schedule     | `--s3-destination offsite --local=false`   | `--s3-destination offsite`         |

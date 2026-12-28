@@ -31,7 +31,7 @@ Register several hosts with one token:
 arcane-cli agents enrollment create --name "Production hosts" --max-uses 5
 ```
 
-Close an agent's tunnel so it reconnects, or send it your registries, S3 destinations, and Git repositories again:
+Close an agent's tunnel so it reconnects, or send it your registries, remote backup destinations, and Git repositories again:
 
 ```bash
 arcane-cli agents tunnel restart production
