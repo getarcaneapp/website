@@ -107,6 +107,9 @@ command:
 
 Put these labels on your Arcane service. Change `arcane.example.com`, `letsencrypt`, and `proxy` to your hostname, certificate resolver, and Traefik's Docker network. `ARCANE_TRUSTED_PROXIES` is that network's subnet ([how to look it up](#trust-the-proxy-with-arcane_trusted_proxies)).
 
+> [!TIP]
+> The example uses Traefik's default v3 rule syntax. If you see `unsupported function: HeaderRegexp`, check whether the router uses v2 syntax (`ruleSyntax=v2` or `core.defaultRuleSyntax=v2`). For v2 syntax, replace `HeaderRegexp` with `HeadersRegexp` in the `arcane-grpc` rule.
+
 ```yaml
 services:
   arcane:
