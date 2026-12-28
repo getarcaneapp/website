@@ -45,10 +45,10 @@ if [ "$beta" = "1" ]; then
   release_url="https://bucket.getarcane.app/bin/cli-next/$asset"
 else
   if [ "$version" = "latest" ]; then
-    release_url="https://github.com/getarcaneapp/arcane/releases/latest/download/$asset"
+    release_url="https://github.com/getarcaneapp/arcane/releases/latest/download/$asset.tar.gz"
   else
     version="v${version#v}"
-    release_url="https://github.com/getarcaneapp/arcane/releases/download/$version/$asset"
+    release_url="https://github.com/getarcaneapp/arcane/releases/download/$version/$asset.tar.gz"
   fi
 fi
 
@@ -60,11 +60,17 @@ if [ ! -d "$install_dir" ]; then
 fi
 
 extract_dir="$(mktemp -d)"
-if ! curl -q --fail --location --progress-bar --output "$extract_dir/arcane-cli" "$release_url"; then
+if ! curl -q --fail --location --progress-bar --output "$extract_dir/download" "$release_url"; then
   echo "Error: Unable to find an Arcane CLI release for $os/$arch/$version - see https://github.com/getarcaneapp/arcane/releases for all stable versions" 1>&2
   exit 1
 fi
 
+# Stable releases are tar.gz archives, beta builds are raw binaries
+if [ "$beta" = "1" ]; then
+  mv "$extract_dir/download" "$extract_dir/arcane-cli"
+else
+  tar -xzof "$extract_dir/download" -C "$extract_dir" arcane-cli
+fi
 mv "$extract_dir/arcane-cli" "$bin"
 chmod +x "$bin"
 rm -rf "$extract_dir"
