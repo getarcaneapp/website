@@ -125,6 +125,10 @@ function buildEnvironment(context: FieldContext): string[] {
 	});
 }
 
+const ARCANE_ICON_LABEL = {
+	'com.getarcaneapp.arcane.icon': 'https://cdn.jsdelivr.net/gh/selfhst/icons@main/svg/arcane.svg'
+};
+
 function projectsEnvironment(projectsPath: string): string[] {
 	return projectsPath ? [`ARCANE_PROJECTS_DIRECTORY=${projectsPath}`] : [];
 }
@@ -172,6 +176,7 @@ function buildDockerCompose(config: GeneratorValues): ComposeDocument {
 	const arcane: ComposeRecord = {
 		image: getManagerImage(config),
 		container_name: 'arcane',
+		labels: ARCANE_ICON_LABEL,
 		ports: [composeScalar(`${getString(config, 'port', '3552')}:3552`)],
 		...(selinux && !useSocketProxy ? { security_opt: ['label:disable'] } : {}),
 		volumes: [
@@ -225,6 +230,7 @@ function buildPodmanCompose(target: 'podman-rootless' | 'podman-rootful', config
 	const arcane: ComposeRecord = {
 		image: getPodmanManagerImage(config),
 		container_name: 'arcane',
+		labels: ARCANE_ICON_LABEL,
 		...(rootless && systemdAccess ? { user: yamlScalar('0:0'), userns_mode: 'keep-id' } : {}),
 		ports: [composeScalar(`${getString(config, 'port', '3552')}:3552`)],
 		volumes: [
@@ -347,7 +353,8 @@ function buildQuadlet(config: GeneratorValues): string {
 		...buildEnvironment({ target: 'podman-quadlet', config }).map(systemdLiteral),
 		'ARCANE_ENCRYPTION_KEY_FILE=/run/secrets/arcane-key',
 		...(systemdAccess ? ['DBUS_SESSION_BUS_ADDRESS=unix:path=%t/bus'] : []),
-		...projectsEnvironment(projectsPath).map(systemdLiteral)
+		...projectsEnvironment(projectsPath).map(systemdLiteral),
+		...Object.entries(ARCANE_ICON_LABEL).map(([key, value]) => `Label=${systemdLiteral(key)}=${systemdLiteral(value)}`)
 	];
 
 	return [
