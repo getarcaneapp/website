@@ -10,16 +10,16 @@ arcane-cli agents list
 arcane-cli agents test production
 ```
 
-Add an agent. The CLI prints a single-use enrollment token, then the `docker run` command and Compose file to start the agent with:
+Add an agent. The CLI prints a single-use enrollment token, an [interactive installer](/docs/remote/agents#interactive-installer) command, a `docker run` command, and a Compose file.
 
 ```bash
 arcane-cli agents create --name production
 ```
 
-Connect an existing agent again, or move it to another host:
+To reconnect an existing agent or move it to another host, request a new installer command. Use `--format compose` for a Compose file instead.
 
 ```bash
-arcane-cli agents snippets production --format compose
+arcane-cli agents snippets production --format installer
 ```
 
 > [!NOTE]
@@ -31,7 +31,7 @@ Register several hosts with one token:
 arcane-cli agents enrollment create --name "Production hosts" --max-uses 5
 ```
 
-Close an agent's tunnel so it reconnects, or send it your registries, S3 destinations, and Git repositories again:
+Close an agent's tunnel so it reconnects, or send it your registries, remote backup destinations, and Git repositories again:
 
 ```bash
 arcane-cli agents tunnel restart production
@@ -46,11 +46,22 @@ arcane-cli agents mtls bundle production production-mtls.zip
 
 ## Upgrade Arcane
 
+The CLI defaults to all agents. To update only the Manager, specify `--agent 0` as shown below. Replace `0` with a remote agent’s name or ID to update that agent instead. These commands support containers and [standalone installations](/docs/remote/agents#update-a-standalone-installation).
+
 ```bash
-arcane-cli system upgrade --check
-arcane-cli system upgrade
-arcane-cli system upgrade progress
+arcane-cli system upgrade --agent 0 --check
+arcane-cli system upgrade --agent 0
+arcane-cli system upgrade progress --agent 0
 ```
+
+To [update all agents](/docs/remote/agents#update-all-agents) and the Manager, start a job with `--all`. Add `--status` to inspect the latest job without starting another one.
+
+```bash
+arcane-cli system upgrade --all
+arcane-cli system upgrade --all --status
+```
+
+To select a release for one host, use `--target`, for example `arcane-cli system upgrade --agent 0 --target v3.6.0`. You can't combine `--target` with `--all` or `--check`.
 
 ## Host resources
 

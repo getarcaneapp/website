@@ -1,11 +1,11 @@
 ---
 title: "Backups"
-description: "Back up Docker volumes, Compose projects, and Arcane itself to local storage or S3-compatible storage."
+description: "Back up Docker volumes, Compose projects, and Arcane itself to local storage, S3, SFTP, or Google Drive."
 ---
 
 import ScreenshotFrame from "#components/content/ScreenshotFrame.astro";
 
-Before your first backup, set up storage and a recovery key. Backups are encrypted [Rustic](https://rustic.cli.rs/) snapshots. They can go to local storage at `/backups`, an S3-compatible bucket, or both.
+Before your first backup, set up storage and a recovery key. Backups are encrypted [Rustic](https://rustic.cli.rs/) snapshots. Keep them locally at `/backups`, send them to a [remote destination](#add-a-remote-destination), or do both.
 
 ## Set up backup storage
 
@@ -34,19 +34,51 @@ volumes:
   arcane-backups:
 ```
 
-Removing a named volume deletes its backups. If you don't mount `/backups`, Arcane falls back to a volume named `arcane-backups` and warns you in the UI (set `ARCANE_BACKUP_VOLUME_NAME` if that name collides). S3-only backups don't keep a permanent local copy.
+Removing a named volume deletes its backups. If you don't mount `/backups`, Arcane falls back to a volume named `arcane-backups` and warns you in the UI (set `ARCANE_BACKUP_VOLUME_NAME` if that name collides). Remote-only backups don't keep a permanent local copy.
 
 > [!IMPORTANT]
-> Backups on the same host don't survive a disk or host failure. Use S3, or copy the Rustic repository under `/backups` to another system.
+> Backups on the same host don't survive a disk or host failure. Use a remote destination on another host, or copy the Rustic repository under `/backups` to another system.
 
-### Add an S3 destination
+### Add a remote destination
 
-1. Open **System → Backups → S3 Destinations**.
-2. Enter the connection details. See [S3 destination fields](#s3-destination-fields).
-3. Test the destination. The test writes, downloads, verifies, and deletes a temporary object. **Create** and **Save** need a passing test.
-4. Save.
+Open **System → Backups → Remote Destinations**, click **Add destination**, and give it a name. Choose [S3](#s3), [SFTP](#sftp), or [Google Drive](#google-drive).
 
-Destinations sync automatically from the manager to all remote agents. If you change the endpoint, bucket, region, access key ID, SSL, or path-style setting, re-enter the secret access key and test again. You can't delete a destination that a schedule or retained remote backup still uses.
+After entering the details, click **Test Connection**. Arcane writes, downloads, verifies, and deletes a temporary file. Once the test passes, click **Add remote destination**. You can now select it for a system, project, or volume backup or schedule.
+
+Destinations sync from the manager to remote agents. Upgrade agents to **3.6.0 or later** before using SFTP or Google Drive. Each agent needs network access to the destination.
+
+Before deleting a destination, remove it from schedules and wait for running backups to finish. If you choose **Remove local records only**, Arcane forgets the remote copies and leaves the files in remote storage. Backups without a local copy disappear from the backup list.
+
+#### S3
+
+Enter the bucket, region, and credentials. For S3-compatible services, check the [endpoint and connection options](#s3-destination-fields). If you change the endpoint, bucket, region, access key ID, SSL, or path-style setting, re-enter the secret access key and test again.
+
+#### SFTP
+
+1. Enter the **Server** and **Username**. Include the port if it differs from 22, for example `nas.lan:2222`.
+2. Choose password or SSH key authentication. Enter the password or paste the private key without a passphrase.
+3. Set **Folder** to a path relative to the user's home directory, such as `arcane`, or an absolute path such as `/backups/arcane`. Give the user permission to create directories and read, write, rename, and delete files there.
+4. Paste the server's public **Host key** in OpenSSH format, or leave it blank to trust and save the key presented during the first connection test.
+
+Arcane refuses connections if the host key changes. Verify the new key with the server administrator before replacing it. Changing the folder also requires entering the password or private key again.
+
+#### Google Drive
+
+Create your own Google OAuth client once. You don't need a public Arcane URL or a redirect URI.
+
+1. Create or select a project in [Google Cloud](https://console.cloud.google.com/) and enable the [Google Drive API](https://console.cloud.google.com/apis/library/drive.googleapis.com).
+2. Open [Google Auth Platform](https://console.cloud.google.com/auth/overview). Click **Get started**, enter the app name and contact details, and choose **External** for a personal Google account.
+3. Under **Audience**, select **Publish app**. For an external app in **Testing**, [Google expires the refresh token after seven days](https://developers.google.com/identity/protocols/oauth2#expiration), which interrupts scheduled backups.
+4. Under **Clients**, click **Create client** and choose **TVs and Limited Input devices**. Copy the client ID and secret.
+
+**Connect your Google account in Arcane**
+
+1. In the **Google Drive** destination, paste the client ID and secret. Enter a folder name such as `Arcane Backups`. Arcane creates the folder in **My Drive**.
+2. Click **Connect Google Drive**, then **Open Google page**. Enter the code shown in Arcane, choose the Google account that will hold the backups, and allow access.
+3. Return to Arcane and click **I allowed access**. Once connected, click **Test Connection**, then **Add remote destination**.
+
+> [!IMPORTANT]
+> Arcane uses Google's [`drive.file` permission](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) to access files it creates. Keep the original Google Cloud project and OAuth client for recovery. A new app may not see existing backups, even in the same Google account.
 
 ## Recovery key
 
@@ -56,7 +88,7 @@ The recovery key encrypts system and volume backups. Without it, snapshots can't
 2. Copy the key and store it outside Arcane. It isn't shown again.
 3. Confirm the key to save it.
 
-Arcane keeps a copy of the key for scheduled jobs. You can also use **Import recovery key** to bring in a key from another installation, **Verify recovery key** to test the stored key or a typed key read-only against every local and S3 repository (including other instances' volume roots), or **Reset recovery key** to replace it.
+Arcane keeps a copy of the key for scheduled jobs. You can also use **Import recovery key** to bring in a key from another installation, **Verify recovery key** to test the stored key or a typed key read-only against every local and remote repository (including other instances' volume roots), or **Reset recovery key** to replace it.
 
 > [!WARNING]
 > Losing the recovery key makes the snapshots unrecoverable. Arcane refuses to reset the key while system backups made with the current key still exist, because only the key that created them can open them.
@@ -74,7 +106,7 @@ The **Backup storage** card at the top of **System → Backups** summarizes spac
 
 - Total size stored alongside space saved by Rustic compression and deduplication.
 - Snapshot count, compression and deduplication ratios, and the last successful backup.
-- **View breakdown** lists each local and S3 repository grouped by environment (including remote agents that report stats), with a manual refresh action. Stats refresh automatically after each backup, forget, or prune.
+- **View breakdown** lists each local and remote repository grouped by environment (including remote agents that report stats), with a manual refresh action. Stats refresh automatically after each backup, forget, or prune.
 
 ## Volume backups
 
@@ -87,10 +119,10 @@ Pick one:
 - **Local backup:** click **Create Backup**.
 - **Choose a destination:**
   1. Open the **Create Backup** dropdown.
-  2. Choose **Local**, **S3**, or **Local + S3**.
-  3. For an S3 option, pick a saved destination.
+  2. Choose **Local only**, **Remote only**, or **Local + remote**.
+  3. For either remote option, pick a saved destination.
 
-The table shows each run's trigger, destination, size, time, and status. Failed runs display their error and can't be restored, and only one backup, upload, or delete can run on a volume at a time. From a successful backup's row actions, you can **Upload to S3** (making it Local + S3) or download it as a `tar.gz` archive.
+The table shows each run's trigger, destination, size, time, and status. Failed runs display their error and can't be restored, and only one backup, upload, or delete can run on a volume at a time. From a successful backup's row actions, you can **Upload to remote destination** (making it Local + remote) or download it as a `tar.gz` archive.
 
 ### Schedule backups
 
@@ -111,7 +143,7 @@ The table shows each run's trigger, destination, size, time, and status. Failed 
 | Enabled                           | Turns the schedule on or off.                                                                |
 | Schedule                          | Five-field cron expression in Arcane's configured timezone. `0 2 * * *` runs daily at 02:00. |
 | **Backups to keep**               | How many restore points to keep, 0 to 3650. `0` keeps all of them.                           |
-| Destination                       | **Local**, **S3**, or **Local + S3**. If S3 is included, also pick the S3 destination.       |
+| Destination                       | **Local only**, **Remote only**, or **Local + remote**. For remote storage, select a saved destination.       |
 | **Stop containers during backup** | Stops running containers that use the volume, takes the snapshot, then starts them again.    |
 
 Turn on **Stop containers during backup** for apps that write constantly, like databases, so the restore point stays consistent. Leaving it off avoids downtime, and on-demand **Create Backup** runs never stop containers. Both scheduled and on-demand runs show up in the same table and in the Activity Center.
@@ -137,11 +169,11 @@ For an existing volume, Arcane:
 
 ### Delete backups and retention
 
-Retention runs per schedule, and separately for local and S3 copies. Expired restore points lose their local and S3 snapshots where possible.
+Retention runs per schedule, and separately for local and remote copies. Expired restore points lose their local and remote snapshots where possible.
 
 Manual deletes also try every stored copy:
 
-- If local deletion succeeds but S3 fails, the row stays as S3-only, with the error.
+- If local deletion succeeds but remote deletion fails, the row stays as remote-only, with the error.
 - If any remote copy can't be deleted, the row stays.
 
 Disk space comes back gradually, up to two days later. Arcane prunes local system and volume repositories twice a day (during the 04:00 and 16:00 hours of the configured timezone, at a minute that varies per installation), and Rustic holds onto deleted data for about a day before a prune clears it.
@@ -154,7 +186,7 @@ Backups that no schedule manages anymore are deleted after a retention window:
 - Safety backups taken before a restore, counted from when they were made.
 - System backups a manager started on a remote agent, counted from when they were made.
 
-Set the window per agent with **Unmanaged Backup Retention** (days) under **Settings → Storage & Limits**, or with `ARCANE_UNMANAGED_BACKUP_RETENTION_DAYS`. New installs default to 7. Installs upgraded from before this setting start at `0`, which keeps these backups forever. Cleanup runs twice a day and removes the S3 copies too. System backups are only cleaned up when a recovery key is set.
+Set the window per agent with **Unmanaged Backup Retention** (days) under **Settings → Storage & Limits**, or with `ARCANE_UNMANAGED_BACKUP_RETENTION_DAYS`. New installs default to 7. Installs upgraded from before this setting start at `0`, which keeps these backups forever. Cleanup runs twice a day and removes the remote copies too. System backups are only cleaned up when a recovery key is set.
 
 ### System-managed volume backups
 
@@ -182,7 +214,7 @@ To undo a Compose or override edit without restoring volume data, use [Compose v
 ### Create a project backup
 
 1. Open a project and select its **Backups** tab.
-2. Click **Create Backup**, or open the dropdown to choose **Local**, **S3**, or **Local + S3** (with a saved S3 destination).
+2. Click **Create Backup**, or open the dropdown to choose **Local only**, **Remote only**, or **Local + remote** (with a saved remote destination).
 3. Select the volumes and external bind mounts to include. Clear all selections to back up only the project files.
 4. Optional: turn on **Stop containers during backup** so Arcane stops the project's running containers for a consistent snapshot and starts them again afterward. Other containers keep running.
 
@@ -201,7 +233,7 @@ You can schedule backups for one project, or set up a global schedule for many p
 **Per project:**
 
 1. Open the project's **Backups** tab and click **Add schedule**.
-2. Set the cron schedule, retention (**Backups to keep**, `0` keeps all), destination (**Local**, **S3**, or **Local + S3**), and whether to stop containers during the snapshot. Select the volumes and any external bind mounts to include.
+2. Set the cron schedule, retention (**Backups to keep**, `0` keeps all), destination (**Local only**, **Remote only**, or **Local + remote**), and whether to stop containers during the snapshot. Select the volumes and any external bind mounts to include.
 3. Save.
 
 **Global schedule (admin only):**
@@ -248,10 +280,10 @@ PostgreSQL backups use a built-in logical dump (`pg_dump` and `psql` aren't requ
 
 1. As an admin, open **System → Backups** and click **Create schedule**.
 2. Choose **System**.
-3. Set the cron expression, destination (**Local**, **S3**, or **Local + S3**), S3 destination, and retention.
+3. Set the cron expression, destination (**Local only**, **Remote only**, or **Local + remote**), and retention. Select a saved destination for remote backups.
 4. Save.
 
-For a one-off backup, you can reuse a saved schedule's configuration or pick a destination directly. Local backups can be uploaded to S3 later, and if one copy of a Local + S3 backup becomes unreadable, restores and file browsing fall back to the other.
+For a one-off backup, you can reuse a saved schedule's configuration or pick a destination directly. Local backups can be uploaded to a remote destination later, and if one copy of a Local + remote backup becomes unreadable, restores and file browsing fall back to the other.
 
 ### Remote agents
 
@@ -260,11 +292,11 @@ Each system backup on the manager also starts one on every connected remote agen
 | Destination | Where an agent's backup goes                                         |
 | ----------- | -------------------------------------------------------------------- |
 | Local       | `/backups` on the agent host.                                        |
-| S3          | `arcane-environment-recovery/<instance ID>` under the object prefix. |
+| Remote      | `arcane-environment-recovery/<instance ID>` under the configured prefix or folder. |
 
 Agent backups appear under **System → Backups** tagged with their agent and the **Manager** trigger. If an agent is offline, it's skipped and marked failed in the Activity Center, while the manager's own backup still succeeds.
 
-The schedule's retention count applies only to the manager; agent backups are cleaned up after that agent's [Unmanaged Backup Retention](#unmanaged-backups) window (or kept forever if set to `0`). Agent backups support **Restore files**, **Upload to S3**, and **Delete**, while a full **Restore** is manager-only. Only the agent that created a backup can restore from it—a replacement agent can't import one.
+The schedule's retention count applies only to the manager; agent backups are cleaned up after that agent's [Unmanaged Backup Retention](#unmanaged-backups) window (or kept forever if set to `0`). Agent backups support **Restore files**, **Upload to remote destination**, and **Delete**, while a full **Restore** is manager-only. Only the agent that created a backup can restore from it—a replacement agent can't import one.
 
 Each agent encrypts with its own key derived from your recovery key and the agent ID, and stores it locally so its backups never prompt for one. Resetting the recovery key moves each agent to its new key on the next system backup, and the first system backup also migrates the agent's existing volume backups to that key.
 
@@ -300,10 +332,10 @@ Arcane takes a full local safety backup before restoring while containers keep r
 ## Recover backups on another installation
 
 1. Import the original key under **System → Backups → Recovery key → Import recovery key**.
-2. Add the S3 destination with the same bucket and object prefix.
+2. Add the [remote destination](#add-a-remote-destination) again. Use the original S3 bucket and prefix, SFTP server and folder, or Google account, OAuth client, and Drive folder.
 3. Open **System → Backups** to see the restore points Arcane found.
 
-With a recovery key stored, Arcane searches local storage (`/backups`) and each instance directory in your S3 destinations for system, project, and volume snapshots it can decrypt. This also lets Arcane rediscover local backups if its data volume is lost. The search runs whenever you save an S3 destination or open the Backups page (a failure in one directory won't stop the others), and you can click **Find S3 backups** to trigger it on demand for system backups.
+With a recovery key stored, Arcane searches local storage (`/backups`) and each instance directory in your remote destinations for system, project, and volume snapshots it can decrypt. This also lets Arcane rediscover local backups if its data volume is lost. The search runs whenever you save a remote destination or open the Backups page (a failure in one directory won't stop the others), and you can click **Find remote backups** to trigger it on demand for system backups.
 
 ## Reference
 
@@ -323,4 +355,4 @@ With a recovery key stored, Arcane searches local storage (`/backups`) and each 
 
 | Variable                    | Default          | Purpose                                                                                           |
 | --------------------------- | ---------------- | ------------------------------------------------------------------------------------------------- |
-| `ARCANE_BACKUP_VOLUME_NAME` | `arcane-backups` | Name of the fallback volume used when `/backups` isn't mounted. Doesn't affect bind mounts or S3. |
+| `ARCANE_BACKUP_VOLUME_NAME` | `arcane-backups` | Name of the fallback volume used when `/backups` isn't mounted. Doesn't affect bind mounts or remote storage. |

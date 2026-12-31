@@ -10,9 +10,9 @@ Manage other Docker hosts from one Arcane Manager. Each remote host runs a small
 ## Requirements
 
 - The agent host can reach the Manager's main URL or its [dedicated agent listener](#dedicated-agent-listener).
-- Docker or Podman is on the agent host, and the agent can mount its socket at `/var/run/docker.sock`. For Podman, mount the Podman socket there as in [Run Arcane on Podman](/docs/podman/setup).
+- Docker or Podman is on the agent host, and the agent can access its socket at `/var/run/docker.sock`. For Podman, mount the Podman socket there as in [Run Arcane on Podman](/docs/podman/setup).
 - You have an enrollment token from the Manager. Create one per agent ([Add an agent](#add-an-agent)) or one for many hosts ([Enroll many hosts with one token](#enroll-many-hosts-with-one-token)).
-- You use the agent image `ghcr.io/getarcaneapp/agent` (or `getarcaneapp/agent` on Docker Hub, `quay.io/getarcaneapp/agent` on Quay). Arcane 3.0 no longer publishes the old GHCR-only `ghcr.io/getarcaneapp/arcane-headless` alias.
+- For container installs, use the agent image `ghcr.io/getarcaneapp/agent` (or `getarcaneapp/agent` on Docker Hub, `quay.io/getarcaneapp/agent` on Quay). Arcane 3.0 no longer publishes the old GHCR-only `ghcr.io/getarcaneapp/arcane-headless` alias.
 
 ## Add an agent
 
@@ -23,9 +23,32 @@ Manage other Docker hosts from one Arcane Manager. Each remote host runs a small
 3. Optionally turn on **Enable manager mTLS** for client-certificate security (see [Agent mTLS](/docs/security/edge-mtls)).
 4. Click **Generate Agent Configuration**. Arcane issues a single-use enrollment token bound to this agent.
 5. Copy the token or a snippet now. The token isn't shown again.
-6. Run the generated `docker run` command or Compose file on the remote host.
+6. On the remote host, run the **Interactive Installer** command. You can also use the generated `docker run` command or Compose file directly.
 
 </Steps>
+
+### Interactive installer
+
+The Manager serves the installer at `/api/agents/install.sh`. The command you copied includes the enrollment token. Run it in a terminal with Bash, curl, and root access. Choose how to run the agent, accept or change the suggested settings, then check that the agent shows **Online** under **Agents**.
+
+| Method | What the installer creates |
+| --- | --- |
+| `systemd` | A Linux service named `arcane-agent` that runs `/usr/local/bin/arcane-agent` directly on the host. |
+| `compose` | A Docker Compose project at `/var/lib/arcane-agent/compose.yaml`. Requires Docker Compose. |
+| `run` | A Docker container named `arcane-agent` with the `unless-stopped` restart policy. |
+
+> [!WARNING]
+> If you replace an existing `arcane-agent` container, the interactive installer keeps its data. Record any custom mounts and options first so you can reapply them.
+
+For unattended installs, append `--method systemd`, `--method compose`, or `--method run` to the copied command. Keep any `--manager-url` or `--mtls` flags. The installer defaults to the latest release. To choose a version for any method, set `ARCANE_VERSION` on the Bash command. For example, replace the example URL and set `ARCANE_AGENT_TOKEN` to your enrollment token.
+
+```bash
+curl -fsSL https://arcane.example.com/api/agents/install.sh | sudo ARCANE_VERSION=v3.6.0 bash -s -- --token "$ARCANE_AGENT_TOKEN" --method systemd
+```
+
+Add `--help` to see the options or `--verbose` to show command output. The installer stores settings in `/var/lib/arcane-agent/.env`. For the systemd service, check logs with `journalctl -u arcane-agent`.
+
+### Docker Compose
 
 The generated Compose file looks like this:
 
@@ -49,7 +72,7 @@ volumes:
   arcane-data:
 ```
 
-New enrollment tokens include the URL from `ARCANE_AGENT_URL` or, by default, `ARCANE_APP_URL` on the Manager. If the token doesn't contain a URL or you use an existing agent API key, set `ARCANE_MANAGER_API_URL` on the agent. On first start it trades the enrollment token for its own agent key and stores that key, encrypted, in `/app/data`. Keep `/app/data` on a persistent volume. Without it, the agent enrolls again on every restart: a used single-use token is refused, and a multi-use token can create another agent. If the Swarm node already has a registration, Arcane refuses to replace it. Use [Re-enroll an agent](#re-enroll-an-agent) to recover it.
+New enrollment tokens include the URL from `ARCANE_AGENT_URL` or, by default, `ARCANE_APP_URL` on the Manager. If the token doesn't contain a URL or you use an existing agent API key, set `ARCANE_MANAGER_API_URL` on the agent. On first start it trades the enrollment token for its own agent key and stores that key, encrypted, in `/var/lib/arcane-agent/data` for the systemd install or `/app/data` inside a container. Keep the container's `/app/data` on a persistent volume. Without it, the agent enrolls again on every restart: a used single-use token is refused, and a multi-use token can create another agent. If the Swarm node already has a registration, Arcane refuses to replace it. Use [Re-enroll an agent](#re-enroll-an-agent) to recover it.
 
 An existing agent API key (`arc_…`, not `arc_etkn_…`) in `ARCANE_AGENT_TOKEN` still works as-is.
 
@@ -192,7 +215,7 @@ With that set, Arcane never talks to local Docker. The local agent (ID `0`) stay
 - The dashboard, resource lists, and create forms hide it. You still see it on **Agents** and under **Applying settings for**.
 - Its jobs are off: image polling, auto-update, auto-patch, vulnerability scans, scheduled prune, auto-heal, backups, Git syncs, and the health check.
 - System backups are unavailable. **System → Backups** says so and hides **Create**.
-- [**Update All**](#update-all-agents) skips the Manager. Update it yourself with `docker compose pull && docker compose up -d`.
+- [**Update All**](#update-all-agents) still updates a standalone Manager. If the Manager runs in a container, update it manually. For Compose, run `docker compose pull && docker compose up -d`.
 - Projects, Git syncs, and webhooks you created on it earlier stay in the database. Arcane hides them and doesn't run them.
 
 This defaults to `true`. Combining `false` with `ARCANE_AGENT=true` stops startup, since an agent needs a local Docker engine.
@@ -240,6 +263,27 @@ When agents disagree on a value, the field shows **Mixed**. Click it to see each
 | **Agent Tunnel Stream Window**           | 16 MiB (1–64)  | Per transfer on that agent's tunnel. Takes effect when the tunnel reconnects. |
 | **HTTP/2 Receive Window (Manager Only)** | 32 MiB (1–256) | Per stream on the Manager's server. Takes effect after a Manager restart.     |
 
+## Update a standalone installation
+
+Starting with Arcane 3.6.0, you can update a Manager or agent running directly on the host. To update one agent, open its menu on **Agents** and select **Update to** followed by the version number. To include the Manager, use [Update All](#update-all-agents) or the [CLI](/docs/reference/cli/server#upgrade-arcane).
+
+> [!WARNING]
+> Back up the database before updating. Arcane keeps the previous executable as `arcane.old` or `arcane-agent.old`. Rollback is manual. If the update changes the database schema, you may also need to restore the matching database backup.
+
+Arcane downloads a stable release from GitHub and checks its SHA-256 checksum and version before replacing the running binary. If verification fails, the current version keeps running. The account running Arcane needs write access to the executable and its directory, and the filesystem must support hard links. Preview builds and downgrades require a manual install.
+
+### First upgrade from an older version
+
+Upgrade standalone installations older than 3.6.0 manually once. For a manually installed binary, stop the service, replace the executable with the matching [release binary](https://github.com/getarcaneapp/arcane/releases/latest), and start it again.
+
+For an agent installed with the systemd option, use the upgraded Manager's installer on the agent host. Replace the example URL with your Manager's URL. You don't need another enrollment token.
+
+```bash
+curl -fsSL https://arcane.example.com/api/agents/install.sh | sudo bash -s -- --upgrade
+```
+
+To remove the systemd service and executable, replace `--upgrade` with `--uninstall`. Both options keep settings and projects in `/var/lib/arcane-agent` and apply only to the systemd install.
+
 ## Update all agents
 
 This upgrades Arcane itself on the Manager and every agent. It needs the `system:upgrade` permission. To update containers and projects, use [Updates](/docs/docker/auto-updates).
@@ -249,7 +293,7 @@ This upgrades Arcane itself on the Manager and every agent. It needs the `system
 3. Confirm in the **Update all agents** dialog.
 4. Watch each row for old and new versions, the current stage, and live logs.
 
-Agents update first, 4 at a time by default. Change that with **Parallel agent upgrades** (1–16) in the **Agents** settings. The Manager updates last and restarts only if its image changed. Offline agents are skipped, and so is the Manager if it's [running without local Docker](#run-the-manager-without-local-docker).
+Agents update first, 4 at a time by default. Change that with **Parallel agent upgrades** (1–16) in the **Agents** settings. Arcane skips offline agents and updates the Manager last. A standalone Manager can update even when [local Docker is disabled](#run-the-manager-without-local-docker) or unavailable. A containerized Manager needs local Docker to update its image.
 
 Arcane can't upgrade itself when it runs as a Docker Swarm service. Redeploy the stack with the new image, or run `docker service update --image <image> <service>` on a Swarm manager node.
 

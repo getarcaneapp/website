@@ -13,7 +13,7 @@ arcane-cli projects backups --help
 | Task                                                     | Page                                                      |
 | -------------------------------------------------------- | --------------------------------------------------------- |
 | Images, builds, registries, vulnerabilities, and updates | [Images & Security](/docs/reference/cli/images)           |
-| System, project, and volume backups, and S3              | [Backups](/docs/reference/cli/backups)                    |
+| Backups and remote destinations              | [Backups](/docs/reference/cli/backups)                    |
 | Git syncs, variables, secrets, webhooks, and templates   | [GitOps & Secrets](/docs/reference/cli/gitops)            |
 | Swarm clusters, nodes, services, and stacks              | [Swarm](/docs/reference/cli/swarm)                        |
 | Pods, Quadlets, and Kubernetes YAML                      | [Podman](/docs/reference/cli/podman)                      |
