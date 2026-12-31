@@ -266,6 +266,7 @@ function buildAgentCompose(config: GeneratorValues): ComposeDocument {
 	const agent: ComposeRecord = {
 		image: AGENT_IMAGE,
 		container_name: 'arcane-agent',
+		labels: ARCANE_ICON_LABEL,
 		...(lxc ? { pid: 'host' } : {}),
 		environment: [...agentConnectionEnvironment(context), ...buildEnvironment(context)].map(composeScalar),
 		volumes: [
