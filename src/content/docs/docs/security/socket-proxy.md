@@ -39,7 +39,7 @@ services:
     user: "0:0"
     command:
       - "-listenip=0.0.0.0"
-      - "-allowfrom=arcane,arcane-upgrader"
+      - "-allowfrom=arcane,arcane-upgrader,arcane-trivy"
       - "-allowhealthcheck"
       - '-allowGET=(/v[\d.]+)?/_ping'
       - '-allowGET=(/v[\d.]+)?/events(/.*)?'
@@ -136,10 +136,12 @@ volumes:
 
 wollomatic blocks any request whose method and path aren't allowed. The allowlist above is the minimum Arcane needs, including Swarm, builds, commits, BuildKit, registry auth, and image update checks.
 
-`-allowfrom=arcane,arcane-upgrader` accepts Arcane and its self-upgrade helper. `arcane-upgrader` is a temporary alias on the helper's user-defined network, so the helper stays authorized while Arcane is replaced. `-allowhealthcheck` enables the proxy's healthcheck. If you rename the Arcane container, replace `arcane` with its name and keep `arcane-upgrader`; the proxy and helper must share a user-defined network.
+`-allowfrom=arcane,arcane-upgrader,arcane-trivy` accepts Arcane, its self-upgrade helper, and its vulnerability scanners. `arcane-upgrader` is a temporary alias on the helper's user-defined network, so the helper stays authorized while Arcane is replaced. `arcane-trivy` is the same kind of alias, shared by every Trivy scan container. Without it, scans of locally built images fail. `-allowhealthcheck` enables the proxy's healthcheck. If you rename the Arcane container, replace `arcane` with its name and keep the other two; the proxy and these containers must share a user-defined network.
 
 > [!IMPORTANT]
 > Existing installs using `-allowfrom=arcane` must add `arcane-upgrader` and recreate the proxy. Install the Arcane release with this fix once via Docker Compose (pull and recreate the Arcane service), because older versions create helpers without the alias, even with a newer helper image. Later self-upgrades use the updated allowlist; no subnet-wide access is needed.
+>
+> To scan locally built images, update to Arcane 3.7.0 or newer, add `arcane-trivy`, and recreate the proxy. Older versions don't set this alias.
 
 ### Tecnativa docker-socket-proxy
 
